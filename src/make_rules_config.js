@@ -27,6 +27,7 @@ function make_rules_config(options = {})
             languageOptions: {ecmaVersion: 'latest', sourceType: 'module'},
             rules: {
                 'rules/imports-sorted': 'error',
+                'rules/name-grammar': 'error',
                 'rules/block-layout': 'error',
                 'rules/tiny-arrows': 'error',
                 'rules/error-name': 'error',

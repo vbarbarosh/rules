@@ -1,6 +1,7 @@
 const block_layout = require('./rules/block_layout');
 const error_name = require('./rules/error_name');
 const imports_sorted = require('./rules/imports_sorted');
+const name_grammar = require('./rules/name_grammar');
 const operator_spacing = require('./rules/operator_spacing');
 const page_processor = require('./page_processor');
 const return_out = require('./rules/return_out');
@@ -21,6 +22,7 @@ const plugin = {
         'block-layout': block_layout,
         'error-name': error_name,
         'imports-sorted': imports_sorted,
+        'name-grammar': name_grammar,
         'operator-spacing': operator_spacing,
         'return-out': return_out,
         'style-rule-format': style_rule_format,
