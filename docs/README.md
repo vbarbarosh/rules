@@ -182,6 +182,7 @@ One task, told as each person's story; see
 - [glossaries/agents.md](../glossaries/agents.md) — vocabulary for developing agents: parts, roles, time, messages, tools
 - [glossaries/testing.md](../glossaries/testing.md) — happy path, smoke tests, flaky tests, intermittent failures, showstoppers, self-check
 - [glossaries/README.md](../glossaries/README.md) — vocabulary, glossary and dictionary: the words about words, the folder's own page
+- [glossaries/vocabulary.md](../glossaries/vocabulary.md) — the words names are made of: those not used, `process`, `err`, `begin/finish`, each with what replaces it, read by the linter's `vocabulary` check; the generic names and the established pairs
 - [glossaries/maps.md](../glossaries/maps.md) — maps and ways: tree, graph, map, taxonomy, anatomy, ontology, knowledge graph; roadmap, milestone, breadcrumbs, timeline, chronology, backlog; labelled diagram, exploded view, cutaway, legend
 - [glossaries/names.md](../glossaries/names.md) — standard names: plain public words in place of private ones; laptop, vps1, router, box; example.com, user@example.com, 192.0.2.x
 - [glossaries/architecture.md](../glossaries/architecture.md) — what software is made of and the work it does, with their synonyms: system, service, provider, module; process, job, task, function, pipeline, chain

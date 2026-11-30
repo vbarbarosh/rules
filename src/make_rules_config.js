@@ -32,6 +32,7 @@ function make_rules_config(options = {})
                 'rules/error-name': 'error',
                 'rules/return-out': 'error',
                 'rules/operator-spacing': 'error',
+                'rules/vocabulary': 'error',
                 'curly': ['error', 'all'],
                 'no-restricted-syntax': [
                     'error',

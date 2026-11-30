@@ -143,6 +143,7 @@ legacy ESLint configuration; that configuration is not automatically merged.
 | `error-name` | Error callback parameters use `e` in arrows and `error` in regular functions at every depth. Catch bindings use `error`, then `error2` / `error3` inside enclosing catches; see [nested names](drafts/var_names_event.md). Checks the first parameter of inline `.catch` callbacks, second-argument `.then` callbacks, and EventEmitter `error` listeners (`on`, `once`, `addListener`, `prependListener`, `prependOnceListener`). The parameter is taken whole; omitted parameters and optional catch bindings are valid. DOM `addEventListener` callbacks receive events, so their one-parameter arrows use `v`. |
 | `return-out` | Return expressions directly instead of `const out = ...; return out;` (also checks other const names). Arrays, objects and `new` results accumulated across statements use `out`. A returned parameter, loop variable or outer-scope value keeps its name (VAR-02). A local `out` is returned only as `return out;`: one returned transformed or on a condition (`return out.join()`, `return x ? y : out`), or never returned, is reported (VAR-13). |
 | `operator-spacing` | Tight `*`, `/`, `**`; spaces around other binary/logical/assignment operators. Preserves comments and necessary separation before a regex literal. |
+| `vocabulary` | The words of `glossaries/vocabulary.md`, read from that file: a function's name never starts with a word not used (`process`, `handle`, `util`, NAME-17), a variable or a parameter is never a name not used (`err`, `ex`, `t0`, VAR-06, VAR-07, VAR-15), and two names of one scope, alike but for one word, never make a pair not used (`begin`/`finish`, `start`/`end`, CORE-04). A word is a part of a snake_case or camelCase name. Catch bindings and error callbacks are left to `error-name`; an import keeps its library's name. |
 | `vue-class-order` | Layout → spacing → sizing → decoration → typography → app prefixes → local classes. `ph*` before `pv*`; `fs*` and `fw*` before `lh*`. CSS-10 then puts alignment and `nowrap`; that part is not checked. Multiple local classes form the final group. Item classes (`fluid`, `grow`, `shrink`, `flex-fluid`, `flex-noshrink`, ...) lead, with position and display. Families come from the smcss 0.10.0 registry; `x*` resets and any class outside the registry are left unconstrained. |
 | `vue-layout-classes` | `gap*` closes the layout group: the flex/grid/split container, then its `flex-*` modifiers, then gap; `grid*` and `flex*` layout classes never share an element; no `mg*`/`mi*` on flex/grid containers; correct fluid/grow/shrink family under a known parent. |
 | `vue-hashtag-syntax` | Exact source forms supported by the existing hashtag loader; catches unsupported quoting, spaces around `=`, unsupported attributes and JS strings. |
@@ -252,6 +253,10 @@ module.exports = make_rules_config({
 - **Return naming:** construction through arbitrary function calls,
   reassignment or complex data flow is not inferred. The rule is deliberately
   limited to locally initialized arrays, objects and constructor calls.
+- **Vocabulary:** names are held to the words of the vocabulary, not to
+  what they mean: a function's generic first word, a whole name, a pair
+  made of two names of one scope. A method's name and an object's key are
+  the shape of an API (FILE-24) and are not checked.
 - **Transition policy:** checks declarations and explicit transition includes;
   it does not infer every property that needs animating or prove that every
   interactive state has a transition.

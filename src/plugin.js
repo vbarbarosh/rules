@@ -7,6 +7,7 @@ const return_out = require('./rules/return_out');
 const style_processor = require('./style_processor');
 const style_rule_format = require('./rules/style_rule_format');
 const tiny_arrows = require('./rules/tiny_arrows');
+const vocabulary = require('./rules/vocabulary');
 const vue_class_order = require('./rules/vue_class_order');
 const vue_hashtag_syntax = require('./rules/vue_hashtag_syntax');
 const vue_layout_classes = require('./rules/vue_layout_classes');
@@ -24,6 +25,7 @@ const plugin = {
         'return-out': return_out,
         'style-rule-format': style_rule_format,
         'tiny-arrows': tiny_arrows,
+        'vocabulary': vocabulary,
         'vue-class-order': vue_class_order,
         'vue-hashtag-syntax': vue_hashtag_syntax,
         'vue-layout-classes': vue_layout_classes,
