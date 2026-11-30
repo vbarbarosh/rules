@@ -78,6 +78,7 @@ function is_options_method(node)
 module.exports = {
     meta: {
         type: 'suggestion',
+        docs: {codes: ['FLOW-06', 'FLOW-07', 'FMT-12', 'FMT-32', 'LINT-03', 'VAR-09']},
         schema: [],
         messages: {
             method: 'Options-style methods use function expressions, even when they only return an expression.',

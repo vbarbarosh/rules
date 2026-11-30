@@ -36,6 +36,7 @@ function main()
     build_index_html('rules');
     build_index_html('animations');
     build_index_html('system');
+    build_rules_jsonld();
     build_glossaries_html();
     build_agents_html();
     build_filter_js();
@@ -60,6 +61,67 @@ function index_read(name)
     const index = index_from_markdown(markdown, `${name}.md`);
     index_assert_counts(index);
     return index;
+}
+
+// docs/rules.jsonld: the three indexes as one graph, a node for each
+// group and for each rule, linked to its group, its source and its
+// pictures; a group names the files its rules apply to (its For column).
+// bin/rules-for reads it; any JSON-LD tool can.
+function build_rules_jsonld()
+{
+    const nodes = [];
+    for (const name of ['rules', 'animations', 'system']) {
+        for (const group of index_read(name).groups) {
+            nodes.push({'@id': `${name}.html#${group.tag}`, '@type': 'Group', 'tag': group.tag, 'name': group.name, 'note': text_from_cell(group.note), 'files': group.files});
+            for (const rule of group.rules) {
+                nodes.push(node_from_rule(rule, name, group));
+            }
+        }
+    }
+    const context = {'@vocab': 'https://vbarbarosh.github.io/rules/docs/rules.jsonld#', 'group': {'@type': '@id'}, 'source': {'@type': '@id'}, 'url': {'@type': '@id'}};
+    const lines = nodes.map(v => `    ${JSON.stringify(v)}`);
+    fs.writeFileSync(path.join(docs_dir, 'rules.jsonld'), `{\n  "@context": ${JSON.stringify(context)},\n  "@graph": [\n${lines.join(',\n')}\n  ]\n}\n`);
+}
+
+// A rule as a node: its words as Markdown, its example as plain text,
+// its pictures with what they show.
+function node_from_rule(rule, name, group)
+{
+    const lead = rule.text.match(/^\*\*(.+?)\*\*\s*/);
+    const pictures = [...rule.form.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].map(v => ({url: v[2], alt: v[1]}));
+    const out = {'@id': `${name}.html#${rule.code}`, '@type': 'Rule', 'code': rule.code, 'group': `${name}.html#${group.tag}`, 'name': name_from_rule(rule), 'text': text_from_cell(lead ? rule.text.slice(lead[0].length) : '')};
+    const example = example_from_form(rule.form);
+    if (example) {
+        out.example = example;
+    }
+    if (pictures.length) {
+        out.pictures = pictures;
+    }
+    out.source = path.posix.relative('docs', rule.source_path);
+    return out;
+}
+
+// A rule's canonical form as the code it shows: its <pre> lines one a
+// line, a lone code span bare, its pictures and links left to the node's
+// other fields.
+function example_from_form(form)
+{
+    if (form === '—') {
+        return '';
+    }
+    const text = text_from_cell(form.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[[^\]]*\]\([^)]*\)/g, ''));
+    const lines = text.split('\n').map(v => v.trimEnd()).filter(v => v.trim());
+    const code = (lines.length === 1) && lines[0].trim().match(/^`([^`]+)`$/);
+    return code ? code[1] : lines.join('\n');
+}
+
+// A cell of rules.md as the text it stands for: <pre> and <br> are its
+// only tags, a <name> in it is text; its entities, written so a bracket
+// or a star is not read as Markdown, decoded.
+function text_from_cell(text)
+{
+    const decoded = text.replace(/<br>/g, '\n').replace(/<\/?pre>/g, '\n').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+    return decoded.replace(/&#(\d+);/g, (match, code) => String.fromCodePoint(Number(code))).replace(/&amp;/g, '&');
 }
 
 function template_keep_only(template, name)
@@ -200,7 +262,8 @@ function index_from_markdown(markdown, file)
         }
         const cells = cells_from_row(line);
         if (table === 'groups') {
-            const next = {tag: cells[0], name: cells[1], stated: Number(cells[2]), note: cells[3], rules: []};
+            const files = [...(cells[4] ?? '').matchAll(/`([^`]+)`/g)].map(v => v[1]);
+            const next = {tag: cells[0], name: cells[1], stated: Number(cells[2]), note: cells[3], files, rules: []};
             out.groups.push(next);
             group_by_tag[next.tag] = next;
         }

@@ -10,3 +10,4 @@ from the rules, which say how the code looks.
 - [every_point_of_view.md](every_point_of_view.md) — one task is several stories: the user's, the implementation's, the attacker's (and the operator's, the next developer's, the newcomer's); tell each before done; the screen follows the user's story
 - [data_as_a_picture.md](data_as_a_picture.md) — a reply that carries data shows it as a picture: ask what the data answers, take the kind of diagram the chooser gives, draw it as its page says, check it; no shape, no picture
 - [fixing.md](fixing.md) — a failure is made to happen on demand before a line of fix is written; the change goes to the cause, not to where it hurts; muting the report or loosening the test fixes nothing
+- [review_before_commit.md](review_before_commit.md) — before every commit the diff is read against the rules of its files, `bin/review` printing them; every finding is named by its rule's code and fixed

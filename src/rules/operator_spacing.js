@@ -41,6 +41,7 @@ function operator_spacing(context)
 module.exports = {
     meta: {
         type: 'layout',
+        docs: {codes: ['LINT-01']},
         fixable: 'whitespace',
         schema: [],
         messages: {tight: 'Write *, / and ** without surrounding spaces.', space: 'Use one space around this operator.'},

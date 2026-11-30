@@ -57,6 +57,7 @@ function vue_local_class_style(context)
 module.exports = {
     meta: {
         type: 'problem',
+        docs: {codes: ['CSS-03', 'LINT-11']},
         schema: [],
         messages: {missing: 'Local class "{{name}}" has no nonempty selector in this component\'s style blocks.', parse: '{{message}}'},
     },

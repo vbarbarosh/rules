@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+
+const ESLint = require('eslint').ESLint;
+const ExitCodeError = require('@vbarbarosh/node-helpers/src/errors/ExitCodeError');
+const child_process = require('node:child_process');
+const cli = require('@vbarbarosh/node-helpers/src/cli');
+const format_rules = require('../src/helpers/format_rules');
+const fs = require('node:fs');
+const groups_of_files = require('../src/helpers/groups_of_files');
+const make_rules_config = require('../src/make_rules_config');
+const path = require('node:path');
+const rules_graph_read = require('../src/helpers/rules_graph_read');
+
+const USAGE = [
+    'usage: [PREFIXES=vb-,app-] review [<git diff arguments>...]',
+    '       the diff against HEAD, new files included, or the one the arguments give git diff: --cached, HEAD~1, main...',
+].join('\n');
+
+cli(main, report);
+
+// The review before a commit, run in the project's folder: what ESLint
+// finds on the lines the diff adds, every rule of its files and of the
+// commit message to come, and the diff itself, for the one who reviews it
+// against those rules.
+async function main()
+{
+    const args = process.argv.slice(2);
+    if (args.some(v => ['-h', '--help'].includes(v))) {
+        throw new ExitCodeError(1, USAGE);
+    }
+    const root = git_run(['rev-parse', '--show-toplevel'], process.cwd()).trim();
+    const diff_args = (args.length > 0) ? args : ['HEAD'];
+    const files = git_run(['diff', '--name-only', '--diff-filter=d', ...diff_args], root).split('\n').filter(v => v);
+    const new_files = (args.length > 0) ? [] : git_run(['ls-files', '--others', '--exclude-standard'], root).split('\n').filter(v => v);
+    if ((files.length + new_files.length) === 0) {
+        throw new ExitCodeError(1, `review: git diff ${diff_args.join(' ')} changes nothing`);
+    }
+    const diff = git_run(['diff', ...diff_args], root) + new_files.map(v => git_run(['diff', '--no-index', '--', '/dev/null', v], root)).join('');
+    const graph = rules_graph_read();
+    const findings = await findings_on_added_lines(root, lines_added_by_file_from_diff(diff), graph.codes_by_check);
+    const changed = [...files, ...new_files];
+    const groups_with_files = groups_of_files(graph, [...changed, 'COMMIT_EDITMSG']);
+    process.stdout.write(format_review(changed, findings, format_rules(groups_with_files, [...changed, 'COMMIT_EDITMSG']), diff));
+}
+
+function report(error)
+{
+    if (!(error instanceof ExitCodeError)) {
+        console.error(error);
+        return;
+    }
+    if (error.message) {
+        console.error(error.message);
+    }
+}
+
+// Exit status 1 is an answer for diff --no-index (the files differ); any
+// other failure stops the review with git's own words.
+function git_run(args, cwd)
+{
+    const out = child_process.spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: Infinity});
+    if (out.error || ![0, 1].includes(out.status) || ((out.status === 1) && !args.includes('--no-index'))) {
+        const message = out.error ? out.error.message : out.stderr.trim();
+        throw new ExitCodeError(1, `review: git ${args.join(' ')} in ${cwd}: ${message}`);
+    }
+    return out.stdout;
+}
+
+// Each file's lines the diff adds or changes, numbered as the file has
+// them now: a line left as it was is no finding of this change (CORE-01).
+function lines_added_by_file_from_diff(diff)
+{
+    const out = {};
+    let lines = null;
+    let line = 0;
+    for (const text of diff.split('\n')) {
+        const file = text.match(/^\+\+\+ b\/(.+)$/);
+        const hunk = text.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+        if (file) {
+            lines = new Set();
+            out[file[1]] = lines;
+        }
+        else if (text.startsWith('+++ ')) {
+            lines = null;
+        }
+        else if (hunk) {
+            line = Number(hunk[1]);
+        }
+        else if (lines && text.startsWith('+')) {
+            lines.add(line);
+            ++line;
+        }
+        else if (lines && text.startsWith(' ')) {
+            ++line;
+        }
+    }
+    return out;
+}
+
+// What the preset's checks find on the added lines, each named by the
+// codes of the rules it checks; a file the preset does not take is left
+// to the review.
+async function findings_on_added_lines(root, lines_added_by_file, codes_by_check)
+{
+    const options = {};
+    if (process.env.PREFIXES) {
+        options.app_prefixes = process.env.PREFIXES.split(/[\s,]+/).filter(v => v);
+    }
+    const eslint = new ESLint({cwd: root, overrideConfigFile: true, overrideConfig: make_rules_config(options)});
+    const files = [];
+    for (const file of Object.keys(lines_added_by_file)) {
+        const file_path = path.join(root, file);
+        if (fs.existsSync(file_path) && !(await eslint.isPathIgnored(file_path)) && (await eslint.calculateConfigForFile(file_path))) {
+            files.push(file_path);
+        }
+    }
+    const out = [];
+    for (const result of (files.length > 0) ? await eslint.lintFiles(files) : []) {
+        const file = path.relative(root, result.filePath).split(path.sep).join('/');
+        for (const message of result.messages) {
+            if (lines_added_by_file[file].has(message.line)) {
+                const check = message.ruleId ?? 'parse';
+                out.push({file, line: message.line, check, codes: codes_by_check[check] ?? [], message: message.message});
+            }
+        }
+    }
+    return out;
+}
+
+function format_review(files, findings, rules_markdown, diff)
+{
+    const lines = [
+        `# Review of ${files.length} changed ${(files.length === 1) ? 'file' : 'files'}, before the commit`,
+        '',
+        'Hold every line this diff adds to the rules of its files below, and the',
+        'commit message to come to the GIT rules. ESLint has read the added lines;',
+        'what it found comes first. Then read the diff against each rule marked',
+        '"No check". A finding names its rule, the file and line, what is wrong',
+        'and the fix; fix each before the commit. A line the diff leaves as it was',
+        'is no finding (CORE-01).',
+        '',
+        '    CSS-11 src/table.vue:12 the header aligns left, its column right: align it right',
+        '',
+        `## ESLint on the added lines: ${findings.length} ${(findings.length === 1) ? 'finding' : 'findings'}`,
+        '',
+    ];
+    for (const finding of findings) {
+        const codes = (finding.codes.length > 0) ? `: ${finding.codes.join(', ')}` : '';
+        lines.push(`- ${finding.file}:${finding.line} ${finding.message} \`${finding.check}\`${codes}`);
+    }
+    if (findings.length === 0) {
+        lines.push('None.');
+    }
+    return `${lines.join('\n')}\n\n${rules_markdown}\n# The diff\n\n\`\`\`\`diff\n${diff}\`\`\`\`\n`;
+}

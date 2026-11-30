@@ -125,6 +125,7 @@ function selector_has_one_per_line(selector)
 module.exports = {
     meta: {
         type: 'layout',
+        docs: {codes: ['CSS-12', 'CSS-13']},
         schema: [],
         messages: {
             selectors: 'Put each selector of a list on its own line, the comma closing the line.',

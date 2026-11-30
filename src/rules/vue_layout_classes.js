@@ -70,6 +70,7 @@ function vue_layout_classes(context)
 module.exports = {
     meta: {
         type: 'suggestion',
+        docs: {codes: ['CSS-02', 'CSS-04', 'CSS-05', 'LINT-08']},
         schema: [{type: 'object', properties: {layout_patterns: {type: 'array', items: {type: 'string'}}}, additionalProperties: false}],
         messages: {
             gap: 'Place "{{name}}" right after the layout group: the flex/grid/split container and its flex-* modifiers.',

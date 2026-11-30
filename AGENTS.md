@@ -32,7 +32,9 @@ every case found.
 
 - `bin/build` writes `docs/rules.html`, `docs/animations.html`,
   `docs/system.html`, `docs/glossaries.html`, `docs/agents.html`,
-  `docs/diagrams.html` and `docs/apis.html` from their Markdown; run it
-  after changing them.
+  `docs/diagrams.html` and `docs/apis.html` from their Markdown, and
+  `docs/rules.jsonld`, the rules as a graph; run it after changing them.
 - `npm run check`: lint, the unit tests, and the built pages unchanged.
 - The browser tests: `node --test tests/browser/*.test.js`.
+- Before a commit, `bin/review`: every finding named by its rule's code
+  and fixed, as [the guide](agents/review_before_commit.md) says.

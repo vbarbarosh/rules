@@ -31,6 +31,7 @@ function vue_hashtag_syntax(context)
 module.exports = {
     meta: {
         type: 'problem',
+        docs: {codes: ['LINT-10']},
         schema: [],
         messages: {
             template: 'The hashtag loader does not rewrite this attribute. Use a supported class attribute with ="..." and no spaces around =.',

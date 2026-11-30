@@ -1356,7 +1356,7 @@ main[data-page="apis"] .prose > h3 {
     </div>
     <h1>Instructions for agents</h1>
     <p class="lede">What is expected of an agent: how it does the work, without the author having to say it each time. Handed to an agent as it is, &quot;work like this&quot;. Kept apart from the rules, which say how the code looks.</p>
-    <p class="stats"><b>6</b> guides</p>
+    <p class="stats"><b>7</b> guides</p>
 </div>
 </header>
 
@@ -1365,7 +1365,7 @@ main[data-page="apis"] .prose > h3 {
         <label class="search">
             <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="filter guides, e.g. states, scope, ask" aria-label="Filter guides">
         </label>
-        <span class="count" id="count">6 guides</span>
+        <span class="count" id="count">7 guides</span>
         <button class="copy-shown" id="copy_shown" type="button" title="Copy the guides shown, as Markdown">Copy</button>
         <div class="pictures pictures-docked" role="group" aria-label="Pictures" title="Pictures">
             <svg class="pictures-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.25"/><path d="M2 12 L6.5 8 L9.5 10.5 L11.5 9 L14 11"/></svg>
@@ -1389,6 +1389,7 @@ main[data-page="apis"] .prose > h3 {
 <a href="#every_point_of_view" data-group="every_point_of_view"><span class="tag">04</span><span class="name">Every point of view</span></a>
 <a href="#data_as_a_picture" data-group="data_as_a_picture"><span class="tag">05</span><span class="name">Data as a picture</span></a>
 <a href="#fixing" data-group="fixing"><span class="tag">06</span><span class="name">Fixing: reproduce it, then fix the cause</span></a>
+<a href="#review_before_commit" data-group="review_before_commit"><span class="tag">07</span><span class="name">Review before the commit</span></a>
 </nav>
 <main data-page="agents">
 <section class="group overview" id="overview">
@@ -1400,6 +1401,7 @@ main[data-page="apis"] .prose > h3 {
 <a class="tile" href="#every_point_of_view"><img class="light" src="../drafts/optimistic-updates.gif" alt="Send is pressed: on the left the comment is nowhere for 2 seconds, then it shows; on the right it shows at once marked Sending, and the mark goes when the server has it" width="1280" height="562"><img class="dark" src="../drafts/optimistic-updates-dark.gif" alt="Send is pressed: on the left the comment is nowhere for 2 seconds, then it shows; on the right it shows at once marked Sending, and the mark goes when the server has it" width="1280" height="562"><span class="name">Every point of view</span><template><p class="peek-head"><b>04</b> Every point of view</p><p class="peek-note">One task is several stories told side by side: how the user uses it, how it is built, how someone would break it.</p></template></a>
 <a class="tile" href="#data_as_a_picture"><img class="light" src="../img/guides/data_as_a_picture.svg" alt="Six questions about the data, each with the kinds of picture that answer it: how it works, what it is made of, where it stands, what went wrong, how much and how often, what it changes" width="1200" height="824"><img class="dark" src="../img/guides/data_as_a_picture-dark.svg" alt="Six questions about the data, each with the kinds of picture that answer it: how it works, what it is made of, where it stands, what went wrong, how much and how often, what it changes" width="1200" height="824"><span class="name">Data as a picture</span><template><p class="peek-head"><b>05</b> Data as a picture</p><p class="peek-note">A reply that carries data shows it as a picture.</p></template></a>
 <a class="tile" href="#fixing"><img class="light" src="../img/guides/fixing.svg" alt="The order of work on a failure, left to right: a failure is reported, its trace only a guess; reproduce it on demand; a red line, no line of fix before this; name the condition in one sentence; decide the response; wire it in at the cause, not where it hurts; only then the reporting" width="1200" height="600"><img class="dark" src="../img/guides/fixing-dark.svg" alt="The order of work on a failure, left to right: a failure is reported, its trace only a guess; reproduce it on demand; a red line, no line of fix before this; name the condition in one sentence; decide the response; wire it in at the cause, not where it hurts; only then the reporting" width="1200" height="600"><span class="name">Fixing</span><template><p class="peek-head"><b>06</b> Fixing: reproduce it, then fix the cause</p><p class="peek-note">Fixing a bug means the system handles one more case.</p></template></a>
+<a class="tile" href="#review_before_commit"><img class="light" src="../img/guides/review_before_commit.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600"><img class="dark" src="../img/guides/review_before_commit-dark.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600"><span class="name">Review before the commit</span><template><p class="peek-head"><b>07</b> Review before the commit</p><p class="peek-note">A change is not ready because ESLint passes. The linter checks a few dozen of the rulebook's rules.</p></template></a>
 </div>
 </section>
 <section class="group use" id="use">
@@ -1415,6 +1417,7 @@ main[data-page="apis"] .prose > h3 {
 - Every point of view: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/every_point_of_view.md
 - Data as a picture: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/data_as_a_picture.md
 - Fixing: reproduce it, then fix the cause: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/fixing.md
+- Review before the commit: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/review_before_commit.md
 Draw the pictures in your replies the way these diagrams say:
 - Sequence diagram: who talks to whom: https://raw.githubusercontent.com/vbarbarosh/rules/main/diagrams/sequence.md
 - One case: today beside fixed: https://raw.githubusercontent.com/vbarbarosh/rules/main/diagrams/case.md
@@ -2128,6 +2131,64 @@ claim; without it, it would have become someone's afternoon.
   one?
 - Was the code path that produces it read, or only the screen that shows it?
 - If none of those hold, is it written as an unreproduced observation?
+</pre>
+</section>
+<section class="group guide" id="review_before_commit">
+<h2><span class="tag">07</span><span class="name">Review before the commit</span></h2>
+<article class="prose">
+<p>A change is not ready because ESLint passes. The linter checks a few dozen of the rulebook's rules; the rest only a reader holds a change to. Before every commit the agent reads its diff against the rules of the files it touches, and names each finding by its rule.</p>
+<p>It is one case of <a href="#consequences_first">Consequences first</a>: what the change must keep is looked at before it goes in, not after the author finds what it broke.</p>
+<a class="figure" href="../img/guides/review_before_commit.svg"><img class="light" src="../img/guides/review_before_commit.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600" loading="lazy"><img class="dark" src="../img/guides/review_before_commit-dark.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600" loading="lazy"></a>
+<h3>Why</h3>
+<p>An agent reads the rules once, as a page of three hundred, and by the commit it holds the few it used. ESLint passes, and the diff still names a function <code>process()</code>, aligns a header left over a column aligned right, writes a commit title in capitals: each a rule no program checks, each a message from the author to point it out. A change's rules are fewer, the ones its files take, and read against its own diff they are found by the one who wrote it.</p>
+<h3>The rule</h3>
+<ol><li><strong>Get the diff's rules.</strong> In the project's folder, <code>bin/review</code> of the rulebook's checkout prints them: what the linter finds on the lines the diff adds, the rules of the changed files and of the commit message, then the diff. Without a checkout, the rules are the groups of <code>docs/rules.jsonld</code> whose <code>files</code> take the changed paths.</li><li><strong>Fix what the linter found</strong> on the added lines.</li><li><strong>Read the diff against each rule no check checks,</strong> the ones marked &quot;No check&quot;. Only the lines the diff adds or changes: code it leaves as it was is not rewritten for a rule (CORE-01).</li><li><strong>Name each finding by its rule:</strong> its code, the file and line, what is wrong and the fix, <code>CSS-11 src/table.vue:12 the header aligns left, its column right</code>. A rule that does not apply is passed over, not listed.</li><li><strong>Fix every finding, then commit.</strong> A finding left as it is goes in the reply, with its code and the reason.</li></ol>
+</article>
+<div class="guide-foot">
+<details class="words"><summary>In the author's words</summary>
+<p></p>
+</details>
+<div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/agents/review_before_commit.md" title="agents/review_before_commit.md">review_before_commit.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
+</div>
+<pre data-md hidden># Review before the commit
+
+A change is not ready because ESLint passes. The linter checks a few dozen
+of the rulebook's rules; the rest only a reader holds a change to. Before
+every commit the agent reads its diff against the rules of the files it
+touches, and names each finding by its rule.
+
+It is one case of [Consequences first](https://github.com/vbarbarosh/rules/blob/main/agents/consequences_first.md): what the
+change must keep is looked at before it goes in, not after the author
+finds what it broke.
+
+![The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/guides/review_before_commit.svg)
+
+## Why
+
+An agent reads the rules once, as a page of three hundred, and by the
+commit it holds the few it used. ESLint passes, and the diff still names a
+function `process()`, aligns a header left over a column aligned right,
+writes a commit title in capitals: each a rule no program checks, each a
+message from the author to point it out. A change's rules are fewer, the
+ones its files take, and read against its own diff they are found by the
+one who wrote it.
+
+## The rule
+
+1. **Get the diff's rules.** In the project's folder, `bin/review` of the
+   rulebook's checkout prints them: what the linter finds on the lines the
+   diff adds, the rules of the changed files and of the commit message,
+   then the diff. Without a checkout, the rules are the groups of
+   `docs/rules.jsonld` whose `files` take the changed paths.
+2. **Fix what the linter found** on the added lines.
+3. **Read the diff against each rule no check checks,** the ones marked
+   &quot;No check&quot;. Only the lines the diff adds or changes: code it leaves as
+   it was is not rewritten for a rule (CORE-01).
+4. **Name each finding by its rule:** its code, the file and line, what is
+   wrong and the fix, `CSS-11 src/table.vue:12 the header aligns left, its
+   column right`. A rule that does not apply is passed over, not listed.
+5. **Fix every finding, then commit.** A finding left as it is goes in the
+   reply, with its code and the reason.
 </pre>
 </section>
 <p class="nothing" id="nothing" hidden>No guide matches that.</p>

@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+
+const ExitCodeError = require('@vbarbarosh/node-helpers/src/errors/ExitCodeError');
+const child_process = require('node:child_process');
+const cli = require('@vbarbarosh/node-helpers/src/cli');
+const format_rules = require('../src/helpers/format_rules');
+const groups_of_files = require('../src/helpers/groups_of_files');
+const path = require('node:path');
+const rules_graph_read = require('../src/helpers/rules_graph_read');
+
+const USAGE = [
+    'usage: rules-for <file>...     the rules of these files, as Markdown; COMMIT_EDITMSG for a commit message',
+    '       rules-for --unchecked   the rules no check of the linter checks',
+].join('\n');
+
+cli(main, report);
+
+// A change's rules from docs/rules.jsonld: the groups whose For patterns
+// take its files, every rule of each.
+function main()
+{
+    const args = process.argv.slice(2);
+    const graph = rules_graph_read();
+    if ((args.length === 1) && (args[0] === '--unchecked')) {
+        process.stdout.write(format_unchecked(graph));
+        return;
+    }
+    if ((args.length === 0) || args.some(v => v.startsWith('-'))) {
+        throw new ExitCodeError(1, USAGE);
+    }
+    const root = root_of(process.cwd());
+    const files = args.map(v => path.relative(root, path.resolve(v)).split(path.sep).join('/'));
+    const groups_with_files = groups_of_files(graph, files);
+    if (groups_with_files.length === 0) {
+        throw new ExitCodeError(1, `rules-for: no group takes ${files.join(', ')}; the For column of docs/rules.md names what each takes`);
+    }
+    process.stdout.write(format_rules(groups_with_files, files));
+}
+
+function report(error)
+{
+    if (!(error instanceof ExitCodeError)) {
+        console.error(error);
+        return;
+    }
+    if (error.message) {
+        console.error(error.message);
+    }
+}
+
+// The paths of a project count from its root, where its For patterns
+// start: the repository holding the folder, or the folder itself.
+function root_of(dir)
+{
+    const result = child_process.spawnSync('git', ['rev-parse', '--show-toplevel'], {cwd: dir, encoding: 'utf8'});
+    return (result.status === 0) ? result.stdout.trim() : dir;
+}
+
+// Every rule no check of the preset checks, by group: what only a reader,
+// or a review, can hold a change to.
+function format_unchecked(graph)
+{
+    const unchecked = graph.rules.filter(v => v.checks.length === 0);
+    const lines = ['# The rules no check checks', '', `${unchecked.length} of ${graph.rules.length} rules`];
+    for (const group of graph.groups) {
+        const rules = group.rules.filter(v => v.checks.length === 0);
+        lines.push('', `## ${group.tag}: ${group.name}, ${rules.length} of ${group.rules.length}`, '');
+        for (const rule of rules) {
+            lines.push(`- ${rule.code} ${rule.name}`);
+        }
+    }
+    return `${lines.join('\n')}\n`;
+}

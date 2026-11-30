@@ -43,6 +43,34 @@ Replace `/app` with the path to this checkout when using it elsewhere. Pass
 individual files for an incremental rollout. Existing violations are errors;
 these commands do not rewrite application files.
 
+## The rules of a change, and the review
+
+`bin/build` also writes `docs/rules.jsonld`: every rule of the three
+indexes as a graph, a node for each group and each rule, linked to its
+group, its source and its pictures, its example as plain text. A group
+names the files its rules apply to, the `For` column of `docs/rules.md`;
+each check names the codes it checks, the plugin's in `meta.docs.codes`,
+ESLint's own in `src/codes_by_check.js`.
+
+```sh
+bin/rules-for src/table.vue        # the rules of a file, as Markdown
+bin/rules-for COMMIT_EDITMSG       # the rules of a commit message
+bin/rules-for --unchecked          # the rules no check checks
+```
+
+`bin/review` is the step before a commit. Run in a project's folder, it
+takes the diff against `HEAD`, new files included, or the one its
+arguments give `git diff` (`--cached`, `HEAD~1`), and prints one Markdown
+brief: what the preset finds on the lines the diff adds, each finding with
+the codes of its check; the rules of the changed files and of the commit
+message; then the diff. Whoever commits, an agent above all, reads the diff
+against each rule no check checks and names every finding by its code:
+
+```sh
+cd /path/to/project
+/app/bin/review
+```
+
 ## Run it with npx
 
 The package ships one executable, `lint`. It takes files or directories,

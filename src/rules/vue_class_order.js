@@ -44,6 +44,7 @@ function vue_class_order(context)
 module.exports = {
     meta: {
         type: 'layout',
+        docs: {codes: ['CSS-01', 'CSS-02', 'CSS-10', 'LINT-09']},
         schema: [{type: 'object', properties: {app_prefixes: {type: 'array', items: {type: 'string'}}, check_dynamic: {type: 'boolean'}}, additionalProperties: false}],
         messages: {
             order: 'Class "{{name}}" is out of order: layout, spacing, sizing, decoration, typography, app classes, local classes last; ph before pv, fs and fw before lh.',

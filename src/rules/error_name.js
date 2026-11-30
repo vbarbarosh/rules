@@ -23,6 +23,6 @@ function error_name(context)
 }
 
 module.exports = {
-    meta: {type: 'suggestion', schema: [], messages: {name: 'Name the caught error "{{name}}", or omit an unused catch binding.'}},
+    meta: {type: 'suggestion', docs: {codes: ['VAR-05', 'VAR-06', 'VAR-17']}, schema: [], messages: {name: 'Name the caught error "{{name}}", or omit an unused catch binding.'}},
     create: error_name,
 };

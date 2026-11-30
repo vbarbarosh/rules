@@ -16,27 +16,30 @@ UI-20 are UIM-01 to UIM-12 since 2026-10-08.
 A retired code is never given to another rule: FMT-06, FILE-22 and LINT-05
 are retired.
 In the canonical forms, `✓` and `✗` are verdicts, not code.
+`For` names the files a group's rules apply to, a commit message as
+`COMMIT_EDITMSG`; `bin/rules-for <file>` gives a change its rules from
+[rules.jsonld](rules.jsonld), the rules as a graph.
 
-| Tag | Group | Rules | |
-|-----|-------|------:|---|
-| CORE | Uniformity | 4 | The rule behind the rules. |
-| NAME | Naming grammar | 18 | Verb morphology decides function or data. |
-| VAR | Variables | 21 | A name states the shape of its data. |
-| FN | Function contracts | 17 | What a prefix promises the caller. |
-| FMT | Formatting | 36 | Braces, breaks, blank lines, comments. |
-| FLOW | Control flow | 14 | Imperative, explicit, no magic. |
-| FILE | File and module structure | 26 | One entry function, one fixed order. |
-| PROJ | Project layout | 31 | A directory is a program; bin/ holds its verbs. |
-| REL | Packaging and release | 6 | Ship a prebuilt dist/. |
-| GIT | Commits | 5 | A lowercase title, scope first; details below; 72 characters a line. |
-| LOG | Logs | 23 | One line, one event, four fields. |
-| CSS | Classes and styles | 13 | A fixed class order; every class has a rule. |
-| SQL | SQL queries | 6 | MySQL: upper-case keywords; the query laid out like code. |
-| VUE | Vue 2 | 25 | Components that behave like the platform. |
-| UI | UI appearance | 11 | How a screen looks. |
-| UIM | UI mechanics | 15 | How a screen works. |
-| DOC | Writing the rules | 16 | How a document in this repo is built. |
-| LINT | Stated by the linter | 11 | Rules that only LINTING.md and the preset spell out. |
+| Tag | Group | Rules | | For |
+|-----|-------|------:|---|-----|
+| CORE | Uniformity | 4 | The rule behind the rules. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `*.css` `*.scss` `*.sass` `*.sql` `bin/*` |
+| NAME | Naming grammar | 18 | Verb morphology decides function or data. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| VAR | Variables | 21 | A name states the shape of its data. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| FN | Function contracts | 17 | What a prefix promises the caller. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| FMT | Formatting | 36 | Braces, breaks, blank lines, comments. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| FLOW | Control flow | 14 | Imperative, explicit, no magic. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| FILE | File and module structure | 26 | One entry function, one fixed order. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| PROJ | Project layout | 31 | A directory is a program; bin/ holds its verbs. | `bin/*` `config/*` `README.md` `package.json` `.gitignore` `.env.example` `Dockerfile` `LICENSE` `icon.svg` `favicon.ico` `manifest.webmanifest` |
+| REL | Packaging and release | 6 | Ship a prebuilt dist/. | `bin/release` `package.json` `dist/**` |
+| GIT | Commits | 5 | A lowercase title, scope first; details below; 72 characters a line. | `COMMIT_EDITMSG` |
+| LOG | Logs | 23 | One line, one event, four fields. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
+| CSS | Classes and styles | 13 | A fixed class order; every class has a rule. | `*.css` `*.scss` `*.sass` `*.vue` `*.html` |
+| SQL | SQL queries | 6 | MySQL: upper-case keywords; the query laid out like code. | `*.sql` `*.php` |
+| VUE | Vue 2 | 25 | Components that behave like the platform. | `*.vue` |
+| UI | UI appearance | 11 | How a screen looks. | `*.css` `*.scss` `*.sass` `*.vue` `*.html` |
+| UIM | UI mechanics | 15 | How a screen works. | `*.vue` `*.html` |
+| DOC | Writing the rules | 16 | How a document in this repo is built. | `*.md` |
+| LINT | Stated by the linter | 11 | Rules that only LINTING.md and the preset spell out. | `*.js` `*.cjs` `*.mjs` `*.vue` `*.css` `*.scss` `*.sass` `*.html` `bin/*` |
 
 | Code | Rule | Canonical form | Source |
 |------|------|----------------|--------|

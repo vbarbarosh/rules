@@ -85,6 +85,7 @@ function return_of(identifier, fn)
 module.exports = {
     meta: {
         type: 'suggestion',
+        docs: {codes: ['VAR-02', 'VAR-04', 'VAR-13']},
         schema: [],
         messages: {
             name: 'Name the locally constructed return value "out".',

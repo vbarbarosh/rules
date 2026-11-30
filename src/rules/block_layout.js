@@ -80,6 +80,7 @@ function block_layout(context)
 module.exports = {
     meta: {
         type: 'layout',
+        docs: {codes: ['FMT-02', 'FMT-03', 'FMT-04', 'FMT-08', 'FMT-09', 'FMT-32']},
         fixable: 'whitespace',
         schema: [],
         messages: {newline: 'Start this token on a new line.', same: 'Keep this opening brace on the declaration line.', noop: 'An empty function is a no-op: write its body as {} on one line.'},

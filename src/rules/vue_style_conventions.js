@@ -58,6 +58,7 @@ function vue_style_conventions(context)
 module.exports = {
     meta: {
         type: 'suggestion',
+        docs: {codes: ['CSS-08', 'CSS-09']},
         schema: [{type: 'object', properties: {app_prefixes: {type: 'array', items: {type: 'string'}}}, additionalProperties: false}],
         messages: {
             include: 'Inside a rule, @include goes first, ahead of the property declarations.',

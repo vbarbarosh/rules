@@ -91,6 +91,7 @@ function expression_is_require(node)
 module.exports = {
     meta: {
         type: 'layout',
+        docs: {codes: ['FILE-08', 'FILE-09', 'FILE-10', 'FILE-11', 'LINT-06']},
         schema: [],
         messages: {
             first: 'Imports and requires must be the first statements in the file.',

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="600" fill="#16181b"/>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" text-anchor="start" font-weight="700">Review before the commit</text>
+<text x="48" y="108" fill="#92958c" font-size="22" text-anchor="start">the diff held to the rules of its files, every finding named by its rule</text>
+<rect x="48" y="170" width="244" height="150" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="170" y="158" fill="#92958c" font-size="20" text-anchor="middle">the diff</text>
+<text x="64" y="204" fill="#72d39c" font-size="17" text-anchor="start" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">+ function process()</text>
+<text x="64" y="234" fill="#72d39c" font-size="17" text-anchor="start" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">+ th { left }</text>
+<text x="64" y="264" fill="#92958c" font-size="17" text-anchor="start" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">  td { right }</text>
+<text x="64" y="294" fill="#92958c" font-size="17" text-anchor="start" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">  old code</text>
+<line x1="298" y1="245" x2="326" y2="245" stroke="#4a4f57" stroke-width="4" stroke-linecap="round"/>
+<path d="M330.0,245.0 L313.4,251.1 L313.4,238.9 Z" fill="#4a4f57"/>
+<rect x="338" y="170" width="190" height="34" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="352" y="193" fill="#92958c" font-size="16" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">GIT</text>
+<rect x="346" y="210" width="190" height="34" rx="10" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="360" y="233" fill="#92958c" font-size="16" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">CSS</text>
+<rect x="354" y="250" width="190" height="34" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="368" y="273" fill="#92958c" font-size="16" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">NAME</text>
+<rect x="362" y="290" width="190" height="92" rx="10" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="376" y="313" fill="#92958c" font-size="16" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">CORE</text>
+<text x="445" y="158" fill="#92958c" font-size="20" text-anchor="middle">its rules</text>
+<text x="376" y="340" fill="#d3d1c9" font-size="16" text-anchor="start" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">a.js a.vue title</text>
+<text x="376" y="366" fill="#d3d1c9" font-size="18" text-anchor="start" font-weight="700">255 rules</text>
+<text x="457" y="408" fill="#92958c" font-size="18" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">rules.jsonld</text>
+<line x1="562" y1="245" x2="592" y2="245" stroke="#4a4f57" stroke-width="4" stroke-linecap="round"/>
+<path d="M596.0,245.0 L579.4,251.1 L579.4,238.9 Z" fill="#4a4f57"/>
+<rect x="604" y="170" width="230" height="64" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="719" y="200" fill="#d3d1c9" font-size="22" text-anchor="middle" font-weight="700">ESLint</text>
+<text x="719" y="224" fill="#92958c" font-size="17" text-anchor="middle">a few dozen rules</text>
+<rect x="604" y="256" width="230" height="82" rx="10" fill="#1b2346" stroke="#9db2ff" stroke-width="3"/>
+<text x="719" y="288" fill="#9db2ff" font-size="22" text-anchor="middle" font-weight="700">review</text>
+<text x="719" y="314" fill="#9db2ff" font-size="17" text-anchor="middle">the rest, read</text>
+<text x="719" y="158" fill="#92958c" font-size="20" text-anchor="middle">checked, then read</text>
+<line x1="838" y1="245" x2="878" y2="245" stroke="#4a4f57" stroke-width="4" stroke-linecap="round"/>
+<path d="M882.0,245.0 L865.4,251.1 L865.4,238.9 Z" fill="#4a4f57"/>
+<text x="1000" y="158" fill="#92958c" font-size="20" text-anchor="middle">findings, by rule</text>
+<rect x="892" y="172" width="218" height="44" rx="22" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="910" y="201" fill="#ff937c" font-size="18" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">NAME-17</text>
+<text x="1094" y="201" fill="#ff937c" font-size="17" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">a.js:1</text>
+<rect x="892" y="228" width="218" height="44" rx="22" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="910" y="257" fill="#ff937c" font-size="18" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">CSS-11</text>
+<text x="1094" y="257" fill="#ff937c" font-size="17" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">a.vue:2</text>
+<rect x="892" y="284" width="218" height="44" rx="22" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="910" y="313" fill="#ff937c" font-size="18" text-anchor="start" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">GIT-02</text>
+<text x="1094" y="313" fill="#ff937c" font-size="17" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">title</text>
+<line x1="1001" y1="348" x2="1001" y2="392" stroke="#72d39c" stroke-width="4" stroke-linecap="round"/>
+<path d="M1001.0,396.0 L994.9,379.4 L1007.1,379.4 Z" fill="#72d39c"/>
+<rect x="892" y="404" width="218" height="56" rx="10" fill="#17281f" stroke="#72d39c" stroke-width="3"/>
+<text x="1001" y="440" fill="#72d39c" font-size="22" text-anchor="middle" font-weight="700">fixed, commit</text>
+<rect x="48" y="470" width="190" height="52" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="143" y="503" fill="#d3d1c9" font-size="20" text-anchor="middle">ESLint passes</text>
+<line x1="244" y1="496" x2="330" y2="496" stroke="#ff937c" stroke-width="4" stroke-linecap="round"/>
+<path d="M334.0,496.0 L317.4,502.1 L317.4,489.9 Z" fill="#ff937c"/>
+<line x1="274" y1="480" x2="302" y2="512" stroke="#ff937c" stroke-width="4" stroke-linecap="round"/>
+<line x1="302" y1="480" x2="274" y2="512" stroke="#ff937c" stroke-width="4" stroke-linecap="round"/>
+<rect x="342" y="470" width="130" height="52" rx="10" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="407" y="503" fill="#ff937c" font-size="20" text-anchor="middle">commit</text>
+<text x="48" y="558" fill="#ff937c" font-size="18" text-anchor="start">no review: the rules no check checks go unread</text>
+<text x="1001" y="500" fill="#92958c" font-size="18" text-anchor="middle">old code is no finding</text>
+<text x="1001" y="526" fill="#92958c" font-size="18" text-anchor="middle">(CORE-01)</text>
+</svg>

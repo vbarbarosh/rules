@@ -10,9 +10,9 @@ between, so the eye follows it as the same thing.
 The rules of the code are in [rules.md](rules.md); these were its ANIM
 group until 2026-10-12, and keep their codes.
 
-| Tag | Group | Rules | |
-|-----|-------|------:|---|
-| ANIM | Animations | 16 | How a screen moves. |
+| Tag | Group | Rules | | For |
+|-----|-------|------:|---|-----|
+| ANIM | Animations | 16 | How a screen moves. | `*.css` `*.scss` `*.sass` `*.vue` `*.html` |
 
 | Code | Rule | Canonical form | Source |
 |------|------|----------------|--------|
