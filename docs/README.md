@@ -261,11 +261,3 @@ user_by_id[id]     // right
 | Many per key          | `users_by_role`              |
 | Reordered array       | `users_sorted_by_signup`     |
 | Derived value         | `user_from_token(token)`     |
-
-## Related
-
-- [Naming is Hard: Let's Do Better - Kate Gregory - NDC TechTown 2024](https://youtu.be/aiy5TrU-Hwc?si=ns7DAQ2sXZcV7mj9&t=1179)
-- https://github.com/WhiteHouse/api-standards
-- https://spring.io/guides/gs/rest-service
-- https://codeguide.co/
-- https://github.com/erikthedeveloper/code-review-emoji-guide
