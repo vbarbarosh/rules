@@ -196,7 +196,8 @@ function find_faults()
                 return false;
             }
         }
-        return true;
+        // On every edge's line: a box with no area, a narrow one shrunk by its margin, holds nothing
+        return sign !== 0;
     }
 
     function is_filled(element) {
