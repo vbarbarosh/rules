@@ -129,7 +129,7 @@ function, a system above calling them; on a page of its own:
 How a program handles its errors, on a page of its own:
 [errors.html](errors.html).
 
-- [drafts/errors.md](../drafts/errors.md) — one global handler, every error thrown; only a `UserFriendlyError`'s message is returned, any other error at most "error" or "failed"; its message and a `user_friendly_status` hold nothing secret
+- [drafts/errors.md](../drafts/errors.md) — one global handler, every error thrown; only a `UserFriendlyError`'s message is returned, any other error at most "error" or "failed"; its message and a `user_friendly_status` hold nothing secret; every error response carries its request's uid
 
 ## Vue 2
 

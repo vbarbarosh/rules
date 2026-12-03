@@ -1543,7 +1543,7 @@ footer .lead {
     <h1>Errors</h1>
     <p class="lede">How a program handles its errors:</p>
     <ul class="lede-list"><li>one global handler</li><li>every error is an exception</li><li>only user-friendly error messages are allowed to be returned</li><li>for any other error, at most &quot;error&quot; or &quot;failed&quot;</li></ul>
-    <p class="stats"><b>3</b> rules<i>·</i><b>1</b> group<i>·</i><b>1</b> source</p>
+    <p class="stats"><b>4</b> rules<i>·</i><b>1</b> group<i>·</i><b>1</b> source</p>
 </div>
 </header>
 
@@ -1552,7 +1552,7 @@ footer .lead {
         <label class="search">
             <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="filter rules, e.g. handler, message, secret" aria-label="Filter rules">
         </label>
-        <span class="count" id="count">3 rules</span>
+        <span class="count" id="count">4 rules</span>
         <button class="copy-shown" id="copy_shown" type="button" title="Copy the rules shown, as Markdown">Copy</button>
         <div class="pictures pictures-docked" role="group" aria-label="Pictures" title="Pictures">
             <svg class="pictures-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.25"/><path d="M2 12 L6.5 8 L9.5 10.5 L11.5 9 L14 11"/></svg>
@@ -1569,7 +1569,7 @@ footer .lead {
 <div class="wrap layout">
 <nav class="groups" aria-label="Groups">
 <a href="#overview" data-group="overview"><span class="tag">ALL</span><span class="name">At a glance</span><span class="n"></span></a>
-<a href="#ERR" data-group="ERR"><span class="tag">ERR</span><span class="name">Errors</span><span class="n">3</span></a>
+<a href="#ERR" data-group="ERR"><span class="tag">ERR</span><span class="name">Errors</span><span class="n">4</span></a>
 </nav>
 <main>
 <section class="group overview" id="overview">
@@ -1578,6 +1578,7 @@ footer .lead {
 <a class="tile" href="#ERR-01"><img class="light" src="../img/rules/err_one_global_handler.svg" alt="An error returned as a value is lost by a caller that does not check it; every error thrown, from anywhere, ends in the one global handler" width="1200" height="540"><img class="dark" src="../img/rules/err_one_global_handler-dark.svg" alt="An error returned as a value is lost by a caller that does not check it; every error thrown, from anywhere, ends in the one global handler" width="1200" height="540"><span class="name">One global handler; every error is an exception</span><template><p class="peek-head"><b>ERR-01</b> One global handler; every error is an exception</p><p class="peek-note">A project has one global handler for its errors, and every error is thrown as an exception, never returned as a value.</p></template></a>
 <a class="tile" href="#ERR-02"><img class="light" src="../img/rules/err_only_user_friendly_message.svg" alt="A UserFriendlyError thrown in the code goes through the handler and its message is returned; a library's error, a password in its text, reaches the handler and only &quot;Error&quot; is returned" width="1200" height="510"><img class="dark" src="../img/rules/err_only_user_friendly_message-dark.svg" alt="A UserFriendlyError thrown in the code goes through the handler and its message is returned; a library's error, a password in its text, reaches the handler and only &quot;Error&quot; is returned" width="1200" height="510"><span class="name">Only user-friendly error messages are returned</span><template><p class="peek-head"><b>ERR-02</b> Only user-friendly error messages are returned</p><p class="peek-note">The handler checks the class: an exception that is a UserFriendlyError, or a subclass of it (UserFriendlyException in PHP).</p></template></a>
 <a class="tile" href="#ERR-03"><img class="light" src="../img/rules/err_nothing_secret.svg" alt="A database URL with its password in a UserFriendlyError and a signed URL with its token in a status line reach the person; beside them a message and a status written for the person, nothing in them to hide" width="1200" height="590"><img class="dark" src="../img/rules/err_nothing_secret-dark.svg" alt="A database URL with its password in a UserFriendlyError and a signed URL with its token in a status line reach the person; beside them a message and a status written for the person, nothing in them to hide" width="1200" height="590"><span class="name">A text written for the person holds nothing secret</span><template><p class="peek-head"><b>ERR-03</b> A text written for the person holds nothing secret</p><p class="peek-note">The message of a UserFriendlyError and a user_friendly_status are meant to reach the person as they are, so nothing secret goes into them.</p></template></a>
+<a class="tile" href="#ERR-04"><img class="light" src="../img/rules/err_response_with_request_uid.svg" alt="A UserFriendlyError answered with its message as written and its request_uid beside it; any other error answered with Failed and its uid, in the message and in request_uid, which a grep of the logs turns into every line of that request; below them the uid written into a UserFriendlyError message" width="1200" height="640"><img class="dark" src="../img/rules/err_response_with_request_uid-dark.svg" alt="A UserFriendlyError answered with its message as written and its request_uid beside it; any other error answered with Failed and its uid, in the message and in request_uid, which a grep of the logs turns into every line of that request; below them the uid written into a UserFriendlyError message" width="1200" height="640"><span class="name">An error response is its message and the request's uid</span><template><p class="peek-head"><b>ERR-04</b> An error response is its message and the request's uid</p><p class="peek-note">The handler answers every error with an object: message, and request_uid, the request's uid, one string with its req_ prefix.</p></template></a>
 </div>
 </section>
 <section class="group" id="ERR">
@@ -1605,6 +1606,16 @@ other errors      → "error" or "failed", at most</pre><button class="copy" typ
 throw new UserFriendlyError(  <span class="no">✗ no</span>
     `Cannot reach ${db_url}`);</pre><button class="copy" type="button">Copy</button></div>
 <div class="figures"><a class="figure" href="../img/rules/err_nothing_secret.svg"><img class="light" src="../img/rules/err_nothing_secret.svg" alt="A database URL with its password in a UserFriendlyError and a signed URL with its token in a status line reach the person; beside them a message and a status written for the person, nothing in them to hide" width="1200" height="590" loading="lazy"><img class="dark" src="../img/rules/err_nothing_secret-dark.svg" alt="A database URL with its password in a UserFriendlyError and a signed URL with its token in a status line reach the person; beside them a message and a status written for the person, nothing in them to hide" width="1200" height="590" loading="lazy"></a></div>
+</article>
+<article class="rule" id="ERR-04">
+<a class="code" href="#ERR-04">ERR-04</a>
+<div class="text"><p><strong>An error response is its message and the request's uid.</strong> The handler answers every error with an object: <code>message</code>, and <code>request_uid</code>, the request's uid, one string with its <code>req_</code> prefix, <code>req_cd8e5vqp</code>: the same in the response, in the message and in every log line of that request, as its group's uid (LOG-05). For any other error the message is "error" or "failed" with the uid after it, <code>Failed • req_cd8e5vqp</code>: the person sees the code and can quote it, and nothing of the exception goes in (ERR-02). A <code>UserFriendlyError</code>'s message is written for the person and stays as written: its uid is only in <code>request_uid</code>. Other properties may carry details. A grep of the logs for the uid finds every line of that request.</p><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/drafts/errors.md" title="drafts/errors.md">errors.md</a><button class="copy-rule" type="button" title="Copy this rule as Markdown">Copy</button></div>
+<div class="form"><pre>{"message": "Failed • req_cd8e5vqp",
+ "request_uid": "req_cd8e5vqp"}
+
+{"message": "A folder named Drafts exists",
+ "request_uid": "req_c7r1n4ws"}</pre><button class="copy" type="button">Copy</button></div>
+<div class="figures"><a class="figure" href="../img/rules/err_response_with_request_uid.svg"><img class="light" src="../img/rules/err_response_with_request_uid.svg" alt="A UserFriendlyError answered with its message as written and its request_uid beside it; any other error answered with Failed and its uid, in the message and in request_uid, which a grep of the logs turns into every line of that request; below them the uid written into a UserFriendlyError message" width="1200" height="640" loading="lazy"><img class="dark" src="../img/rules/err_response_with_request_uid-dark.svg" alt="A UserFriendlyError answered with its message as written and its request_uid beside it; any other error answered with Failed and its uid, in the message and in request_uid, which a grep of the logs turns into every line of that request; below them the uid written into a UserFriendlyError message" width="1200" height="640" loading="lazy"></a></div>
 </article>
 </section>
 <p class="nothing" id="nothing" hidden>No rule matches that.</p>

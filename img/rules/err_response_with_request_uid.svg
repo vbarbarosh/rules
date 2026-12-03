@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="640" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">An error response: its message and the request's uid</text>
+<text x="48" y="108" fill="#686a61" font-size="22">request_uid beside the message; a bare "Failed" shows the uid in its message too</text>
+<rect x="48" y="150" width="560" height="110" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="68" y="178" fill="#1a7443" font-size="14">a UserFriendlyError</text>
+<text x="68" y="208" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{"message": "A folder named Drafts exists",</text>
+<text x="68" y="234" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve"> "request_uid": "<tspan fill="#2743b8" font-weight="700">req_c7r1n4ws</tspan>"}</text>
+<rect x="48" y="300" width="560" height="110" rx="8" fill="#f6f3ec" stroke="#a19f93" stroke-width="2"/>
+<text x="68" y="328" fill="#686a61" font-size="14">any other error: the word and the uid, nothing more</text>
+<text x="68" y="358" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{"message": "Failed • <tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>",</text>
+<text x="68" y="384" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve"> "request_uid": "<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>"}</text>
+<rect x="700" y="150" width="452" height="260" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="720" y="178" fill="#2743b8" font-size="14">the logs: grep req_cd8e5vqp</text>
+<text x="720" y="210" fill="#191a17" font-size="13" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>][group_spawn]</text>
+<text x="720" y="236" fill="#191a17" font-size="13" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>][http_request_begin] POST /folders</text>
+<text x="720" y="262" fill="#191a17" font-size="13" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>][db_query_begin]</text>
+<text x="720" y="288" fill="#191a17" font-size="13" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>][db_query_end_error] ETIMEDOUT</text>
+<text x="720" y="314" fill="#191a17" font-size="13" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#2743b8" font-weight="700">req_cd8e5vqp</tspan>][http_request_end] 500</text>
+<text x="720" y="352" fill="#686a61" font-size="15">every line of that request,</text>
+<text x="720" y="378" fill="#686a61" font-size="15">the error behind "Failed" too</text>
+<line x1="614" y1="378" x2="692" y2="330" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="48" y="450" width="560" height="90" rx="8" fill="none" stroke="#b2341f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="68" y="480" fill="#b2341f" font-size="15" font-weight="700">✗ the uid inside a UserFriendlyError's message</text>
+<text x="68" y="514" fill="#191a17" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{"message": "A folder named Drafts exists • req_c7r1n4ws"}</text>
+<text x="640" y="484" fill="#686a61" font-size="15">a text written for the person,</text>
+<text x="640" y="510" fill="#686a61" font-size="15">with a code mixed into it</text>
+<text x="48" y="598" fill="#686a61" font-size="21">Every error response carries request_uid; a bare "Failed" shows it in its message too.</text>
+</svg>
