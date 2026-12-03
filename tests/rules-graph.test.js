@@ -11,12 +11,12 @@ const test = require('node:test');
 
 const root_dir = path.join(__dirname, '..');
 
-test('the graph holds every rule of the four indexes, each linked to its group', function () {
+test('the graph holds every rule of the three indexes, each linked to its group', function () {
     const graph = JSON.parse(fs.readFileSync(path.join(root_dir, 'docs/rules.jsonld'), 'utf8'));
     const nodes = graph['@graph'];
     const group_ids = new Set(nodes.filter(v => v['@type'] === 'Group').map(v => v['@id']));
     const rules = nodes.filter(v => v['@type'] === 'Rule');
-    const rows = ['rules', 'animations', 'system', 'errors'].flatMap(v => fs.readFileSync(path.join(root_dir, `docs/${v}.md`), 'utf8').match(/^\| [A-Z]+-\d+ \|/gm));
+    const rows = ['rules', 'animations', 'system'].flatMap(v => fs.readFileSync(path.join(root_dir, `docs/${v}.md`), 'utf8').match(/^\| [A-Z]+-\d+ \|/gm));
     assert.equal(rules.length, rows.length);
     for (const rule of rules) {
         assert.ok(group_ids.has(rule.group), `${rule.code}: ${rule.group}`);

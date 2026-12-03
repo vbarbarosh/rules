@@ -62,15 +62,6 @@ keeps its own credit under References as well.
   Ben Shneiderman: the treemap draws his kind
   ([diagrams/treemap.md](../diagrams/treemap.md)).
 
-## Libraries the rules name
-
-- [@vbarbarosh/node-helpers](https://github.com/vbarbarosh/node-helpers):
-  helpers for JavaScript and Node.js. Its
-  [UserFriendlyError](https://github.com/vbarbarosh/node-helpers/blob/main/src/errors/UserFriendlyError.js)
-  is the one error the person sees ([Errors](errors.md), ERR-01); `cli` runs
-  an executable (FILE-04), `clamp` holds a value between two bounds
-  (FLOW-13).
-
 ## Pictures and code taken from elsewhere
 
 - [The Rebalancer theme switch](https://facebook.github.io/rebalancer/docs/intro/),

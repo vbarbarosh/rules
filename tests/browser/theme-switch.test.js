@@ -6,7 +6,7 @@ const {chromium} = require('playwright');
 
 // Run with Playwright and Chromium installed: node --test tests/browser/theme-switch.test.js
 const root_dir = path.join(__dirname, '../..');
-const PAGE_FILES = ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/glossaries.html', 'formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/scroll-anchoring.html'];
+const PAGE_FILES = ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/glossaries.html', 'formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/scroll-anchoring.html'];
 const HEADER_PAGE_FILES = [...PAGE_FILES.filter(v => v !== 'drafts/scroll-anchoring.html'), 'drafts/animations.html'];
 // The widths where a one-line header stops fitting, and the ones around them.
 const HEADER_WIDTHS = [320, 375, 640, 641, 720, 721, 768, 909, 1024, 1066, 1083, 1280];

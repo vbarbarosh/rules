@@ -1151,32 +1151,3 @@ JavaScript, is an antipattern: its question marks hide what it does. It
 is written as an ordinary `if`/`else` instead, the value tested once and
 assigned in each branch. One operator alone stays. It stands in the FLOW
 group, after FLOW-13. Existing code is not rewritten for it (CORE-01).
-
-## MP-104 — Errors: the user-friendly error, on a page of its own
-
-**Scope:** ERR-01 to ERR-09, SHOW-01 to SHOW-05, STAT-01 to STAT-04,
-[user-friendly errors](drafts/user_friendly_errors.md),
-[user-friendly status](drafts/user_friendly_status.md),
-[Errors](docs/errors.md).
-**Approved:** 2026-12-03.
-
-How a program handles its errors gets one page, Errors, and it opens with
-the approach: the person sees only a `UserFriendlyError` of
-`@vbarbarosh/node-helpers`, or a subclass of it. Its sentence is written in
-the code for the person, so nothing secret gets into it; any other error
-came from outside and nobody knows what its text holds, so the person reads
-only that an error occurred, with the request's uid to quote to support. A
-refusal is that class, `UserFriendlyException` in PHP, with its sentence and
-its HTTP status, thrown before anything changes, answered by one middleware
-with `log_uid`, logged as a line and never sent to Sentry; any other error
-is a bug, answered 500 and sent to Sentry, and neither it nor its text is
-made user-friendly. A refused job keeps its sentence as `user_friendly_error`; an
-AI client gets the refusal as a tool result with `isError`. On the page its
-own checks throw `UserFriendlyError`, one handler shows every error and
-reports only what nobody answered, the reason comes only from a
-user-friendly error, in a line rather than a window, and a retry stops on a
-refusal. A long task's status is written the same way, a line ready to show,
-written to fd 3, passed up by its worker and kept in the job's record as
-`user_friendly_status`. The examples are made generic, no product or
-service of its own; the wrappers named are those of user-friendly-status.
-Existing code is not rewritten for it (CORE-01).
