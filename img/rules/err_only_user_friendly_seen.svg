@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="580" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Only a UserFriendlyError reaches the person</text>
+<text x="48" y="108" fill="#686a61" font-size="22">its sentence is written in the code, for them; another error's text may hold anything</text>
+<rect x="48" y="150" width="500" height="110" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="68" y="178" fill="#1a7443" font-size="14">written in our code, for the person</text>
+<text x="68" y="208" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">throw new UserFriendlyError(</text>
+<text x="68" y="234" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">    'A folder named Drafts is already here');</text>
+<rect x="620" y="150" width="532" height="110" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="640" y="178" fill="#686a61" font-size="14">what the person sees</text>
+<text x="640" y="210" fill="#191a17" font-size="17">A folder named Drafts is already here</text>
+<text x="640" y="238" fill="#1a7443" font-size="14">its sentence, as it is</text>
+<line x1="554" y1="205" x2="612" y2="205" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="48" y="300" width="500" height="110" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="68" y="328" fill="#b8650a" font-size="14">from outside: a library, a driver, a service</text>
+<text x="68" y="358" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Error: connect</text>
+<text x="68" y="384" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">postgres://app:<tspan fill="#b2341f" font-weight="700">s3cret</tspan>@db failed</text>
+<rect x="620" y="300" width="532" height="110" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="640" y="328" fill="#686a61" font-size="14">what the person sees</text>
+<text x="640" y="360" fill="#191a17" font-size="17">An error occurred · cd8e5vqp</text>
+<text x="640" y="388" fill="#b8650a" font-size="14">no text of its own; the request's uid, to quote to support</text>
+<line x1="554" y1="345" x2="612" y2="345" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="620" y="440" width="532" height="70" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="640" y="466" fill="#686a61" font-size="14">for the developer</text>
+<text x="640" y="494" fill="#191a17" font-size="16">Sentry, and every log line under cd8e5vqp</text>
+<line x1="554" y1="380" x2="612" y2="462" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="48" y="556" fill="#686a61" font-size="21">What the person sees is only what the code wrote for them; the uid leads to the rest.</text>
+</svg>

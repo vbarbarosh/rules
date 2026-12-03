@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="564" viewBox="0 0 1200 564" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="564" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">The worker passes each line up</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the job's record keeps the last one; the page polls it and shows it</text>
+<rect x="48" y="150" width="300" height="144" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="184" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">$ render a.psd</text>
+<text x="68" y="216" fill="#686a61" font-size="15">writes to fd 3</text>
+<text x="68" y="244" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Rendering: 2 of 8 sizes</text>
+<text x="68" y="270" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Rendering: 3 of 8 sizes</text>
+<line x1="354" y1="222" x2="410" y2="222" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="382" y="202" fill="#2743b8" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">fd 3</text>
+<rect x="418" y="150" width="300" height="144" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="438" y="184" fill="#191a17" font-size="18" font-weight="700">the worker</text>
+<text x="438" y="216" fill="#686a61" font-size="15">sends Started..., then each line</text>
+<text x="438" y="244" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Started...</text>
+<text x="438" y="270" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Rendering: 3 of 8 sizes</text>
+<line x1="724" y1="222" x2="780" y2="222" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="752" y="202" fill="#2743b8" font-size="15" text-anchor="middle">up</text>
+<rect x="788" y="150" width="364" height="144" rx="8" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="808" y="184" fill="#191a17" font-size="18" font-weight="700">the job's record</text>
+<text x="808" y="216" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">status: running</text>
+<text x="808" y="244" fill="#2743b8" font-size="15" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">user_friendly_status:</text>
+<text x="808" y="270" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">  'Rendering: 3 of 8 sizes'</text>
+<line x1="568" y1="300" x2="568" y2="344" stroke="#a19f93" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<rect x="48" y="350" width="672" height="110" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="380" fill="#686a61" font-size="15">each line goes up as a message</text>
+<text x="68" y="410" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{"uid": "…", "type": "user_friendly_status",</text>
+<text x="68" y="436" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve"> "value": "Rendering: 3 of 8 sizes"}</text>
+<line x1="970" y1="300" x2="970" y2="344" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="988" y="328" fill="#2743b8" font-size="15">polls</text>
+<rect x="788" y="352" width="364" height="120" rx="10" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="808" y="384" fill="#191a17" font-size="17" font-weight="700">Jobs</text>
+<line x1="790" y1="398" x2="1150" y2="398" stroke="#d9d5c7" stroke-width="2" stroke-linecap="round"/>
+<text x="808" y="428" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">a.psd</text>
+<text x="870" y="428" fill="#191a17" font-size="16">Rendering: 3 of 8 sizes</text>
+<rect x="808" y="444" width="324" height="10" rx="5" fill="#efece2"/>
+<rect x="808" y="444" width="121.5" height="10" rx="5" fill="#1a7443"/>
+<text x="48" y="528" fill="#686a61" font-size="21">Its stdout and stderr go to the log; only fd 3 goes up to the page.</text>
+</svg>

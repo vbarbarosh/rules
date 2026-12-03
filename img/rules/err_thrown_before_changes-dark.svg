@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="560" fill="#16181b"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Thrown before anything changes</text>
+<text x="48" y="108" fill="#92958c" font-size="22">every check stands before the first write, so a refusal leaves nothing half done</text>
+<rect x="48" y="150" width="540" height="324" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="72" y="188" fill="#d3d1c9" font-size="20" font-weight="700">Checked while moving</text>
+<rect x="72" y="206" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="88" y="229" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check a.png</text>
+<text x="278" y="229" fill="#92958c" font-size="16">ok</text>
+<rect x="72" y="246" width="492" height="34" rx="6" fill="#3a2a12" stroke="#ffb257" stroke-width="1.5"/>
+<text x="88" y="269" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">move  a.png</text>
+<text x="278" y="269" fill="#ffb257" font-size="16">moved</text>
+<rect x="72" y="286" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="88" y="309" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check b.png</text>
+<text x="278" y="309" fill="#92958c" font-size="16">ok</text>
+<rect x="72" y="326" width="492" height="34" rx="6" fill="#3a2a12" stroke="#ffb257" stroke-width="1.5"/>
+<text x="88" y="349" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">move  b.png</text>
+<text x="278" y="349" fill="#ffb257" font-size="16">moved</text>
+<rect x="72" y="366" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="88" y="389" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check c.png</text>
+<text x="278" y="389" fill="#d3d1c9" font-size="16" font-weight="700">refused</text>
+<text x="72" y="450" fill="#ff937c" font-size="17">✗ two moved, one not: the move half done</text>
+<rect x="612" y="150" width="540" height="324" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="636" y="188" fill="#d3d1c9" font-size="20" font-weight="700">Checked first</text>
+<rect x="636" y="206" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="652" y="229" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check a.png</text>
+<text x="842" y="229" fill="#92958c" font-size="16">ok</text>
+<rect x="636" y="246" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="652" y="269" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check b.png</text>
+<text x="842" y="269" fill="#92958c" font-size="16">ok</text>
+<rect x="636" y="286" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="652" y="309" fill="#d3d1c9" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">check c.png</text>
+<text x="842" y="309" fill="#d3d1c9" font-size="16" font-weight="700">refused</text>
+<rect x="636" y="326" width="492" height="34" rx="6" fill="#16181b" stroke="#2c3035" stroke-width="1.5"/>
+<text x="652" y="349" fill="#92958c" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">move</text>
+<text x="842" y="349" fill="#92958c" font-size="16">never reached</text>
+<text x="636" y="450" fill="#72d39c" font-size="17">✓ refused, nothing changed</text>
+<text x="48" y="528" fill="#92958c" font-size="21">Every check first, then the writes: a refusal finds everything as it was.</text>
+</svg>

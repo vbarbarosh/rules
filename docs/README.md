@@ -2,8 +2,9 @@
 
 The rules of [vbarbarosh/rules](../README.md), document by document. Every rule
 is also in [the rule index](rules.html), one row each; the animation rules
-are in [their own](animations.html), and the rules of a system, still
-settling, in [theirs](system.html).
+are in [their own](animations.html), the rules of a system, still
+settling, in [theirs](system.html), and how a program handles its errors
+in [Errors](errors.html).
 
 ## Everything should look uniform
 
@@ -122,6 +123,17 @@ function, a system above calling them; on a page of its own:
 
 - [drafts/history.md](../drafts/history.md) — three kinds of record per model, each pointing up to its command, two levels always
 - [drafts/commands.md](../drafts/commands.md) — a system is its commands first, called from above, never by one another; each drawn, run by hand at any time, seen by its pages, guarding itself
+
+## Errors
+
+How a program handles its errors, by the user-friendly error: the person
+sees only a `UserFriendlyError`, its sentence written in the code for them;
+anything else, only that an error occurred and the request's uid. A long
+task's status line is written the same way. On a page of its own:
+[errors.html](errors.html).
+
+- [drafts/user_friendly_errors.md](../drafts/user_friendly_errors.md) — only a `UserFriendlyError` reaches the person, one exception with its sentence and status, answered in one place, logged and never sent to Sentry; on the page one handler, the sentence in a line
+- [drafts/user_friendly_status.md](../drafts/user_friendly_status.md) — a long task says where it stands in a line ready to show, written to fd 3, passed up by its worker to the page
 
 ## Vue 2
 

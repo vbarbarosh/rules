@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="560" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="arrow_bad" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A user-friendly error is a log line, never Sentry</text>
+<text x="48" y="108" fill="#686a61" font-size="22">UserFriendlyException is on the don't-report list; Sentry keeps what nobody answered</text>
+<rect x="48" y="178" width="256" height="64" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="176" y="216" fill="#191a17" font-size="16" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">UserFriendlyException</text>
+<line x1="310" y1="210" x2="348" y2="210" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="356" y="150" width="796" height="124" rx="10" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="376" y="176" fill="#686a61" font-size="15" font-weight="700">the request's group, cd8e5vqp</text>
+<text x="376" y="199" fill="#686a61" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[cd8e5vqp][http_request_begin] POST /folders</text>
+<rect x="368" y="211" width="772" height="32" rx="6" fill="#dcefe3" stroke="#1a7443" stroke-width="1.5"/>
+<text x="376" y="230" fill="#191a17" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[cd8e5vqp][user_answer] UserFriendlyException A folder named Drafts is already here</text>
+<text x="376" y="262" fill="#686a61" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[cd8e5vqp][http_request_end] 422 0.018s</text>
+<path d="M176 248 V322 H348" fill="none" stroke="#b2341f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow_bad)"/>
+<rect x="356" y="296" width="200" height="52" rx="8" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="456" y="329" fill="#b2341f" font-size="19" text-anchor="middle" text-decoration="line-through">Sentry</text>
+<text x="576" y="328" fill="#b2341f" font-size="17">✗ never sent: on the don't-report list</text>
+<rect x="48" y="396" width="256" height="64" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="176" y="434" fill="#191a17" font-size="16" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">TypeError</text>
+<line x1="310" y1="428" x2="348" y2="428" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="356" y="390" width="796" height="76" rx="10" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="376" y="434" fill="#191a17" font-size="19" font-weight="700">Sentry</text>
+<text x="476" y="420" fill="#191a17" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">TypeError: Cannot read properties of undefined</text>
+<text x="476" y="446" fill="#686a61" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">log_uid: cf2m7xw4</text>
+<text x="48" y="528" fill="#686a61" font-size="21">Sentry keeps only what nobody answered: each event there is a bug to fix.</text>
+</svg>

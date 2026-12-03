@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="560" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A refused job keeps its sentence in its record</text>
+<text x="48" y="108" fill="#686a61" font-size="22">shown in its row, and told apart from a failure, which goes to Sentry</text>
+<rect x="48" y="150" width="848" height="324" rx="12" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="72" y="188" fill="#191a17" font-size="20" font-weight="700">Jobs</text>
+<rect x="64" y="206" width="816" height="76" rx="8" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="84" y="250" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">intro.mp4</text>
+<rect x="210" y="228" width="112" height="32" rx="16" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="266" y="250" fill="#b8650a" font-size="15" font-weight="700" text-anchor="middle">running</text>
+<text x="342" y="238" fill="#191a17" font-size="17">Rendering: 3 of 8 sizes</text>
+<text x="342" y="264" fill="#686a61" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">user_friendly_status</text>
+<rect x="64" y="290" width="816" height="76" rx="8" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="84" y="334" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">teaser.mp4</text>
+<rect x="210" y="312" width="112" height="32" rx="16" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="266" y="334" fill="#2743b8" font-size="15" font-weight="700" text-anchor="middle">refused</text>
+<text x="342" y="322" fill="#191a17" font-size="17">The video is longer than 60 seconds; trim it first</text>
+<text x="342" y="348" fill="#686a61" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">user_friendly_error</text>
+<rect x="64" y="374" width="816" height="76" rx="8" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="84" y="418" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">promo.mp4</text>
+<rect x="210" y="396" width="112" height="32" rx="16" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="266" y="418" fill="#b2341f" font-size="15" font-weight="700" text-anchor="middle">failed</text>
+<text x="342" y="406" fill="#191a17" font-size="17">An error occurred · cd8e5vqp</text>
+<text x="342" y="432" fill="#686a61" font-size="14">no sentence: generic words and its uid</text>
+<rect x="560" y="252" width="296" height="8" rx="4" fill="#e8e5d9"/>
+<rect x="560" y="252" width="111" height="8" rx="4" fill="#1a7443"/>
+<line x1="886" y1="412" x2="948" y2="412" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="956" y="374" width="196" height="76" rx="10" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="1054" y="406" fill="#191a17" font-size="18" font-weight="700" text-anchor="middle">Sentry</text>
+<text x="1054" y="432" fill="#b8650a" font-size="15" text-anchor="middle">the failure, to fix</text>
+<text x="48" y="528" fill="#686a61" font-size="21">A refused job is an answer, as a refused request is; only a failure is a bug.</text>
+</svg>

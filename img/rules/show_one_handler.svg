@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="540" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">One handler for every error</text>
+<text x="48" y="108" fill="#686a61" font-size="22">it shows every one; Sentry gets only what nobody answered</text>
+<rect x="48" y="160" width="316" height="62" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="66" y="187" fill="#191a17" font-size="16" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">UserFriendlyError</text>
+<text x="66" y="210" fill="#686a61" font-size="15">Enter the title</text>
+<line x1="370" y1="191" x2="412" y2="191" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="48" y="236" width="316" height="62" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="66" y="263" fill="#191a17" font-size="14" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">422 {…, "log_uid": "cd8e5vqp"}</text>
+<text x="66" y="286" fill="#686a61" font-size="15">the backend's refusal</text>
+<line x1="370" y1="267" x2="412" y2="267" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="48" y="312" width="316" height="62" rx="8" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="66" y="339" fill="#191a17" font-size="16" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Network Error</text>
+<text x="66" y="362" fill="#686a61" font-size="15">a lost connection</text>
+<line x1="370" y1="343" x2="412" y2="343" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="48" y="388" width="316" height="62" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="66" y="415" fill="#191a17" font-size="16" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">TypeError</text>
+<text x="66" y="438" fill="#686a61" font-size="15">a bug</text>
+<line x1="370" y1="419" x2="412" y2="419" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="420" y="160" width="220" height="290" rx="10" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="530" y="302" fill="#191a17" font-size="17" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">error_handle()</text>
+<text x="530" y="328" fill="#686a61" font-size="15" text-anchor="middle">one for all</text>
+<rect x="700" y="150" width="452" height="222" rx="12" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="720" y="178" fill="#686a61" font-size="15" font-weight="700">shown, all four</text>
+<rect x="716" y="192" width="420" height="34" rx="6" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="732" y="215" fill="#191a17" font-size="15"><tspan font-weight="700">Create</tspan> · Enter the title</text>
+<rect x="716" y="234" width="420" height="34" rx="6" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="732" y="257" fill="#191a17" font-size="15"><tspan font-weight="700">Save</tspan> · A folder named Drafts is already here</text>
+<rect x="716" y="276" width="420" height="34" rx="6" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="732" y="299" fill="#191a17" font-size="15"><tspan font-weight="700">Save</tspan> · No connection. Check it and try again.</text>
+<rect x="716" y="318" width="420" height="34" rx="6" fill="#efece2" stroke="#d9d5c7" stroke-width="1.5"/>
+<text x="732" y="341" fill="#191a17" font-size="15"><tspan font-weight="700">Save</tspan> · Something failed. Try again.</text>
+<line x1="646" y1="262" x2="692" y2="262" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="700" y="394" width="452" height="56" rx="8" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="720" y="428" fill="#191a17" font-size="18" font-weight="700">Sentry</text>
+<text x="800" y="428" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">TypeError</text>
+<text x="1132" y="428" fill="#b8650a" font-size="15" text-anchor="end">only what nobody answered</text>
+<line x1="646" y1="422" x2="692" y2="422" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="48" y="506" fill="#686a61" font-size="21">log_uid tells the backend's refusal from a proxy's page of the same status.</text>
+</svg>

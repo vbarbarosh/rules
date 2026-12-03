@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="608" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">The status has a channel of its own, fd 3</text>
+<text x="48" y="108" fill="#686a61" font-size="22">stdout for the result, stderr for the log, fd 3 for the line the person reads</text>
+<rect x="48" y="226" width="252" height="72" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="270" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">$ render a.psd</text>
+<line x1="306" y1="262" x2="392" y2="178" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="400" y="158" width="108" height="40" rx="20" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="454" y="184" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">stdout</text>
+<line x1="514" y1="178" x2="552" y2="178" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="560" y="150" width="592" height="56" rx="8" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="580" y="184" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">out/300x250.png</text>
+<text x="1132" y="184" fill="#686a61" font-size="16" text-anchor="end">the result</text>
+<line x1="306" y1="262" x2="392" y2="262" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="400" y="242" width="108" height="40" rx="20" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="454" y="268" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">stderr</text>
+<line x1="514" y1="262" x2="552" y2="262" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="560" y="234" width="592" height="56" rx="8" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="580" y="268" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[cd8e5vqp][render_begin] sizes=8</text>
+<text x="1132" y="268" fill="#686a61" font-size="16" text-anchor="end">the log, for the developer</text>
+<line x1="306" y1="262" x2="392" y2="346" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="400" y="326" width="108" height="40" rx="20" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="454" y="352" fill="#191a17" font-size="17" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">fd 3</text>
+<line x1="514" y1="346" x2="552" y2="346" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="560" y="318" width="592" height="56" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="580" y="353" fill="#191a17" font-size="19">Rendering: 3 of 8 sizes</text>
+<text x="1132" y="352" fill="#1a7443" font-size="16" text-anchor="end">the line the person reads</text>
+<text x="48" y="424" fill="#686a61" font-size="19" font-weight="700">Run by hand, no fd 3 open</text>
+<rect x="48" y="450" width="640" height="118" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="484" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">$ render a.psd</text>
+<text x="68" y="512" fill="#686a61" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[cd8e5vqp][render_begin] sizes=8</text>
+<rect x="60" y="524" width="260" height="32" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="1.5"/>
+<text x="68" y="546" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Rendering: 3 of 8 sizes</text>
+<line x1="748" y1="540" x2="330" y2="540" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="756" y="508" width="396" height="64" rx="8" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="776" y="536" fill="#1a7443" font-size="17">the line goes to stderr</text>
+<text x="776" y="560" fill="#1a7443" font-size="15">✓ the terminal still shows it</text>
+</svg>

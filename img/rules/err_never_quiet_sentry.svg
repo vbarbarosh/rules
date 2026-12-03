@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="576" viewBox="0 0 1200 576" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="576" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A bug is never made user-friendly to quiet Sentry</text>
+<text x="48" y="108" fill="#686a61" font-size="22">how often it comes is how often the code is unprepared</text>
+<rect x="48" y="150" width="540" height="336" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="72" y="188" fill="#191a17" font-size="20" font-weight="700">Wrapped</text>
+<rect x="72" y="206" width="160" height="44" rx="8" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="152" y="234" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">TypeError</text>
+<line x1="238" y1="228" x2="290" y2="228" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="264" y="208" fill="#686a61" font-size="14" text-anchor="middle">as</text>
+<rect x="298" y="206" width="266" height="44" rx="8" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="431" y="234" fill="#191a17" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">'Something failed'</text>
+<rect x="72" y="290" width="492" height="116" rx="10" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="92" y="322" fill="#191a17" font-size="18" font-weight="700">Sentry</text>
+<text x="92" y="354" fill="#686a61" font-size="16">no events</text>
+<line x1="92" y1="384" x2="544" y2="384" stroke="#a19f93" stroke-width="2" stroke-linecap="round"/>
+<text x="72" y="456" fill="#b2341f" font-size="17">✗ Sentry goes quiet; the bug stays</text>
+<rect x="612" y="150" width="540" height="336" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="636" y="188" fill="#191a17" font-size="20" font-weight="700">Left as it is</text>
+<rect x="636" y="206" width="160" height="44" rx="8" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="716" y="234" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">TypeError</text>
+<rect x="636" y="290" width="492" height="116" rx="10" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="656" y="322" fill="#191a17" font-size="18" font-weight="700">Sentry</text>
+<text x="656" y="354" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">TypeError</text>
+<text x="760" y="354" fill="#686a61" font-size="16">412 events</text>
+<rect x="656" y="382" width="14" height="4" rx="2" fill="#b8650a"/>
+<rect x="678" y="380" width="14" height="6" rx="2" fill="#b8650a"/>
+<rect x="700" y="377" width="14" height="9" rx="2" fill="#b8650a"/>
+<rect x="722" y="379" width="14" height="7" rx="2" fill="#b8650a"/>
+<rect x="744" y="375" width="14" height="11" rx="2" fill="#b8650a"/>
+<rect x="766" y="372" width="14" height="14" rx="2" fill="#b8650a"/>
+<rect x="788" y="374" width="14" height="12" rx="2" fill="#b8650a"/>
+<rect x="810" y="370" width="14" height="16" rx="2" fill="#b8650a"/>
+<rect x="832" y="368" width="14" height="18" rx="2" fill="#b8650a"/>
+<rect x="854" y="371" width="14" height="15" rx="2" fill="#b8650a"/>
+<rect x="876" y="366" width="14" height="20" rx="2" fill="#b8650a"/>
+<rect x="898" y="364" width="14" height="22" rx="2" fill="#b8650a"/>
+<rect x="1016" y="332" width="92" height="32" rx="16" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="1062" y="354" fill="#1a7443" font-size="16" font-weight="700" text-anchor="middle">fixed</text>
+<line x1="716" y1="256" x2="716" y2="282" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="636" y="456" fill="#1a7443" font-size="17">✓ Sentry counts it; the count says what to fix</text>
+<text x="48" y="544" fill="#686a61" font-size="21">Neither wrapped nor added to the don't-report list because it comes often.</text>
+</svg>
