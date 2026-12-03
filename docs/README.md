@@ -2,8 +2,9 @@
 
 The rules of [vbarbarosh/rules](../README.md), document by document. Every rule
 is also in [the rule index](rules.html), one row each; the animation rules
-are in [their own](animations.html), and the rules of a system, still
-settling, in [theirs](system.html).
+are in [their own](animations.html), the rules of a system, still
+settling, in [theirs](system.html), and how a program handles its errors
+in [Errors](errors.html).
 
 ## Everything should look uniform
 
@@ -122,6 +123,13 @@ function, a system above calling them; on a page of its own:
 
 - [drafts/history.md](../drafts/history.md) — three kinds of record per model, each pointing up to its command, two levels always
 - [drafts/commands.md](../drafts/commands.md) — a system is its commands first, called from above, never by one another; each drawn, run by hand at any time, seen by its pages, guarding itself
+
+## Errors
+
+How a program handles its errors, on a page of its own:
+[errors.html](errors.html).
+
+- [drafts/errors.md](../drafts/errors.md) — one global handler, every error thrown; only a `UserFriendlyError`'s message is returned, any other error at most "error" or "failed"; its message and a `user_friendly_status` hold nothing secret
 
 ## Vue 2
 

@@ -1151,3 +1151,19 @@ JavaScript, is an antipattern: its question marks hide what it does. It
 is written as an ordinary `if`/`else` instead, the value tested once and
 assigned in each branch. One operator alone stays. It stands in the FLOW
 group, after FLOW-13. Existing code is not rewritten for it (CORE-01).
+
+## MP-104 — Errors: one global handler, only a user-friendly message
+
+**Scope:** ERR-01 to ERR-03, [errors](drafts/errors.md),
+[Errors](docs/errors.md).
+**Approved:** 2026-12-03.
+
+How a program handles its errors gets one page, Errors, with three rules
+and nothing more. A project has one global error handler, and every error
+is an exception, so each one ends there. The handler passes on the
+`message` of a `UserFriendlyError`, or a subclass of it
+(`UserFriendlyException` in PHP), and never the `message` of any other
+exception, since nobody knows what it holds. The `message` of a
+`UserFriendlyError` and a `user_friendly_status` are meant to reach the
+person, so nothing secret goes into them. Existing code is not rewritten
+for it (CORE-01).

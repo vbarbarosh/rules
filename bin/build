@@ -20,7 +20,7 @@ const GUIDE_PAGES = {
 const MARKER_REGEX = /(^|\s)(\/\/|&lt;!--|✓|✗|←)/;
 const root_dir = path.join(__dirname, '..');
 // What the filter box of each index suggests
-const SEARCH_EXAMPLES = {rules: 'brace, _by_, logs.md', animations: 'slide, back, list', system: 'record, parent, api2'};
+const SEARCH_EXAMPLES = {rules: 'brace, _by_, logs.md', animations: 'slide, back, list', system: 'record, parent, api2', errors: 'handler, message, secret'};
 const STATIC_PAGES = ['formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/scroll-anchoring.html', 'drafts/page-header-structure.html', 'drafts/animations.html'];
 const version = `v${package_json.version}`;
 
@@ -36,6 +36,7 @@ function main()
     build_index_html('rules');
     build_index_html('animations');
     build_index_html('system');
+    build_index_html('errors');
     build_rules_jsonld();
     build_glossaries_html();
     build_agents_html();
@@ -45,9 +46,9 @@ function main()
     run_self_check();
 }
 
-// rules.md, animations.md and system.md: three indexes, one template; a
-// part only one of them has sits between <!-- only:rules --> and
-// <!-- /only:rules -->.
+// rules.md, animations.md, system.md and errors.md: four indexes, one
+// template; a part only one of them has sits between <!-- only:rules -->
+// and <!-- /only:rules -->.
 function build_index_html(name)
 {
     const template = fs.readFileSync(path.join(docs_dir, 'rules.template.html'), 'utf8');
@@ -63,14 +64,14 @@ function index_read(name)
     return index;
 }
 
-// docs/rules.jsonld: the three indexes as one graph, a node for each
+// docs/rules.jsonld: the four indexes as one graph, a node for each
 // group and for each rule, linked to its group, its source and its
 // pictures; a group names the files its rules apply to (its For column).
 // bin/rules-for reads it; any JSON-LD tool can.
 function build_rules_jsonld()
 {
     const nodes = [];
-    for (const name of ['rules', 'animations', 'system']) {
+    for (const name of ['rules', 'animations', 'system', 'errors']) {
         for (const group of index_read(name).groups) {
             nodes.push({'@id': `${name}.html#${group.tag}`, '@type': 'Group', 'tag': group.tag, 'name': group.name, 'note': text_from_cell(group.note), 'files': group.files});
             for (const rule of group.rules) {
@@ -236,12 +237,14 @@ function index_from_markdown(markdown, file)
 {
     const lines = markdown.split('\n');
     const lede_end = lines.indexOf('', 2);
+    const lede_lines = lines.slice(2, lede_end);
     const stats_regex = /^(\d+) rules? · (\d+) groups? · (\d+) sources?/;
     const stats = lines.find(v => stats_regex.test(v)).match(stats_regex);
     const out = {
         file,
         title: lines[0].replace(/^# /, ''),
-        lede: lines.slice(2, lede_end).join(' '),
+        lede: lede_lines.filter(v => !v.startsWith('- ')).join(' '),
+        lede_items: lede_lines.filter(v => v.startsWith('- ')).map(v => v.slice(2)),
         stated: {rules: Number(stats[1]), groups: Number(stats[2]), sources: Number(stats[3])},
         groups: [],
     };
@@ -316,10 +319,13 @@ function html_from_index(template, index, name)
         current_rules: (name === 'rules') ? ' aria-current="page"' : '',
         current_animations: (name === 'animations') ? ' aria-current="page"' : '',
         current_system: (name === 'system') ? ' aria-current="page"' : '',
+        current_errors: (name === 'errors') ? ' aria-current="page"' : '',
         search_example: SEARCH_EXAMPLES[name],
         title: html_escape(index.title),
         version,
         lede: html_escape(index.lede),
+        lede_list: html_from_lede_items(index.lede_items),
+        description: html_escape([index.lede, index.lede_items.join('; ')].filter(Boolean).join(' ')),
         rules_count: String(rules.length),
         groups_count: String(index.groups.length),
         sources_count: String(sources_count),
@@ -330,6 +336,15 @@ function html_from_index(template, index, name)
         overview: html_from_index_overview(index),
     };
     return template_fill(template, values);
+}
+
+// A lede that ends in a list: "- " lines after its sentence, each an item.
+function html_from_lede_items(items)
+{
+    if (items.length === 0) {
+        return '';
+    }
+    return `\n    <ul class="lede-list">${items.map(v => `<li>${html_escape(v)}</li>`).join('')}</ul>`;
 }
 
 function template_fill(template, values)
