@@ -97,6 +97,14 @@ test('flags and a missing path print one line of usage, not a stack', function (
     }
 });
 
+// `npx vbarbarosh/rules lint .` reads lint as a path: the error names it,
+// and the usage under it starts with the command as typed with npx.
+test('a word that is no path is named, and the usage follows it', function () {
+    const result = lint_run(['lint', 'project'], root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /^lint: No files matching '[^']*\/lint' were found\.\nusage: \[PREFIXES=vb-,app-\] npx vbarbarosh\/rules <path>\.\.\.\n/);
+});
+
 function lint_run(args, cwd)
 {
     return child_process.spawnSync(process.execPath, [lint_path, ...args], {cwd, encoding: 'utf8'});
