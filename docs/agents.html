@@ -1041,6 +1041,19 @@ footer code {
     margin: 0 2px;
 }
 
+/* A block of code in a guide is a form as the handover is: byte for byte,
+   scrolled sideways, never wrapped, its Copy button in its corner. */
+.prose .form {
+    margin: 0 2px 16px;
+}
+
+.prose .form code {
+    font-size: inherit;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
 .form pre {
     margin: 0;
     padding: 11px 14px 12px;
@@ -1283,10 +1296,12 @@ footer {
     }
 }
 
-/* A diagram or an API's form is drawn for the whole column, so its words
-   read at the text's size; the text beside it keeps its line length. */
+/* A diagram, an API's form or an audit's picture is drawn for the whole
+   column, so its words read at the text's size; the text beside it keeps
+   its line length. */
 main[data-page="diagrams"] .prose,
-main[data-page="apis"] .prose {
+main[data-page="apis"] .prose,
+main[data-page="audits"] .prose {
     max-width: 964px;
 }
 
@@ -1297,7 +1312,11 @@ main[data-page="diagrams"] .prose > h3,
 main[data-page="apis"] .prose > p,
 main[data-page="apis"] .prose > ul,
 main[data-page="apis"] .prose > ol,
-main[data-page="apis"] .prose > h3 {
+main[data-page="apis"] .prose > h3,
+main[data-page="audits"] .prose > p,
+main[data-page="audits"] .prose > ul,
+main[data-page="audits"] .prose > ol,
+main[data-page="audits"] .prose > h3 {
     max-width: 72ch;
 }
 </style>
@@ -1340,6 +1359,7 @@ main[data-page="apis"] .prose > h3 {
             <a href="agents.html" aria-current="page">Agents</a>
             <a href="diagrams.html">Diagrams</a>
             <a href="apis.html">APIs</a>
+            <a href="audits.html">Audits</a>
             <a href="glossaries.html">Glossaries</a>
             <a href="../formatting.html">Formatting</a>
             <a href="../drafts/logs-cheatsheet.html">Logs</a>
@@ -2147,7 +2167,6 @@ claim; without it, it would have become someone's afternoon.
 </article>
 <div class="guide-foot">
 <details class="words"><summary>In the author's words</summary>
-<p></p>
 </details>
 <div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/agents/review_before_commit.md" title="agents/review_before_commit.md">review_before_commit.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
 </div>

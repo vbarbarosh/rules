@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="720" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Accessibility audit</text>
+<text x="48" y="108" fill="#92958c" font-size="22">nine pages, both themes, six criteria of WCAG</text>
+<rect x="48" y="140" width="652" height="430" rx="12" fill="#16181b" stroke="#4a4f57" stroke-width="2"/>
+<text x="250" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">1.1.1</text>
+<text x="328" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">4.1.2</text>
+<text x="406" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">3.1.1</text>
+<text x="484" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">1.4.3</text>
+<text x="562" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">1.4.10</text>
+<text x="640" y="176" fill="#92958c" font-size="17" font-weight="700" text-anchor="middle">2.4.7</text>
+<text x="68" y="212" fill="#d3d1c9" font-size="18">rules</text>
+<text x="250" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="212" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="251" fill="#d3d1c9" font-size="18">animations</text>
+<text x="250" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="251" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="290" fill="#d3d1c9" font-size="18">system</text>
+<text x="250" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="290" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="329" fill="#d3d1c9" font-size="18">errors</text>
+<text x="250" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="329" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="368" fill="#d3d1c9" font-size="18">glossaries</text>
+<text x="250" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="368" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="407" fill="#d3d1c9" font-size="18">agents</text>
+<text x="250" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="407" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="446" fill="#d3d1c9" font-size="18">diagrams</text>
+<text x="250" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="446" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="485" fill="#d3d1c9" font-size="18">apis</text>
+<text x="250" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="485" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="68" y="524" fill="#d3d1c9" font-size="18">ontologies</text>
+<text x="250" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="328" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="406" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="484" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="562" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="640" y="524" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+<text x="48" y="614" fill="#92958c" font-size="18">1.1.1 alt text · 4.1.2 names · 3.1.1 language · 1.4.3 contrast · 1.4.10 reflow at 320 px · 2.4.7 focus</text>
+<rect x="740" y="140" width="412" height="430" rx="12" fill="#16181b" stroke="#4a4f57" stroke-width="2"/>
+<text x="764" y="180" fill="#d3d1c9" font-size="20" font-weight="700">the lowest contrast of text</text>
+<line x1="764" y1="360" x2="1128" y2="360" stroke="#4a4f57" stroke-width="3"/>
+<line x1="764" y1="352" x2="764" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="764" y="394" fill="#92958c" font-size="17" text-anchor="middle">1</text>
+<line x1="816" y1="352" x2="816" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="816" y="394" fill="#92958c" font-size="17" text-anchor="middle">2</text>
+<line x1="868" y1="352" x2="868" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="868" y="394" fill="#92958c" font-size="17" text-anchor="middle">3</text>
+<line x1="920" y1="352" x2="920" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="920" y="394" fill="#92958c" font-size="17" text-anchor="middle">4</text>
+<line x1="972" y1="352" x2="972" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="972" y="394" fill="#92958c" font-size="17" text-anchor="middle">5</text>
+<line x1="1024" y1="352" x2="1024" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="1024" y="394" fill="#92958c" font-size="17" text-anchor="middle">6</text>
+<line x1="1076" y1="352" x2="1076" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="1076" y="394" fill="#92958c" font-size="17" text-anchor="middle">7</text>
+<line x1="1128" y1="352" x2="1128" y2="368" stroke="#4a4f57" stroke-width="2"/>
+<text x="1128" y="394" fill="#92958c" font-size="17" text-anchor="middle">8</text>
+<line x1="946" y1="240" x2="946" y2="352" stroke="#ff937c" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="938" y="232" fill="#ff937c" font-size="18" font-weight="700" text-anchor="end">AA 4.5</text>
+<circle cx="974" cy="360" r="9" fill="#9db2ff" stroke="#9db2ff" stroke-width="2"/>
+<text x="962" y="336" fill="#9db2ff" font-size="18" font-weight="700">light 5.04</text>
+<circle cx="1035" cy="360" r="9" fill="#9db2ff" stroke="#9db2ff" stroke-width="2"/>
+<text x="1035" y="428" fill="#9db2ff" font-size="18" font-weight="700" text-anchor="middle">dark 6.21</text>
+<circle cx="784" cy="360" r="7" fill="#4a4f57" stroke="#4a4f57" stroke-width="2"/>
+<text x="764" y="486" fill="#92958c" font-size="18">below it: two dots between</text>
+<text x="764" y="512" fill="#92958c" font-size="18">numbers, on five pages:</text>
+<text x="764" y="538" fill="#92958c" font-size="18" font-weight="700">decoration, exempt</text>
+<text x="48" y="696" fill="#92958c" font-size="21">A program finds a missing alt; only a reader finds the one that says nothing.</text>
+</svg>

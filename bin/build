@@ -11,11 +11,12 @@ const RAW_URL = 'https://raw.githubusercontent.com/vbarbarosh/rules/main/';
 const CLASS_BY_MARKER = {'//': 'cmt', '&lt;!--': 'cmt', '✓': 'yes', '✗': 'no', '←': 'aside'};
 const docs_dir = path.join(__dirname, '..', 'docs');
 const GLOSSARY_FILES = ['glossaries/agents.md', 'glossaries/testing.md', 'glossaries/README.md', 'glossaries/vocabulary.md', 'glossaries/maps.md', 'glossaries/names.md', 'glossaries/motion.md', 'glossaries/architecture.md'];
-// The words that differ between the three pages of guides
+// The words that differ between the four pages of guides
 const GUIDE_PAGES = {
     agents: {noun_one: 'guide', noun_many: 'guides', noun_title: 'Guides', filter_example: 'states, scope, ask'},
     diagrams: {noun_one: 'diagram', noun_many: 'diagrams', noun_title: 'Diagrams', filter_example: 'retry, icons, events'},
     apis: {noun_one: 'form', noun_many: 'forms', noun_title: 'Forms', filter_example: 'status, body'},
+    audits: {noun_one: 'guide', noun_many: 'guides', noun_title: 'Guides', filter_example: 'lean, npm, contrast'},
 };
 const MARKER_REGEX = /(^|\s)(\/\/|&lt;!--|✓|✗|←)/;
 const root_dir = path.join(__dirname, '..');
@@ -143,8 +144,9 @@ function glossaries_read()
     return GLOSSARY_FILES.map(v => glossary_from_markdown(fs.readFileSync(path.join(root_dir, v), 'utf8'), v));
 }
 
-// agents/, diagrams/ and apis/: three sets of guides, one template; the
-// agents' handing over names the diagrams and the APIs' forms too.
+// agents/, diagrams/, apis/ and audits/: four sets of guides, one
+// template; the agents' handing over names the diagrams and the APIs'
+// forms too.
 function build_agents_html()
 {
     const template = fs.readFileSync(path.join(docs_dir, 'agents.template.html'), 'utf8');
@@ -155,6 +157,8 @@ function build_agents_html()
     fs.writeFileSync(path.join(docs_dir, 'agents.html'), html_from_guides(template_keep_only(template, 'agents'), agents, handover));
     fs.writeFileSync(path.join(docs_dir, 'diagrams.html'), html_from_guides(template_keep_only(template, 'diagrams'), diagrams, format_diagrams_handover(diagrams.guides)));
     fs.writeFileSync(path.join(docs_dir, 'apis.html'), html_from_guides(template_keep_only(template, 'apis'), apis, format_apis_handover(apis.guides)));
+    const audits = guides_read('audits');
+    fs.writeFileSync(path.join(docs_dir, 'audits.html'), html_from_guides(template_keep_only(template, 'audits'), audits, format_audits_handover(audits.guides)));
 }
 
 function guides_read(dir)
@@ -595,6 +599,15 @@ function format_apis_handover(forms)
     return lines.join('\n');
 }
 
+function format_audits_handover(guides)
+{
+    const lines = ['Audit a project the way these guides say:'];
+    for (const guide of guides) {
+        lines.push(`- ${guide.title}: ${RAW_URL}${guide.file}`);
+    }
+    return lines.join('\n');
+}
+
 // A canonical form is a <pre> block, one code span, or prose. Code is shown
 // byte for byte: <pre> keeps the entities rules.md already wrote.
 function html_from_form(form)
@@ -729,8 +742,8 @@ function html_from_inline(text)
     return out;
 }
 
-// agents/README.md, diagrams/README.md or apis/README.md: a title, a
-// lede, then one "- [file](file) — note" line per guide, in reading order.
+// agents/, diagrams/, apis/ or audits/ README.md: a title, a lede,
+// then one "- [file](file) — note" line per guide, in reading order.
 function guide_files_from_readme(readme)
 {
     const out = [];
@@ -775,6 +788,7 @@ function html_from_guides(template, set, handover)
         current_agents: (dir === 'agents') ? ' aria-current="page"' : '',
         current_diagrams: (dir === 'diagrams') ? ' aria-current="page"' : '',
         current_apis: (dir === 'apis') ? ' aria-current="page"' : '',
+        current_audits: (dir === 'audits') ? ' aria-current="page"' : '',
         lede: html_from_guide_inline(lines.slice(2, lines.indexOf('', 2)).join(' ')),
         guides_count: String(guides.length),
         guides_noun: (guides.length === 1) ? words.noun_one : words.noun_many,
@@ -977,8 +991,12 @@ function html_from_guide_image(image, dir)
 function html_from_guide_markdown(markdown, dir)
 {
     let out = '';
-    for (const block of markdown.split(/\n{2,}/)) {
+    for (const block of blocks_from_guide_markdown(markdown)) {
         const lines = block.split('\n');
+        if (lines[0].startsWith('```')) {
+            out += `<div class="form"><pre><code>${html_escape(lines.slice(1, -1).join('\n'))}</code></pre><button class="copy" type="button">Copy</button></div>\n`;
+            continue;
+        }
         if (lines[0].startsWith('## ')) {
             out += `<h3>${html_from_guide_inline(lines[0].slice(3))}</h3>\n`;
             continue;
@@ -994,6 +1012,32 @@ function html_from_guide_markdown(markdown, dir)
             continue;
         }
         out += `<p>${html_from_guide_inline(lines.join(' '))}</p>\n`;
+    }
+    return out;
+}
+
+// The blocks of a guide, split at blank lines; a fenced block of code is
+// one block, its blank lines kept.
+function blocks_from_guide_markdown(markdown)
+{
+    const out = [];
+    let block = [];
+    let fenced = false;
+    for (const line of markdown.split('\n')) {
+        if (line.startsWith('```')) {
+            fenced = !fenced;
+        }
+        if (!fenced && (line === '')) {
+            if (block.length) {
+                out.push(block.join('\n'));
+                block = [];
+            }
+            continue;
+        }
+        block.push(line);
+    }
+    if (block.length) {
+        out.push(block.join('\n'));
     }
     return out;
 }

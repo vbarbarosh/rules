@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="660" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Security audit</text>
+<text x="48" y="108" fill="#92958c" font-size="22">input from outside, followed across the boundary to what runs with it</text>
+<text x="48" y="140" fill="#ff937c" font-size="20" font-weight="700">from outside</text>
+<rect x="48" y="166" width="340" height="304" rx="12" fill="#0b0c0e" stroke="#ff937c" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="72" y="196" width="292" height="76" rx="12" fill="#16181b" stroke="#4a4f57" stroke-width="2"/>
+<text x="218" y="242" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">the folder to lint</text>
+<rect x="72" y="322" width="292" height="112" rx="12" fill="#16181b" stroke="#ff937c" stroke-width="2"/>
+<text x="92" y="356" fill="#92958c" font-size="18">its .git/config</text>
+<text x="92" y="388" fill="#d3d1c9" font-size="18" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">core.fsmonitor =</text>
+<text x="92" y="416" fill="#d3d1c9" font-size="18" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">  a program</text>
+<rect x="460" y="196" width="220" height="76" rx="12" fill="#1b2346" stroke="#9db2ff" stroke-width="2"/>
+<text x="570" y="242" fill="#9db2ff" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">bin/lint</text>
+<rect x="760" y="196" width="392" height="76" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="956" y="230" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">git, run in that folder</text>
+<text x="956" y="258" fill="#92958c" font-size="18" text-anchor="middle">which files are ignored?</text>
+<rect x="760" y="340" width="392" height="76" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="956" y="386" fill="#ff937c" font-size="18" font-weight="700" text-anchor="middle">the program the folder names runs</text>
+<line x1="370" y1="234" x2="452" y2="234" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<line x1="686" y1="234" x2="752" y2="234" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<line x1="956" y1="278" x2="956" y2="332" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<line x1="370" y1="378" x2="752" y2="378" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="460" y="490" width="692" height="92" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="484" y="526" fill="#72d39c" font-size="18" font-weight="700">the fix, at the boundary: git -c core.fsmonitor=false,</text>
+<text x="484" y="558" fill="#72d39c" font-size="18" font-weight="700">or LINTING.md says the folder linted is trusted</text>
+<text x="48" y="636" fill="#92958c" font-size="21">RULES-387: the input is the folder and everything in it, its configuration too.</text>
+</svg>

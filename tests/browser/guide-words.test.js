@@ -5,7 +5,7 @@ const {chromium} = require('playwright');
 
 // Run with Playwright and Chromium installed: node --test tests/browser/guide-words.test.js
 const root_dir = path.join(__dirname, '../..');
-const GUIDE_FILES = ['docs/agents.html', 'docs/diagrams.html', 'docs/apis.html'];
+const GUIDE_FILES = ['docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/audits.html'];
 let browser;
 
 test.before(async function () {

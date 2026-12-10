@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="660" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Consistency audit</text>
+<text x="48" y="108" fill="#92958c" font-size="22">rules that speak of one thing, asked about one case both cover</text>
+<rect x="48" y="156" width="360" height="84" rx="12" fill="#16181b" stroke="#9db2ff" stroke-width="2"/>
+<text x="68" y="190" fill="#9db2ff" font-size="20" font-weight="700">FMT-11</text>
+<text x="68" y="220" fill="#d3d1c9" font-size="18">one field a line</text>
+<rect x="292" y="178" width="96" height="40" rx="20" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="340" y="205" fill="#ff937c" font-size="18" font-weight="700" text-anchor="middle">4 lines</text>
+<line x1="414" y1="198" x2="462" y2="310" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="48" y="260" width="360" height="84" rx="12" fill="#16181b" stroke="#9db2ff" stroke-width="2"/>
+<text x="68" y="294" fill="#9db2ff" font-size="20" font-weight="700">FMT-13</text>
+<text x="68" y="324" fill="#d3d1c9" font-size="18">one line, when it fits</text>
+<rect x="292" y="282" width="96" height="40" rx="20" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="340" y="309" fill="#72d39c" font-size="18" font-weight="700" text-anchor="middle">1 line</text>
+<line x1="414" y1="302" x2="462" y2="340" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="48" y="364" width="360" height="84" rx="12" fill="#16181b" stroke="#9db2ff" stroke-width="2"/>
+<text x="68" y="398" fill="#9db2ff" font-size="20" font-weight="700">FMT-18</text>
+<text x="68" y="428" fill="#d3d1c9" font-size="18">the object on one line</text>
+<rect x="292" y="386" width="96" height="40" rx="20" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="340" y="413" fill="#72d39c" font-size="18" font-weight="700" text-anchor="middle">1 line</text>
+<line x1="414" y1="406" x2="462" y2="370" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<text x="470" y="230" fill="#92958c" font-size="18" font-weight="700">one case all three cover</text>
+<rect x="470" y="250" width="330" height="180" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="494" y="292" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{uid: item.uid,</text>
+<text x="494" y="322" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"> parent_uid:</text>
+<text x="494" y="352" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">  item.parent_uid,</text>
+<text x="494" y="382" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"> index}</text>
+<text x="776" y="412" fill="#92958c" font-size="18" text-anchor="end">66 characters</text>
+<line x1="806" y1="300" x2="852" y2="230" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<line x1="806" y1="380" x2="852" y2="380" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="860" y="156" width="292" height="140" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="880" y="192" fill="#ff937c" font-size="20" font-weight="700">a contradiction</text>
+<text x="880" y="224" fill="#d3d1c9" font-size="18">FMT-11: 4 lines,</text>
+<text x="880" y="252" fill="#d3d1c9" font-size="18">FMT-13 and FMT-18: 1</text>
+<rect x="860" y="316" width="292" height="120" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="880" y="352" fill="#ff937c" font-size="20" font-weight="700">an undefined term</text>
+<text x="880" y="384" fill="#d3d1c9" font-size="18">"fits": a line width</text>
+<text x="880" y="410" fill="#d3d1c9" font-size="18">defined nowhere</text>
+<line x1="1006" y1="442" x2="1006" y2="472" stroke="#9db2ff" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ab)"/>
+<rect x="860" y="480" width="292" height="104" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="880" y="516" fill="#72d39c" font-size="18">a second reading agrees</text>
+<text x="880" y="556" fill="#72d39c" font-size="22" font-weight="700">kept: RULES-58</text>
+<text x="48" y="636" fill="#92958c" font-size="21">As the rules stood on 2026/10/06; FMT-11 now keeps a short object on one line.</text>
+</svg>

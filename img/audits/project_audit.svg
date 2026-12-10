@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="660" fill="#fffefb"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#1a7443" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Project audit</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the whole repository on one day, one note, its register the issue list</text>
+<rect x="48" y="150" width="400" height="430" rx="12" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="72" y="188" fill="#191a17" font-size="18" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">notes/audit-2026-12-05.md</text>
+<line x1="48" y1="206" x2="448" y2="206" stroke="#d9d5c7" stroke-width="2"/>
+<text x="80" y="247" fill="#191a17" font-size="18">scope: what ran, what did not</text>
+<text x="80" y="290" fill="#191a17" font-size="18">verdict: the main risk</text>
+<rect x="64" y="308" width="368" height="36" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="80" y="333" fill="#2743b8" font-size="18" font-weight="700">finding register</text>
+<text x="80" y="376" fill="#191a17" font-size="18">findings, by area</text>
+<text x="80" y="419" fill="#191a17" font-size="18">what is good</text>
+<text x="80" y="462" fill="#191a17" font-size="18">the order of work</text>
+<text x="80" y="505" fill="#191a17" font-size="18">prior findings</text>
+<text x="80" y="548" fill="#191a17" font-size="18">file inventory</text>
+<line x1="454" y1="330" x2="532" y2="296" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ab)"/>
+<text x="540" y="188" fill="#191a17" font-size="22" font-weight="700">the register: 268 open</text>
+<text x="540" y="220" fill="#686a61" font-size="18">73 new on 2026/12/05, 195 carried from before</text>
+<rect x="540" y="262" width="12" height="56" rx="4" fill="#b2341f" stroke="#b2341f" stroke-width="2"/>
+<rect x="552" y="262" width="167" height="56" rx="4" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<rect x="719" y="262" width="433" height="56" rx="4" fill="#e8e5d9" stroke="#a19f93" stroke-width="2"/>
+<text x="540" y="252" fill="#b2341f" font-size="18" font-weight="700">4 high</text>
+<text x="635" y="348" fill="#b2341f" font-size="18" text-anchor="middle">73 medium</text>
+<text x="1152" y="348" fill="#686a61" font-size="18" text-anchor="end">191 low</text>
+<line x1="846" y1="324" x2="846" y2="418" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="540" y="426" width="612" height="154" rx="12" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="564" y="462" fill="#191a17" font-size="20" font-weight="700">the next audit: each prior finding</text>
+<rect x="564" y="490" width="172" height="52" rx="26" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="650" y="523" fill="#1a7443" font-size="18" font-weight="700" text-anchor="middle">fixed</text>
+<rect x="756" y="490" width="172" height="52" rx="26" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="842" y="523" fill="#b2341f" font-size="18" font-weight="700" text-anchor="middle">still open</text>
+<rect x="948" y="490" width="172" height="52" rx="26" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="1034" y="523" fill="#686a61" font-size="18" font-weight="700" text-anchor="middle">withdrawn</text>
+<text x="48" y="636" fill="#686a61" font-size="21">No issue tracker: the newest note's register is the list of work, and the next audit starts from it.</text>
+</svg>

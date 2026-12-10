@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="660" fill="#fffefb"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#1a7443" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Formal audit</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the rules as Lean values: what can be stated is proved, the rest linted and read</text>
+<rect x="48" y="170" width="164" height="68" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="130" y="211" fill="#2743b8" font-size="20" font-weight="700" text-anchor="middle">the text</text>
+<text x="130" y="270" fill="#686a61" font-size="18" text-anchor="middle">XML, in force</text>
+<line x1="216" y1="204" x2="228" y2="204" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="236" y="170" width="164" height="68" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="318" y="211" fill="#2743b8" font-size="20" font-weight="700" text-anchor="middle">Lean values</text>
+<text x="318" y="270" fill="#686a61" font-size="18" text-anchor="middle">2,175,207 rules</text>
+<line x1="404" y1="204" x2="416" y2="204" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="424" y="170" width="164" height="68" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="506" y="211" fill="#1a7443" font-size="20" font-weight="700" text-anchor="middle">proved</text>
+<text x="506" y="270" fill="#686a61" font-size="18" text-anchor="middle">1,214,903 lists</text>
+<line x1="592" y1="204" x2="604" y2="204" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="612" y="170" width="164" height="68" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="694" y="211" fill="#2743b8" font-size="20" font-weight="700" text-anchor="middle">linted</text>
+<text x="694" y="270" fill="#686a61" font-size="18" text-anchor="middle">by kind</text>
+<line x1="780" y1="204" x2="792" y2="204" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="800" y="170" width="164" height="68" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="882" y="211" fill="#2743b8" font-size="20" font-weight="700" text-anchor="middle">read twice</text>
+<text x="882" y="270" fill="#686a61" font-size="18" text-anchor="middle">a second reading</text>
+<line x1="968" y1="204" x2="980" y2="204" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="988" y="170" width="164" height="68" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="1070" y="211" fill="#b2341f" font-size="20" font-weight="700" text-anchor="middle">findings</text>
+<text x="1070" y="270" fill="#686a61" font-size="18" text-anchor="middle">2,365 errors</text>
+<text x="48" y="144" fill="#686a61" font-size="18" font-weight="700">US federal law, 302,443 sections</text>
+<text x="48" y="328" fill="#191a17" font-size="20" font-weight="700">a bill, before it is law: H.R. 930</text>
+<rect x="48" y="356" width="290" height="56" rx="28" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="193" y="391" fill="#b2341f" font-size="18" font-weight="700" text-anchor="middle">as introduced: 9 findings</text>
+<line x1="344" y1="384" x2="382" y2="384" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="390" y="356" width="140" height="56" rx="28" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="460" y="391" fill="#2743b8" font-size="18" font-weight="700" text-anchor="middle">7 fixes</text>
+<line x1="536" y1="384" x2="574" y2="384" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="582" y="356" width="180" height="56" rx="28" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="672" y="391" fill="#1a7443" font-size="18" font-weight="700" text-anchor="middle">revised: []</text>
+<text x="48" y="464" fill="#191a17" font-size="20" font-weight="700">this rulebook: four rules and a word</text>
+<rect x="48" y="492" width="260" height="56" rx="28" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="178" y="527" fill="#b2341f" font-size="18" font-weight="700" text-anchor="middle">2026/10/06: 3 faults</text>
+<line x1="314" y1="520" x2="352" y2="520" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="360" y="492" width="300" height="56" rx="28" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="510" y="527" fill="#2743b8" font-size="18" font-weight="700" text-anchor="middle">today: 1, the line width</text>
+<text x="48" y="636" fill="#686a61" font-size="21">Proof settles what can be stated exactly; the lint finds the rest, and a reader decides.</text>
+</svg>

@@ -10,7 +10,7 @@ let fixture_dir;
 
 test.before(function () {
     fixture_dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-build-'));
-    for (const file of ['bin/build', 'bin/build-search', 'bin/self-check', 'package.json', 'docs', 'drafts', 'agents', 'diagrams', 'apis', 'glossaries', 'img', 'formatting.html']) {
+    for (const file of ['bin/build', 'bin/build-search', 'bin/self-check', 'package.json', 'docs', 'drafts', 'agents', 'diagrams', 'apis', 'audits', 'glossaries', 'img', 'formatting.html']) {
         fs.cpSync(path.join(root_dir, file), path.join(fixture_dir, file), {recursive: true});
     }
     fs.symlinkSync(path.join(root_dir, 'node_modules'), path.join(fixture_dir, 'node_modules'), 'dir');
@@ -24,7 +24,7 @@ test('generated rule and guide images all reserve positive dimensions, including
     const result = build();
     assert.equal(result.status, 0, result.stderr);
     let count = 0;
-    for (const file of ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/glossaries.html']) {
+    for (const file of ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/audits.html', 'docs/glossaries.html']) {
         const html = fs.readFileSync(path.join(fixture_dir, file), 'utf8');
         for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
             assert.match(tag, /width="[1-9]\d*"/);
@@ -72,6 +72,28 @@ test('diagrams/ builds its own page from the agents template, and the agents han
     assert.match(agents, /Draw the pictures in your replies the way these diagrams say:\n- Sequence diagram: who talks to whom: https:\/\/raw.githubusercontent.com\/vbarbarosh\/rules\/main\/diagrams\/sequence.md\n/);
     assert.match(agents, /diagrams\/diagramdesign.md\nDraw an API the way these forms say:/);
     assert.match(agents, /<p class="stats"><b>7<\/b> guides<\/p>/);
+});
+
+test('audits/ builds its own page from the agents template, linked from every page', function () {
+    const result = build();
+    assert.equal(result.status, 0, result.stderr);
+    const audits = fs.readFileSync(path.join(fixture_dir, 'docs/audits.html'), 'utf8');
+    assert.match(audits, /<h1>Audits<\/h1>/);
+    assert.match(audits, /<a href="apis.html">APIs<\/a>\n\s*<a href="audits.html" aria-current="page">Audits<\/a>/);
+    assert.match(audits, /<p class="stats"><b>7<\/b> guides<\/p>/);
+    for (const id of ['side_by_side_audits', 'project_audit', 'consistency_audit', 'formal_audit', 'dependency_audit', 'security_audit', 'accessibility_audit']) {
+        assert.match(audits, new RegExp(`<section class="group guide" id="${id}">`));
+        assert.match(audits, new RegExp(`<img class="dark" src="..\\/img\\/audits\\/${id}-dark.svg"`));
+    }
+    assert.match(audits, /Audit a project the way these guides say:\n- Side by side: [^\n]*https:\/\/raw.githubusercontent.com\/vbarbarosh\/rules\/main\/audits\/side_by_side_audits.md\n/);
+    assert.match(audits, /<div class="form"><pre><code>inductive Verdict where\n {2}\| must \| mustNot\n {2}deriving DecidableEq\n\nstructure Rule where\n/, 'a fenced block is one block, its blank lines kept');
+    assert.equal(audits.match(/<h3>Prompt for an agent<\/h3>/g)?.length, 7, 'a prompt on each guide');
+    assert.ok(!audits.includes('<p>```'), 'no fence left as a paragraph');
+    assert.match(audits, /<main data-page="audits">/);
+    assert.ok(!audits.includes('{{'), 'no placeholder left');
+    for (const file of ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/glossaries.html']) {
+        assert.match(fs.readFileSync(path.join(fixture_dir, file), 'utf8'), /<a href="apis.html"( aria-current="page")?>APIs<\/a>\n\s*<a href="audits.html">Audits<\/a>/, file);
+    }
 });
 
 test('apis/ builds its own page from the agents template, and the agents hand it over', function () {
@@ -177,7 +199,7 @@ test('all built theme icons follow the shared SVG assets, including handwritten 
         fs.writeFileSync(file, original.replace('M12,9', 'M12,8.5'));
         const result = build();
         assert.equal(result.status, 0, result.stderr);
-        for (const file of ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/glossaries.html', 'formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/scroll-anchoring.html', 'drafts/page-header-structure.html']) {
+        for (const file of ['docs/rules.html', 'docs/animations.html', 'docs/system.html', 'docs/errors.html', 'docs/agents.html', 'docs/diagrams.html', 'docs/apis.html', 'docs/audits.html', 'docs/glossaries.html', 'formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/scroll-anchoring.html', 'drafts/page-header-structure.html']) {
             const html = fs.readFileSync(path.join(fixture_dir, file), 'utf8');
             assert.ok(html.includes('d="M12,8.5'), file);
             assert.ok(!html.includes('d="M12,9'), file);
