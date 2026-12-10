@@ -1991,7 +1991,9 @@ function spy_apply()
     const at_bottom = (window.innerHeight + window.scrollY >= root_el.scrollHeight - 2);
     let current = null;
     for (const group_el of spy_els) {
-        if (group_el.hidden || group_el.querySelector('section.sub')) {
+        // A glossary with groups is current only on its own terms, above them.
+        const own = group_el.querySelector(':scope > article.rule:not([hidden])');
+        if (group_el.hidden || (group_el.querySelector('section.sub') && !own)) {
             continue;
         }
         // A short last group never reaches the line; the end of the page is its turn.

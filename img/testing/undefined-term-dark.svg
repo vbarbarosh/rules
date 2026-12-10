@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="700" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Undefined term</text>
+<text x="48" y="108" fill="#92958c" font-size="22">a word the rule turns on that nothing defines; each reader fills it in their own way</text>
+<rect x="400" y="146" width="400" height="72" rx="12" fill="#1b2346" stroke="#9db2ff" stroke-width="2"/>
+<text x="611" y="191" fill="#d3d1c9" font-size="24" font-weight="700" text-anchor="end">keep functions</text>
+<rect x="627" y="160" width="140" height="44" rx="8" fill="#3b1f22" stroke="#ff937c" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="697" y="190" fill="#ff937c" font-size="22" font-weight="700" text-anchor="middle">short ?</text>
+<line x1="667" y1="210" x2="250" y2="270" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="100" y="276" width="300" height="72" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="250" y="306" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">reader 1</text>
+<text x="250" y="334" fill="#92958c" font-size="18" text-anchor="middle">short = 20 lines</text>
+<line x1="250" y1="354" x2="250" y2="397" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="100" y="406" width="300" height="56" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="250" y="441" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">too long</text>
+<line x1="697" y1="210" x2="600" y2="270" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="450" y="276" width="300" height="72" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="600" y="306" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">reader 2</text>
+<text x="600" y="334" fill="#92958c" font-size="18" text-anchor="middle">short = 100 lines</text>
+<line x1="600" y1="354" x2="600" y2="397" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="450" y="406" width="300" height="56" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="600" y="441" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">too long</text>
+<line x1="727" y1="210" x2="950" y2="270" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="800" y="276" width="300" height="72" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="950" y="306" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">reader 3</text>
+<text x="950" y="334" fill="#92958c" font-size="18" text-anchor="middle">short = 200 lines</text>
+<line x1="950" y1="354" x2="950" y2="397" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="800" y="406" width="300" height="56" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="950" y="441" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">fine</text>
+<text x="600" y="500" fill="#92958c" font-size="18" text-anchor="middle">the same function of 120 lines, judged three ways</text>
+<rect x="48" y="532" width="1104" height="70" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="600" y="574" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">short: 40 lines at most, said once: every reader gives one answer</text>
+<text x="48" y="676" fill="#92958c" font-size="21">A number, a list, an example or a link to the glossary ends it.</text>
+</svg>

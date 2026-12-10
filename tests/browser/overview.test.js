@@ -19,7 +19,7 @@ const PAGES = [
     {file: 'docs/system.html', targets: 'article.rule'},
     {file: 'docs/errors.html', targets: 'article.rule'},
     {file: 'docs/rules.html', targets: 'section.group:not(.use):not(.overview)'},
-    {file: 'docs/glossaries.html', targets: 'section.sub, section.group:not(.overview):not(:has(section.sub))'},
+    {file: 'docs/glossaries.html', targets: 'section.sub, section.group:not(.overview):has(> article.rule)'},
 ];
 let browser;
 

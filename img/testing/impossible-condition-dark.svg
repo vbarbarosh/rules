@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="620" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Impossible condition</text>
+<text x="48" y="108" fill="#92958c" font-size="22">a condition no case can meet, so the rule under it never applies</text>
+<circle cx="250" cy="330" r="150" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="250" y="322" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">async functions</text>
+<text x="250" y="350" fill="#72d39c" font-size="18" text-anchor="middle">every one returns</text>
+<text x="250" y="374" fill="#72d39c" font-size="18" text-anchor="middle">a promise</text>
+<circle cx="620" cy="330" r="150" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="620" y="322" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">functions that</text>
+<text x="620" y="350" fill="#d3d1c9" font-size="20" font-weight="700" text-anchor="middle">return no promise</text>
+<circle cx="435" cy="330" r="26" fill="#3b1f22" stroke="#ff937c" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="435" y="337" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="435" y="528" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">the rule's condition, both at once: none</text>
+<line x1="435" y1="504" x2="435" y2="364" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="820" y="180" width="332" height="300" rx="12" fill="#16181b" stroke="#9db2ff" stroke-width="2"/>
+<text x="844" y="218" fill="#9db2ff" font-size="20" font-weight="700">the rule</text>
+<text x="844" y="256" fill="#d3d1c9" font-size="20">an async function that</text>
+<text x="844" y="286" fill="#d3d1c9" font-size="20">returns no promise is</text>
+<text x="844" y="316" fill="#d3d1c9" font-size="20">named *_sync</text>
+<line x1="820" y1="342" x2="1152" y2="342" stroke="#2c3035" stroke-width="2"/>
+<text x="844" y="382" fill="#ff937c" font-size="20" font-weight="700">meets it: 0 functions</text>
+<text x="844" y="418" fill="#92958c" font-size="18">never applies,</text>
+<text x="844" y="444" fill="#92958c" font-size="18">so it looks obeyed</text>
+<text x="48" y="596" fill="#92958c" font-size="21">Two parts of a condition that exclude each other leave it empty: one case that meets it is the check.</text>
+</svg>

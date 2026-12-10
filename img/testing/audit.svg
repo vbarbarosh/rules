@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="700" fill="#fffefb"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#1a7443" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Audit</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the whole project at one moment: every part checked, the problems written down</text>
+<text x="48" y="148" fill="#686a61" font-size="20" font-weight="700">the project, as it stands</text>
+<rect x="48" y="176" width="360" height="370" rx="12" fill="#e8e5d9" stroke="#a19f93" stroke-width="2"/>
+<rect x="68" y="196" width="320" height="52" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="88" y="229" fill="#1a7443" font-size="20" font-weight="700">code</text>
+<text x="370" y="229" fill="#1a7443" font-size="18" text-anchor="end">lint passes</text>
+<rect x="68" y="262" width="320" height="52" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="88" y="295" fill="#b2341f" font-size="20" font-weight="700">docs</text>
+<text x="370" y="295" fill="#b2341f" font-size="18" text-anchor="end">RULES-01</text>
+<rect x="68" y="328" width="320" height="52" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="88" y="361" fill="#b2341f" font-size="20" font-weight="700">tests</text>
+<text x="370" y="361" fill="#b2341f" font-size="18" text-anchor="end">RULES-02</text>
+<rect x="68" y="394" width="320" height="52" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="88" y="427" fill="#1a7443" font-size="20" font-weight="700">build</text>
+<text x="370" y="427" fill="#1a7443" font-size="18" text-anchor="end">rebuilt the same</text>
+<rect x="68" y="460" width="320" height="52" rx="12" fill="#fffefb" stroke="#686a61" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="88" y="493" fill="#686a61" font-size="20" font-weight="700">real phones</text>
+<text x="370" y="493" fill="#686a61" font-size="18" text-anchor="end">not run</text>
+<text x="48" y="588" fill="#686a61" font-size="18">it reads and runs; it changes nothing</text>
+<line x1="416" y1="361" x2="530" y2="361" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ab)"/>
+<text x="473" y="347" fill="#2743b8" font-size="20" font-weight="700" text-anchor="middle">audit</text>
+<rect x="540" y="176" width="612" height="370" rx="12" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="564" y="214" fill="#2743b8" font-size="20" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">notes/audit-2026-12-05.md</text>
+<line x1="540" y1="232" x2="1152" y2="232" stroke="#d9d5c7" stroke-width="2"/>
+<text x="564" y="270" fill="#191a17" font-size="20" font-weight="700">Scope</text>
+<text x="724" y="270" fill="#686a61" font-size="18">9 checks ran · 1 not run: real phones</text>
+<text x="564" y="314" fill="#191a17" font-size="20" font-weight="700">Verdict</text>
+<text x="724" y="314" fill="#686a61" font-size="18">the main risk, health at a glance</text>
+<text x="564" y="358" fill="#191a17" font-size="20" font-weight="700">Findings</text>
+<rect x="564" y="376" width="564" height="40" rx="8" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="580" y="403" fill="#b2341f" font-size="18" font-weight="700">RULES-01</text>
+<text x="684" y="403" fill="#191a17" font-size="18">docs: a link to a page that moved</text>
+<text x="1112" y="403" fill="#b2341f" font-size="18" font-weight="700" text-anchor="end">open</text>
+<rect x="564" y="426" width="564" height="40" rx="8" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="580" y="453" fill="#b2341f" font-size="18" font-weight="700">RULES-02</text>
+<text x="684" y="453" fill="#191a17" font-size="18">tests: a test nothing runs</text>
+<text x="1112" y="453" fill="#b2341f" font-size="18" font-weight="700" text-anchor="end">open</text>
+<text x="564" y="512" fill="#191a17" font-size="20" font-weight="700">Prior findings</text>
+<text x="724" y="512" fill="#686a61" font-size="18">RULES-398 fixed · RULES-399 still open</text>
+<text x="540" y="588" fill="#686a61" font-size="18">its findings are the work to do next</text>
+<text x="48" y="645" fill="#686a61" font-size="21">Verification checks one change against what was asked; an audit checks the whole</text>
+<text x="48" y="676" fill="#686a61" font-size="21">project as it stands, and the next audit starts from its findings.</text>
+</svg>

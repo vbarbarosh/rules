@@ -41,6 +41,26 @@ Words for failures, and for the tests that find them.
   was asked: run it, look at the result, try every state. The step after
   hardening; a command started is not a check passed
 
+**Audits** (AUDIT)
+
+The whole project checked at one moment, and the faults that check finds in
+a text of rules.
+
+- Audit – the whole project checked at one moment, not one change: every
+  part against its rules and against what it says of itself. Each check that
+  ran is named, and each that did not; each problem found is a finding with
+  an id and its evidence, in one report. It reads and reports, changes
+  nothing; its findings are the work that comes next
+- Contradiction – two statements of the same thing that cannot both hold:
+  one says always, the other never. One of them has to change
+- Impossible condition – a condition no case can meet, so the rule under it
+  never applies: "an async function that returns no promise", when every
+  async function returns one
+- Undefined term – a word a rule turns on that nothing defines, so each
+  reader fills it in their own way: "short functions", with no length given
+- Conflicting definition – one term defined two ways in two places: each
+  rule built on it reads right alone, and together they disagree
+
 ## Intermittent failures
 
 A failure of the application that happens sometimes, unpredictably, and
@@ -252,3 +272,95 @@ application checking itself; verification is whoever did the work checking
 it.
 
 ![Verification: the happy path, hardening, then verification before done; done said on a command only started leaves the author to find what broke](../img/testing/verification.svg)
+
+## Audit
+
+The whole project looked at as it stands on one day, by someone apart from
+the work on it: its code, its docs, its tests, its build and its published
+pages, each against its rules and against what it says of itself. A review
+reads one change; an audit reads everything, so it finds what no single
+change brought in: a link that broke, a rule two files keep two ways, a
+test nothing runs.
+
+It reads and reports, and changes nothing: the fixes come after, from its
+list. What it hands over is one report, `notes/audit-<YYYY-MM-DD>.md`
+(DOC-06): its scope, every check that ran and every one that did not
+(DOC-08), the verdict, then the findings. Each finding has an id never
+reused, `RULES-12`, and its evidence: the file and line, the quoted lines,
+the command run and what it printed (DOC-09). The projects have no issue
+tracker: the findings of the newest audit are the list of work, and the
+next audit starts from them, each one fixed, still open or withdrawn.
+
+Beside its neighbours: verification is whoever did the work checking that
+this change does what was asked; a self-check is the application checking
+itself before it works; a smoke test asks whether it runs at all. An audit
+asks how the whole stands, and answers with a list.
+
+![Audit: the project as it stands, two parts with a finding and one check not run; one report with its scope, verdict and findings, each with its id](../img/testing/audit.svg)
+
+## Contradiction
+
+Two statements of the same thing that cannot both be true, so whoever
+follows one breaks the other. "A function's name starts with its domain"
+and "a click's handler is `click_*`" would contradict each other over a
+button's handler: `save_click()` breaks the second, `click_save()` the
+first. NAME-18 names the click handler as an exception to the first, and
+both hold.
+
+A contradiction is ended by changing one of the two, or by scoping one so
+they no longer meet; never by following whichever was read last. Finding
+them is what a consistency audit of the rules is for: "do the rules
+contradict each other?", each one it finds a finding with an id.
+
+![Contradiction: two rules over one handler, either name breaks one of them; the second named as the first's exception, and both hold](../img/testing/contradiction.svg)
+
+## Impossible condition
+
+A condition no case can meet, so what it guards never happens: the rule
+under it never applies, the branch never runs. It reads like any other
+condition, and nothing shows it is empty until someone asks for one case
+that meets it. Every async function returns a promise, so a rule for "an
+async function that returns no promise" covers nothing, and whoever wrote
+it meant something else.
+
+In code it is a dead branch; in rules it is worse, for a rule that never
+applies looks obeyed. The check is one example: a condition comes with a
+case that meets it.
+
+```js
+// no x is above 5 and below 3 at once
+if ((x > 5) && (x < 3)) {
+    retry();    // never runs
+}
+```
+
+![Impossible condition: async functions and functions that return no promise, two circles that never meet; the rule's condition is where they would, and no function is there](../img/testing/impossible-condition.svg)
+
+## Undefined term
+
+A word a rule turns on that nothing defines. Each reader fills it in their
+own way, so the rule is followed as many ways as it has readers, each sure
+they follow it. "Keep functions short", with no length given: one reader
+splits at 20 lines, another at 200, and no linter can check either.
+
+It is found by reading the rule as a stranger: for each word it turns on,
+where does it say what it means? A number, a list, an example or a link to
+the glossary ends it. A word everyone knows, a file or a line, needs none; a
+word the rule turns on, short, small, simple, does.
+
+![Undefined term: "keep functions short", three readers fill short in three ways and judge one function of 120 lines three ways; short defined once, every reader gives one answer](../img/testing/undefined-term.svg)
+
+## Conflicting definition
+
+One term defined twice, two ways, in two places. Each rule built on it
+reads right on its own; side by side they disagree, and no sentence shows
+it, for the disagreement is in the word. A user is anyone with an account in
+one file and one who signed in this month in another: "every user gets the
+newsletter" then reaches 1,200 people or 300, by which file was read.
+
+It is ended the way a glossary exists to end it: one definition in one
+place, the others replaced by a link to it. A contradiction is two
+statements at odds; a conflicting definition is one word at odds with
+itself. An undefined term has no definition; a conflicting one has two.
+
+![Conflicting definition: user defined two ways in two files, one rule reaches 1,200 people or 300; one definition in the glossary, both files link to it, one list](../img/testing/conflicting-definition.svg)

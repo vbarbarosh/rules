@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="700" fill="#16181b"/>
+<defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#72d39c" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#ff937c" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Conflicting definition</text>
+<text x="48" y="108" fill="#92958c" font-size="22">one term defined two ways in two places; each rule reads right alone</text>
+<rect x="48" y="150" width="440" height="96" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="72" y="186" fill="#d3d1c9" font-size="20" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">billing.md</text>
+<text x="72" y="222" fill="#d3d1c9" font-size="20">user: anyone with an account</text>
+<rect x="712" y="150" width="440" height="96" rx="12" fill="#212428" stroke="#4a4f57" stroke-width="2"/>
+<text x="736" y="186" fill="#d3d1c9" font-size="20" font-weight="700" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">reports.md</text>
+<text x="736" y="222" fill="#d3d1c9" font-size="20">user: signed in this month</text>
+<rect x="370" y="290" width="460" height="64" rx="12" fill="#1b2346" stroke="#9db2ff" stroke-width="2"/>
+<text x="600" y="330" fill="#9db2ff" font-size="20" font-weight="700" text-anchor="middle">every user gets the newsletter</text>
+<line x1="268" y1="252" x2="440" y2="284" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<line x1="932" y1="252" x2="760" y2="284" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#an)"/>
+<rect x="120" y="404" width="420" height="64" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="330" y="443" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">1,200 people, by billing.md</text>
+<rect x="660" y="404" width="420" height="64" rx="12" fill="#3b1f22" stroke="#ff937c" stroke-width="2"/>
+<text x="870" y="443" fill="#ff937c" font-size="20" font-weight="700" text-anchor="middle">300 people, by reports.md</text>
+<line x1="520" y1="360" x2="400" y2="398" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<line x1="680" y1="360" x2="800" y2="398" stroke="#ff937c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="48" y="514" width="1104" height="70" rx="12" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="600" y="556" fill="#72d39c" font-size="20" font-weight="700" text-anchor="middle">one definition in the glossary, both files link to it: one list</text>
+<text x="48" y="676" fill="#92958c" font-size="21">A contradiction hidden in a word: no sentence is wrong, the two meanings are.</text>
+</svg>
