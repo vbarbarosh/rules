@@ -27,9 +27,9 @@ tests. The old naming demos and documentation examples are not included:
 some intentionally demonstrate invalid or superseded conventions. It also runs
 `bin/build`, which renders `docs/rules.html`, `docs/animations.html`,
 `docs/system.html` and `docs/errors.html` from their Markdown, `docs/glossaries.html` from `glossaries/*.md` and
-`docs/agents.html`, `docs/diagrams.html`, `docs/apis.html` and
-`docs/audits.html` from `agents/*.md`, `diagrams/*.md`, `apis/*.md` and
-`audits/*.md`, each through its `docs/*.template.html`, and fails when a page differs from the committed one:
+`docs/agents.html`, `docs/diagrams.html`, `docs/apis.html`,
+`docs/ontologies.html` and `docs/audits.html` from `agents/*.md`,
+`diagrams/*.md`, `apis/*.md`, `ontologies/*.md` and `audits/*.md`, each through its `docs/*.template.html`, and fails when a page differs from the committed one:
 edit the markdown or the template, never the page, then run `bin/build`.
 
 To check an application using this checkout, run ESLint from the application's

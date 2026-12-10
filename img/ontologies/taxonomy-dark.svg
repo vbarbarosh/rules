@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="560" fill="#16181b"/>
+<defs><marker id="a" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#92958c" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker></defs>
+<line x1="245" y1="295" x2="553.33" y2="228" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="366" y="247" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="399" y="269" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="640" y1="295" x2="619.17" y2="228" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="597" y="247" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="630" y="269" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="985" y1="295" x2="676.67" y2="228" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="798" y="247" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="831" y="269" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="92" y1="438" x2="206.75" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="116" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="149" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="245" y1="438" x2="245" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="212" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="245" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="398" y1="438" x2="283.25" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="308" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="341" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="562" y1="438" x2="620.5" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="558" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="591" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="718" y1="438" x2="659.5" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="656" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="689" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="908" y1="438" x2="965.75" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="904" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="937" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<line x1="1062" y1="438" x2="1004.25" y2="368" stroke="#92958c" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="1000" y="388" width="66" height="30" rx="15" fill="#16181b"/>
+<text x="1033" y="410" fill="#92958c" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Taxonomy</text>
+<text x="48" y="108" fill="#92958c" font-size="22">the kinds of rule: each one is a the one above it</text>
+<rect x="535" y="161" width="160" height="58" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="615" y="197.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Rule</text>
+<rect x="150" y="301" width="190" height="58" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="245" y="337.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Code rule</text>
+<rect x="545" y="301" width="190" height="58" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="640" y="337.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Style rule</text>
+<rect x="890" y="301" width="190" height="58" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="985" y="337.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Writing rule</text>
+<rect x="21" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="92" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Naming</text>
+<rect x="174" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="245" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Variables</text>
+<rect x="327" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="398" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Logs</text>
+<rect x="491" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="562" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">CSS</text>
+<rect x="647" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="718" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Animations</text>
+<rect x="837" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="908" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Docs</text>
+<rect x="991" y="444" width="142" height="52" rx="12" fill="#1d2024" stroke="#4a4f57" stroke-width="2.5"/>
+<text x="1062" y="477.92" fill="#d3d1c9" font-size="22" font-weight="700" text-anchor="middle">Commits</text>
+</svg>

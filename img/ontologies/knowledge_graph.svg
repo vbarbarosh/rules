@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="820" fill="#fffefb"/>
+<defs><marker id="a" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<line x1="600" y1="225" x2="600" y2="302" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="556.5" y="249" width="87" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="271" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">checks</text>
+<line x1="519" y1="340" x2="389" y2="340" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="421" y="325" width="66" height="30" rx="15" fill="#fffefb"/>
+<text x="454" y="347" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">from</text>
+<line x1="681" y1="340" x2="856" y2="340" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="715" y="325" width="108" height="30" rx="15" fill="#fffefb"/>
+<text x="769" y="347" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">shown by</text>
+<line x1="600" y1="375" x2="600" y2="452" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="577.5" y="399" width="45" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="421" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">in</text>
+<line x1="819" y1="490" x2="684" y2="490" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="729.5" y="475" width="45" height="30" rx="15" fill="#fffefb"/>
+<text x="752" y="497" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">in</text>
+<line x1="600" y1="525" x2="600" y2="602" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="572" y="549" width="56" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="571" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">for</text>
+<line x1="301" y1="640" x2="516" y2="640" stroke="#2743b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#b)"/>
+<rect x="360" y="625" width="98" height="30" rx="15" fill="#fffefb"/>
+<text x="409" y="647" fill="#2743b8" font-size="19" font-style="italic" text-anchor="middle">matches</text>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Knowledge graph</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the ontology filled with the rulebook's real rules: docs/rules.jsonld</text>
+<rect x="505" y="161" width="190" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="600" y="196.84" fill="#191a17" font-size="19" font-weight="400" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace">error_name</text>
+<rect x="50" y="311" width="330" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="215" y="346.84" fill="#191a17" font-size="19" font-weight="400" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace">drafts/var_names_error.md</text>
+<rect x="525" y="311" width="150" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="600" y="347.2" fill="#191a17" font-size="20" font-weight="700" text-anchor="middle">VAR-06</text>
+<rect x="865" y="311" width="270" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1000" y="346.84" fill="#191a17" font-size="19" font-weight="400" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace">var_no_err_or_ex.svg</text>
+<rect x="825" y="461" width="150" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="900" y="497.2" fill="#191a17" font-size="20" font-weight="700" text-anchor="middle">VAR-17</text>
+<rect x="525" y="461" width="150" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="600" y="497.2" fill="#191a17" font-size="20" font-weight="700" text-anchor="middle">VAR</text>
+<rect x="525" y="611" width="150" height="58" rx="12" fill="#e8e5d9" stroke="#686a61" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="600" y="646.84" fill="#191a17" font-size="19" font-weight="400" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace">*.js</text>
+<rect x="145" y="611" width="150" height="58" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2.5"/>
+<text x="220" y="646.84" fill="#191a17" font-size="19" font-weight="400" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'Cascadia Code', Menlo, monospace">a.js</text>
+<text x="48" y="740" fill="#191a17" font-size="21">bin/rules-for a.js walks it back: a.js matches *.js, VAR is for *.js, VAR-06 is in VAR</text>
+<g data-legend="" font-size="19" fill="#686a61"><rect x="48" y="783" width="34" height="22" rx="5" fill="#e8e5d9" stroke="#686a61" stroke-width="2" stroke-dasharray="6 4"/><text x="92" y="800">one real thing</text><rect x="272" y="783" width="34" height="22" rx="5" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/><text x="316" y="800">a file of a change</text><line x1="536" y1="794" x2="570" y2="794" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/><text x="580" y="800">a link</text></g>
+</svg>

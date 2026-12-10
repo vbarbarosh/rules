@@ -15,6 +15,7 @@ const PAGES = [
     {file: 'docs/diagrams.html', targets: 'section.guide'},
     {file: 'docs/agents.html', targets: 'section.guide'},
     {file: 'docs/apis.html', targets: 'section.guide'},
+    {file: 'docs/ontologies.html', targets: 'section.guide'},
     {file: 'docs/audits.html', targets: 'section.guide'},
     {file: 'docs/animations.html', targets: 'article.rule'},
     {file: 'docs/system.html', targets: 'article.rule'},

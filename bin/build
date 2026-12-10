@@ -11,11 +11,12 @@ const RAW_URL = 'https://raw.githubusercontent.com/vbarbarosh/rules/main/';
 const CLASS_BY_MARKER = {'//': 'cmt', '&lt;!--': 'cmt', '✓': 'yes', '✗': 'no', '←': 'aside'};
 const docs_dir = path.join(__dirname, '..', 'docs');
 const GLOSSARY_FILES = ['glossaries/agents.md', 'glossaries/testing.md', 'glossaries/README.md', 'glossaries/vocabulary.md', 'glossaries/maps.md', 'glossaries/names.md', 'glossaries/motion.md', 'glossaries/architecture.md'];
-// The words that differ between the four pages of guides
+// The words that differ between the five pages of guides
 const GUIDE_PAGES = {
     agents: {noun_one: 'guide', noun_many: 'guides', noun_title: 'Guides', filter_example: 'states, scope, ask'},
     diagrams: {noun_one: 'diagram', noun_many: 'diagrams', noun_title: 'Diagrams', filter_example: 'retry, icons, events'},
     apis: {noun_one: 'form', noun_many: 'forms', noun_title: 'Forms', filter_example: 'status, body'},
+    ontologies: {noun_one: 'guide', noun_many: 'guides', noun_title: 'Guides', filter_example: 'kind, link, jsonld'},
     audits: {noun_one: 'guide', noun_many: 'guides', noun_title: 'Guides', filter_example: 'lean, npm, contrast'},
 };
 const MARKER_REGEX = /(^|\s)(\/\/|&lt;!--|✓|✗|←)/;
@@ -144,9 +145,9 @@ function glossaries_read()
     return GLOSSARY_FILES.map(v => glossary_from_markdown(fs.readFileSync(path.join(root_dir, v), 'utf8'), v));
 }
 
-// agents/, diagrams/, apis/ and audits/: four sets of guides, one
-// template; the agents' handing over names the diagrams and the APIs'
-// forms too.
+// agents/, diagrams/, apis/, ontologies/ and audits/: five sets of
+// guides, one template; the agents' handing over names the diagrams and
+// the APIs' forms too.
 function build_agents_html()
 {
     const template = fs.readFileSync(path.join(docs_dir, 'agents.template.html'), 'utf8');
@@ -157,6 +158,8 @@ function build_agents_html()
     fs.writeFileSync(path.join(docs_dir, 'agents.html'), html_from_guides(template_keep_only(template, 'agents'), agents, handover));
     fs.writeFileSync(path.join(docs_dir, 'diagrams.html'), html_from_guides(template_keep_only(template, 'diagrams'), diagrams, format_diagrams_handover(diagrams.guides)));
     fs.writeFileSync(path.join(docs_dir, 'apis.html'), html_from_guides(template_keep_only(template, 'apis'), apis, format_apis_handover(apis.guides)));
+    const ontologies = guides_read('ontologies');
+    fs.writeFileSync(path.join(docs_dir, 'ontologies.html'), html_from_guides(template_keep_only(template, 'ontologies'), ontologies, format_ontologies_handover(ontologies.guides)));
     const audits = guides_read('audits');
     fs.writeFileSync(path.join(docs_dir, 'audits.html'), html_from_guides(template_keep_only(template, 'audits'), audits, format_audits_handover(audits.guides)));
 }
@@ -599,6 +602,15 @@ function format_apis_handover(forms)
     return lines.join('\n');
 }
 
+function format_ontologies_handover(guides)
+{
+    const lines = ['Tell a taxonomy, an ontology and a knowledge graph apart the way these guides say:'];
+    for (const guide of guides) {
+        lines.push(`- ${guide.title}: ${RAW_URL}${guide.file}`);
+    }
+    return lines.join('\n');
+}
+
 function format_audits_handover(guides)
 {
     const lines = ['Audit a project the way these guides say:'];
@@ -742,8 +754,9 @@ function html_from_inline(text)
     return out;
 }
 
-// agents/, diagrams/, apis/ or audits/ README.md: a title, a lede,
-// then one "- [file](file) — note" line per guide, in reading order.
+// agents/, diagrams/, apis/, ontologies/ or audits/ README.md: a title,
+// a lede, then one "- [file](file) — note" line per guide, in reading
+// order.
 function guide_files_from_readme(readme)
 {
     const out = [];
@@ -788,6 +801,7 @@ function html_from_guides(template, set, handover)
         current_agents: (dir === 'agents') ? ' aria-current="page"' : '',
         current_diagrams: (dir === 'diagrams') ? ' aria-current="page"' : '',
         current_apis: (dir === 'apis') ? ' aria-current="page"' : '',
+        current_ontologies: (dir === 'ontologies') ? ' aria-current="page"' : '',
         current_audits: (dir === 'audits') ? ' aria-current="page"' : '',
         lede: html_from_guide_inline(lines.slice(2, lines.indexOf('', 2)).join(' ')),
         guides_count: String(guides.length),

@@ -1296,11 +1296,12 @@ footer {
     }
 }
 
-/* A diagram, an API's form or an audit's picture is drawn for the whole
-   column, so its words read at the text's size; the text beside it keeps
-   its line length. */
+/* A diagram, an API's form, an ontology or an audit's picture is drawn
+   for the whole column, so its words read at the text's size; the text
+   beside it keeps its line length. */
 main[data-page="diagrams"] .prose,
 main[data-page="apis"] .prose,
+main[data-page="ontologies"] .prose,
 main[data-page="audits"] .prose {
     max-width: 964px;
 }
@@ -1313,6 +1314,10 @@ main[data-page="apis"] .prose > p,
 main[data-page="apis"] .prose > ul,
 main[data-page="apis"] .prose > ol,
 main[data-page="apis"] .prose > h3,
+main[data-page="ontologies"] .prose > p,
+main[data-page="ontologies"] .prose > ul,
+main[data-page="ontologies"] .prose > ol,
+main[data-page="ontologies"] .prose > h3,
 main[data-page="audits"] .prose > p,
 main[data-page="audits"] .prose > ul,
 main[data-page="audits"] .prose > ol,
@@ -1359,6 +1364,7 @@ main[data-page="audits"] .prose > h3 {
             <a href="agents.html"{{current_agents}}>Agents</a>
             <a href="diagrams.html"{{current_diagrams}}>Diagrams</a>
             <a href="apis.html"{{current_apis}}>APIs</a>
+            <a href="ontologies.html"{{current_ontologies}}>Ontologies</a>
             <a href="audits.html"{{current_audits}}>Audits</a>
             <a href="glossaries.html">Glossaries</a>
             <a href="../formatting.html">Formatting</a>
@@ -1422,6 +1428,9 @@ main[data-page="audits"] .prose > h3 {
 <!-- only:apis -->
 <p>Paste this into a project's <code>CLAUDE.md</code> or <code>AGENTS.md</code>: it is read at every start, so the agent draws an API this way without being told. The <a href="agents.html#use">agents' guides</a> hand these over too. To give one form in a conversation, copy it with its <b>Copy for an agent</b> button.</p>
 <!-- /only:apis -->
+<!-- only:ontologies -->
+<p>Paste this into a project's <code>CLAUDE.md</code> or <code>AGENTS.md</code>: it is read at every start, so the agent tells a taxonomy, an ontology and a knowledge graph apart without being told. To give one in a conversation, copy it with its <b>Copy for an agent</b> button.</p>
+<!-- /only:ontologies -->
 <!-- only:audits -->
 <p>Paste this into a project's <code>CLAUDE.md</code> or <code>AGENTS.md</code>: it is read at every start, so the agent audits a project this way without being told. To give one in a conversation, copy it with its <b>Copy for an agent</b> button.</p>
 <!-- /only:audits -->

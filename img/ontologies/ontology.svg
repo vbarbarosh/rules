@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="760" fill="#fffefb"/>
+<defs><marker id="a" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<line x1="600" y1="225" x2="600" y2="302" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="556.5" y="249" width="87" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="271" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">checks</text>
+<line x1="509" y1="340" x2="324" y2="340" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="384" y="325" width="66" height="30" rx="15" fill="#fffefb"/>
+<text x="417" y="347" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">from</text>
+<line x1="691" y1="340" x2="886" y2="340" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="735" y="325" width="108" height="30" rx="15" fill="#fffefb"/>
+<text x="789" y="347" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">shown by</text>
+<line x1="600" y1="375" x2="600" y2="452" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="577.5" y="399" width="45" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="421" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">in</text>
+<line x1="600" y1="525" x2="600" y2="602" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="572" y="549" width="56" height="30" rx="15" fill="#fffefb"/>
+<text x="600" y="571" fill="#686a61" font-size="19" font-style="italic" text-anchor="middle">for</text>
+<line x1="321" y1="490" x2="550" y2="378" stroke="#2743b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#b)"/>
+<rect x="403" y="419" width="66" height="30" rx="15" fill="#fffefb"/>
+<text x="436" y="441" fill="#2743b8" font-size="19" font-style="italic" text-anchor="middle">is a</text>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Ontology</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the kinds of the rulebook, how they link, the rules they keep</text>
+<rect x="515" y="161" width="170" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="600" y="197.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Check</text>
+<rect x="125" y="311" width="190" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="220" y="347.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Source page</text>
+<rect x="515" y="311" width="170" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="600" y="347.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Rule</text>
+<rect x="895" y="311" width="170" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="980" y="347.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Picture</text>
+<rect x="515" y="461" width="170" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="600" y="497.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Group</text>
+<rect x="515" y="611" width="170" height="58" rx="12" fill="#efece2" stroke="#a19f93" stroke-width="2.5"/>
+<text x="600" y="647.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">File kind</text>
+<rect x="125" y="461" width="190" height="58" rx="12" fill="#e2e7fb" stroke="#2743b8" stroke-width="2.5"/>
+<text x="220" y="497.92" fill="#191a17" font-size="22" font-weight="700" text-anchor="middle">Code rule</text>
+<text x="820" y="474" fill="#191a17" font-size="21" font-weight="700">Its rules</text>
+<text x="820" y="508" fill="#686a61" font-size="19">a rule is in one group</text>
+<text x="820" y="540" fill="#686a61" font-size="19">a code is its group's tag</text>
+<text x="820" y="572" fill="#686a61" font-size="19">and a number: VAR-06</text>
+<text x="820" y="604" fill="#686a61" font-size="19">a check checks a rule or more</text>
+<g data-legend="" font-size="19" fill="#686a61"><rect x="48" y="718" width="34" height="22" rx="5" fill="#efece2" stroke="#a19f93" stroke-width="2"/><text x="92" y="735">a kind</text><rect x="192" y="718" width="34" height="22" rx="5" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/><text x="236" y="735">the taxonomy, kept</text><line x1="456" y1="729" x2="490" y2="729" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#a)"/><text x="500" y="735">a link between kinds</text></g>
+</svg>
