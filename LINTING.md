@@ -62,10 +62,13 @@ bin/rules-for --unchecked          # the rules no check checks
 `bin/review` is the step before a commit. Run in a project's folder, it
 takes the diff against `HEAD`, new files included, or the one its
 arguments give `git diff` (`--cached`, `HEAD~1`), and prints one Markdown
-brief: what the preset finds on the lines the diff adds, each finding with
-the codes of its check; the rules of the changed files and of the commit
-message; then the diff. Whoever commits, an agent above all, reads the diff
-against each rule no check checks and names every finding by its code:
+brief: what the preset finds on the lines the diff adds, read in the text
+of the diff's right side (for `--cached` the staged one), each finding
+with the codes of its check, a file that does not parse wherever it
+stops, and the changed files the preset did not read; the rules of the
+changed files and of the commit message; then the diff. Whoever commits,
+an agent above all, reads the diff against each rule no check checks and
+names every finding by its code:
 
 ```sh
 cd /path/to/project

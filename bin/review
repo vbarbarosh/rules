@@ -16,6 +16,15 @@ const USAGE = [
     '       the diff against HEAD, new files included, or the one the arguments give git diff: --cached, HEAD~1, main...',
 ].join('\n');
 
+// git diff as this script reads it, whatever the git settings: a/ and b/
+// before the names, a name with any letter unquoted, no colour, no external
+// tool, every blob named in full.
+const GIT_DIFF = ['-c', 'core.quotePath=false', 'diff', '--no-color', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/', '--full-index'];
+
+// With core.quotePath=false git quotes a name only for a quote, a backslash
+// or a control character, each in C's escapes.
+const ESCAPES = {'a': '\x07', 'b': '\b', 't': '\t', 'n': '\n', 'v': '\v', 'f': '\f', 'r': '\r', '"': '"', '\\': '\\'};
+
 cli(main, report);
 
 // The review before a commit, run in the project's folder: what ESLint
@@ -30,17 +39,18 @@ async function main()
     }
     const root = git_run(['rev-parse', '--show-toplevel'], process.cwd()).trim();
     const diff_args = (args.length > 0) ? args : ['HEAD'];
-    const files = git_run(['diff', '--name-only', '--diff-filter=d', ...diff_args], root).split('\n').filter(v => v);
-    const new_files = (args.length > 0) ? [] : git_run(['ls-files', '--others', '--exclude-standard'], root).split('\n').filter(v => v);
+    const files = git_run([...GIT_DIFF, '--name-only', '-z', '--diff-filter=d', ...diff_args], root).split('\0').filter(v => v);
+    const new_files = (args.length > 0) ? [] : git_run(['ls-files', '-z', '--others', '--exclude-standard'], root).split('\0').filter(v => v);
     if ((files.length + new_files.length) === 0) {
         throw new ExitCodeError(1, `review: git diff ${diff_args.join(' ')} changes nothing`);
     }
-    const diff = git_run(['diff', ...diff_args], root) + new_files.map(v => git_run(['diff', '--no-index', '--', '/dev/null', v], root)).join('');
+    const diff = git_run([...GIT_DIFF, ...diff_args], root) + new_files.map(v => git_run([...GIT_DIFF, '--no-index', '--', '/dev/null', v], root)).join('');
     const graph = rules_graph_read();
-    const findings = await findings_on_added_lines(root, lines_added_by_file_from_diff(diff), graph.codes_by_check);
+    const lint_result = await lint_added_lines(root, changes_by_file_from_diff(diff), graph.codes_by_check);
     const changed = [...files, ...new_files];
+    const files_unread = changed.filter(v => !lint_result.files_read.includes(v));
     const groups_with_files = groups_of_files(graph, [...changed, 'COMMIT_EDITMSG']);
-    process.stdout.write(format_review(changed, findings, format_rules(groups_with_files, [...changed, 'COMMIT_EDITMSG']), diff));
+    process.stdout.write(format_review(changed, files_unread, lint_result.findings, format_rules(groups_with_files, [...changed, 'COMMIT_EDITMSG']), diff));
 }
 
 function report(error)
@@ -67,67 +77,120 @@ function git_run(args, cwd)
 }
 
 // Each file's lines the diff adds or changes, numbered as the file has
-// them now: a line left as it was is no finding of this change (CORE-01).
-function lines_added_by_file_from_diff(diff)
+// them on the diff's right side, and the blob git names for that side: a
+// line left as it was is no finding of this change (CORE-01). A hunk is
+// read by its counts, so none of its lines is taken for a header, and a
+// blank context line counts though git may write it empty.
+function changes_by_file_from_diff(diff)
 {
     const out = {};
+    let blob = null;
     let lines = null;
     let line = 0;
+    let old_left = 0;
+    let new_left = 0;
     for (const text of diff.split('\n')) {
-        const file = text.match(/^\+\+\+ b\/(.+)$/);
-        const hunk = text.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
-        if (file) {
-            lines = new Set();
-            out[file[1]] = lines;
+        if ((old_left > 0) || (new_left > 0)) {
+            if (text.startsWith('+')) {
+                lines?.add(line);
+                ++line;
+                --new_left;
+            }
+            else if (text.startsWith('-')) {
+                --old_left;
+            }
+            else if (!text.startsWith('\\')) {
+                ++line;
+                --old_left;
+                --new_left;
+            }
+            continue;
         }
-        else if (text.startsWith('+++ ')) {
+        const index_line = text.match(/^index [0-9a-f]+\.\.([0-9a-f]+)/);
+        const hunk = text.match(/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
+        if (text.startsWith('diff ')) {
+            blob = null;
             lines = null;
         }
+        else if (index_line) {
+            blob = index_line[1];
+        }
+        else if (text.startsWith('+++ ')) {
+            const file = file_from_header(text.slice(4));
+            lines = file ? new Set() : null;
+            if (file) {
+                out[file] = {blob, lines};
+            }
+        }
         else if (hunk) {
-            line = Number(hunk[1]);
-        }
-        else if (lines && text.startsWith('+')) {
-            lines.add(line);
-            ++line;
-        }
-        else if (lines && text.startsWith(' ')) {
-            ++line;
+            old_left = Number(hunk[1] ?? 1);
+            line = Number(hunk[2]);
+            new_left = Number(hunk[3] ?? 1);
         }
     }
     return out;
 }
 
+// The path a +++ line names, null for /dev/null, a file deleted. git ends
+// a name holding a space with a tab, and quotes a name in C's escapes.
+function file_from_header(text)
+{
+    const header = text.replace(/\t$/, '');
+    const name = header.startsWith('"') ? name_unquote(header) : header;
+    return name.startsWith('b/') ? name.slice(2) : null;
+}
+
+// A name git quoted: the quotes off, each escape its character again.
+function name_unquote(text)
+{
+    return text.slice(1, -1).replace(/\\([0-7]{3}|.)/g, (all, code) => ESCAPES[code] ?? String.fromCharCode(parseInt(code, 8)));
+}
+
 // What the preset's checks find on the added lines, each named by the
-// codes of the rules it checks; a file the preset does not take is left
-// to the review.
-async function findings_on_added_lines(root, lines_added_by_file, codes_by_check)
+// codes of the rules it checks, and the files they read; a file the preset
+// does not take is left to the review.
+async function lint_added_lines(root, changes_by_file, codes_by_check)
 {
     const options = {};
     if (process.env.PREFIXES) {
         options.app_prefixes = process.env.PREFIXES.split(/[\s,]+/).filter(v => v);
     }
     const eslint = new ESLint({cwd: root, overrideConfigFile: true, overrideConfig: make_rules_config(options)});
-    const files = [];
-    for (const file of Object.keys(lines_added_by_file)) {
+    const out = {findings: [], files_read: []};
+    for (const [file, change] of Object.entries(changes_by_file)) {
         const file_path = path.join(root, file);
-        if (fs.existsSync(file_path) && !(await eslint.isPathIgnored(file_path)) && (await eslint.calculateConfigForFile(file_path))) {
-            files.push(file_path);
+        if ((await eslint.isPathIgnored(file_path)) || !(await eslint.calculateConfigForFile(file_path))) {
+            continue;
         }
-    }
-    const out = [];
-    for (const result of (files.length > 0) ? await eslint.lintFiles(files) : []) {
-        const file = path.relative(root, result.filePath).split(path.sep).join('/');
-        for (const message of result.messages) {
-            if (lines_added_by_file[file].has(message.line)) {
+        out.files_read.push(file);
+        const results = await eslint.lintText(text_of_right_side(root, file, change.blob), {filePath: file_path});
+        for (const message of results[0].messages) {
+            // A file that does not parse was read by no rule: its error
+            // counts wherever its line is.
+            if (message.fatal || change.lines.has(message.line)) {
                 const check = message.ruleId ?? 'parse';
-                out.push({file, line: message.line, check, codes: codes_by_check[check] ?? [], message: message.message});
+                out.findings.push({file, line: message.line, check, codes: codes_by_check[check] ?? [], message: message.message});
             }
         }
     }
     return out;
 }
 
-function format_review(files, findings, rules_markdown, diff)
+// The text of the diff's right side, which its line numbers count: the
+// blob git names for it, staged or committed; a blob git hashed without
+// storing it is the working tree's file.
+function text_of_right_side(root, file, blob)
+{
+    if (blob) {
+        const result = child_process.spawnSync('git', ['cat-file', 'blob', blob], {cwd: root, encoding: 'utf8', maxBuffer: Infinity});
+        if (result.status === 0) {
+            return result.stdout;
+        }
+    }
+    return fs.readFileSync(path.join(root, file), 'utf8');
+}
+
+function format_review(files, files_unread, findings, rules_markdown, diff)
 {
     const lines = [
         `# Review of ${files.length} changed ${(files.length === 1) ? 'file' : 'files'}, before the commit`,
@@ -150,6 +213,10 @@ function format_review(files, findings, rules_markdown, diff)
     }
     if (findings.length === 0) {
         lines.push('None.');
+    }
+    // "0 findings" holds only for what ESLint read.
+    if (files_unread.length > 0) {
+        lines.push('', `ESLint read ${files.length - files_unread.length} of ${files.length} changed ${(files.length === 1) ? 'file' : 'files'}; left to the review: ${files_unread.join(', ')}.`);
     }
     return `${lines.join('\n')}\n\n${rules_markdown}\n# The diff\n\n\`\`\`\`diff\n${diff}\`\`\`\`\n`;
 }
