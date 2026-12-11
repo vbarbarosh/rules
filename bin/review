@@ -68,12 +68,12 @@ function report(error)
 // other failure stops the review with git's own words.
 function git_run(args, cwd)
 {
-    const out = child_process.spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: Infinity});
-    if (out.error || ![0, 1].includes(out.status) || ((out.status === 1) && !args.includes('--no-index'))) {
-        const message = out.error ? out.error.message : out.stderr.trim();
+    const result = child_process.spawnSync('git', args, {cwd, encoding: 'utf8', maxBuffer: Infinity});
+    if (result.error || ![0, 1].includes(result.status) || ((result.status === 1) && !args.includes('--no-index'))) {
+        const message = result.error ? result.error.message : result.stderr.trim();
         throw new ExitCodeError(1, `review: git ${args.join(' ')} in ${cwd}: ${message}`);
     }
-    return out.stdout;
+    return result.stdout;
 }
 
 // Each file's lines the diff adds or changes, numbered as the file has

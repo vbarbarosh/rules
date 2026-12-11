@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const make_rules_config = require('../src/make_rules_config');
+const path = require('node:path');
 const test = require('node:test');
 const {ESLint} = require('eslint');
 
@@ -247,4 +249,22 @@ test('a page\'s script indented under its tag is checked from its own base inden
     const source = '<body>\n    <script>\n        function main()\n        {\n            return 1;\n        }\n    </script>\n</body>\n';
     const [result] = await linter.lintText(source, {filePath: 'index.html'});
     assert.deepEqual(result.messages, []);
+});
+
+// The preset takes files by extension; the node scripts of bin/ have none,
+// and once had no rules at all in this repository's own lint run.
+test('every node script of bin/ is linted with the rules of a .js file', async function () {
+    const repository_dir = path.join(__dirname, '..');
+    const eslint = new ESLint({cwd: repository_dir});
+    const js_rules = Object.keys((await eslint.calculateConfigForFile(path.join(repository_dir, 'src', 'plugin.js'))).rules);
+    const lint_script = JSON.parse(fs.readFileSync(path.join(repository_dir, 'package.json'), 'utf8')).scripts.lint.split(' ');
+    for (const name of fs.readdirSync(path.join(repository_dir, 'bin'))) {
+        const file = path.join(repository_dir, 'bin', name);
+        if (!fs.readFileSync(file, 'utf8').startsWith('#!/usr/bin/env node\n')) {
+            continue;
+        }
+        const config = await eslint.calculateConfigForFile(file);
+        assert.deepEqual(Object.keys(config.rules), js_rules, `bin/${name}`);
+        assert.ok(lint_script.includes(`bin/${name}`), `bin/${name} is not in npm run lint`);
+    }
 });

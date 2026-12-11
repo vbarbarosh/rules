@@ -63,10 +63,11 @@ function search_add_glossaries(search, glossaries)
         for (const owner of [glossary, ...glossary.groups]) {
             const parent = (owner === glossary) ? {} : {parent_id: glossary.tag};
             search.sections.push({id: owner.tag, page_id: 'glossaries', ...parent, name: owner.name, text: owner.note});
-            owner.terms.forEach(function (term, i) {
+            for (let i = 0, end = owner.terms.length; i < end; ++i) {
+                const term = owner.terms[i];
                 const words = [term.definition ?? '', ...term.paragraphs.map(v => v.join(' ')), ...term.images.map(v => v.alt), path.basename(glossary.file)];
                 search.items.push({id: `${owner.tag}-${String(i + 1).padStart(2, '0')}`, section_id: owner.tag, name: build.text_from_markdown(term.name), text: build.text_from_markdown(words.join(' '))});
-            });
+            }
         }
     }
 }
@@ -108,15 +109,24 @@ function search_assert_ids_unique(search)
     for (const item of search.items) {
         where_by_id[item.id] = [...(where_by_id[item.id] ?? []), `item of ${item.section_id}`];
     }
-    const clashes = Object.entries(where_by_id).filter(([, places]) => places.length > 1);
+    const clashes = [];
+    for (const [id, places] of Object.entries(where_by_id)) {
+        if (places.length > 1) {
+            clashes.push(`${id} (${places.join(', ')})`);
+        }
+    }
     if (clashes.length > 0) {
-        throw new Error(`ids used twice across the pages: ${clashes.map(([id, places]) => `${id} (${places.join(', ')})`).join('; ')}`);
+        throw new Error(`ids used twice across the pages: ${clashes.join('; ')}`);
     }
 }
 
 // One record a line, so a change is a one-line diff.
 function json_from_search(search)
 {
-    const list = records => `[\n${records.map(v => `    ${JSON.stringify(v)}`).join(',\n')}\n  ]`;
-    return `{\n  "version": ${JSON.stringify(search.version)},\n  "pages": ${list(search.pages)},\n  "sections": ${list(search.sections)},\n  "items": ${list(search.items)}\n}\n`;
+    return `{\n  "version": ${JSON.stringify(search.version)},\n  "pages": ${json_from_records(search.pages)},\n  "sections": ${json_from_records(search.sections)},\n  "items": ${json_from_records(search.items)}\n}\n`;
+}
+
+function json_from_records(records)
+{
+    return `[\n${records.map(v => `    ${JSON.stringify(v)}`).join(',\n')}\n  ]`;
 }
