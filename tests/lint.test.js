@@ -105,6 +105,17 @@ test('a word that is no path is named, and the usage follows it', function () {
     assert.match(result.stderr, /^lint: No files matching '[^']*\/lint' were found\.\nusage: \[PREFIXES=vb-,app-\] npx vbarbarosh\/rules <path>\.\.\.\n/);
 });
 
+// Over 64 KiB a report outgrows a pipe's buffer, and an exit right after
+// the write cut it there.
+test('a long report reaches a pipe whole', function () {
+    fs.writeFileSync(path.join(root, 'project', 'many.js'), '[1].forEach(v => v);\n'.repeat(3000));
+    const result = lint_run([path.join(root, 'project', 'many.js')], root);
+    fs.rmSync(path.join(root, 'project', 'many.js'));
+    assert.equal(result.status, 1);
+    assert.ok(result.stdout.length > 65536, String(result.stdout.length));
+    assert.match(result.stdout.slice(-200), /\n {2}3000:1 {2}error .*\n\n✖ 3000 problems \(3000 errors, 0 warnings\)\n+$/);
+});
+
 function lint_run(args, cwd)
 {
     return child_process.spawnSync(process.execPath, [lint_path, ...args], {cwd, encoding: 'utf8'});

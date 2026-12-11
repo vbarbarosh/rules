@@ -33,7 +33,7 @@ async function main()
     const eslint = new ESLint({cwd, overrideConfigFile: true, overrideConfig: make_rules_config(options), ignorePatterns: ignore_patterns});
     const results = await targets_lint(eslint, targets);
     const formatter = await eslint.loadFormatter('stylish');
-    process.stdout.write(await formatter.format(results));
+    await stdout_write(await formatter.format(results));
     // A warning is a file that was given but not checked; it never passes.
     if (results.some(v => (v.errorCount > 0) || (v.warningCount > 0))) {
         throw new ExitCodeError(1);
@@ -49,6 +49,28 @@ function report(error)
     if (error.message) {
         console.error(error.message);
     }
+}
+
+// Resolves once stdout has taken the whole text: the exit after it would
+// cut what a pipe still holds. A reader that stopped early (`| head`) has
+// all it asked for, and its EPIPE ends the wait, not the lint.
+function stdout_write(text)
+{
+    return new Promise(function (resolve, reject) {
+        process.stdout.on('error', function (error) {
+            if (error.code === 'EPIPE') {
+                resolve();
+            }
+            else {
+                reject(error);
+            }
+        });
+        process.stdout.write(text, function (error) {
+            if (!error) {
+                resolve();
+            }
+        });
+    });
 }
 
 function cwd_from_targets(targets)
