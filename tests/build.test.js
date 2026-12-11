@@ -104,14 +104,14 @@ test('audits/ builds its own page from the agents template, linked from every pa
     const audits = fs.readFileSync(path.join(fixture_dir, 'docs/audits.html'), 'utf8');
     assert.match(audits, /<h1>Audits<\/h1>/);
     assert.match(audits, /<a href="ontologies.html">Ontologies<\/a>\n\s*<a href="audits.html" aria-current="page">Audits<\/a>/);
-    assert.match(audits, /<p class="stats"><b>7<\/b> guides<\/p>/);
-    for (const id of ['side_by_side_audits', 'project_audit', 'consistency_audit', 'formal_audit', 'dependency_audit', 'security_audit', 'accessibility_audit']) {
+    assert.match(audits, /<p class="stats"><b>9<\/b> guides<\/p>/);
+    for (const id of ['side_by_side_audits', 'project_audit', 'consistency_audit', 'formal_audit', 'clarity_audit', 'overbloat_audit', 'dependency_audit', 'security_audit', 'accessibility_audit']) {
         assert.match(audits, new RegExp(`<section class="group guide" id="${id}">`));
         assert.match(audits, new RegExp(`<img class="dark" src="..\\/img\\/audits\\/${id}-dark.svg"`));
     }
     assert.match(audits, /Audit a project the way these guides say:\n- Side by side: [^\n]*https:\/\/raw.githubusercontent.com\/vbarbarosh\/rules\/main\/audits\/side_by_side_audits.md\n/);
     assert.match(audits, /<div class="form"><pre><code>inductive Verdict where\n {2}\| must \| mustNot\n {2}deriving DecidableEq\n\nstructure Rule where\n/, 'a fenced block is one block, its blank lines kept');
-    assert.equal(audits.match(/<h3>Prompt for an agent<\/h3>/g)?.length, 7, 'a prompt on each guide');
+    assert.equal(audits.match(/<h3>Prompt for an agent<\/h3>/g)?.length, 9, 'a prompt on each guide');
     assert.ok(!audits.includes('<p>```'), 'no fence left as a paragraph');
     assert.match(audits, /<main data-page="audits">/);
     assert.ok(!audits.includes('{{'), 'no placeholder left');

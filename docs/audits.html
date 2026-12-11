@@ -1382,8 +1382,8 @@ main[data-page="audits"] .prose > h3 {
         </div>
     </div>
     <h1>Audits</h1>
-    <p class="lede">An audit reads a whole as it stands on one day and writes down what it finds, changing nothing: the project, its rules against each other, its rules proved in Lean, what it installs, what an attacker can reach, and whether every reader can use its pages. Each guide is one kind, shown on this rulebook. The words, audit and the faults it finds, stay in the <a href="https://vbarbarosh.github.io/rules/docs/glossaries.html#AUDIT">glossary</a>.</p>
-    <p class="stats"><b>7</b> guides</p>
+    <p class="lede">An audit reads a whole as it stands on one day and writes down what it finds, changing nothing: the project, its rules against each other, its rules proved in Lean, what a reader can tell from its text, what it says or keeps more than once, what it installs, what an attacker can reach, and whether every reader can use its pages. Each guide is one kind, shown on this rulebook. The words, audit and the faults it finds, stay in the <a href="https://vbarbarosh.github.io/rules/docs/glossaries.html#AUDIT">glossary</a>.</p>
+    <p class="stats"><b>9</b> guides</p>
 </div>
 </header>
 
@@ -1392,7 +1392,7 @@ main[data-page="audits"] .prose > h3 {
         <label class="search">
             <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="filter guides, e.g. lean, npm, contrast" aria-label="Filter guides">
         </label>
-        <span class="count" id="count">7 guides</span>
+        <span class="count" id="count">9 guides</span>
         <button class="copy-shown" id="copy_shown" type="button" title="Copy the guides shown, as Markdown">Copy</button>
         <div class="pictures pictures-docked" role="group" aria-label="Pictures" title="Pictures">
             <svg class="pictures-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.25"/><path d="M2 12 L6.5 8 L9.5 10.5 L11.5 9 L14 11"/></svg>
@@ -1410,25 +1410,29 @@ main[data-page="audits"] .prose > h3 {
 <nav class="groups" aria-label="Guides">
 <a href="#overview" data-group="overview"><span class="tag">ALL</span><span class="name">At a glance</span></a>
 <a href="#use" data-group="use"><span class="tag">USE</span><span class="name">Hand them to an agent</span></a>
-<a href="#side_by_side_audits" data-group="side_by_side_audits"><span class="tag">01</span><span class="name">Side by side: six audits of one project</span></a>
+<a href="#side_by_side_audits" data-group="side_by_side_audits"><span class="tag">01</span><span class="name">Side by side: eight audits of one project</span></a>
 <a href="#project_audit" data-group="project_audit"><span class="tag">02</span><span class="name">Project audit: the whole repository, one note</span></a>
 <a href="#consistency_audit" data-group="consistency_audit"><span class="tag">03</span><span class="name">Consistency audit: the rules against each other</span></a>
 <a href="#formal_audit" data-group="formal_audit"><span class="tag">04</span><span class="name">Formal audit: the rules as Lean values</span></a>
-<a href="#dependency_audit" data-group="dependency_audit"><span class="tag">05</span><span class="name">Dependency audit: what the project installs</span></a>
-<a href="#security_audit" data-group="security_audit"><span class="tag">06</span><span class="name">Security audit: an attacker's reading</span></a>
-<a href="#accessibility_audit" data-group="accessibility_audit"><span class="tag">07</span><span class="name">Accessibility audit: the pages for every reader</span></a>
+<a href="#clarity_audit" data-group="clarity_audit"><span class="tag">05</span><span class="name">Clarity audit: what a reader can tell from the text</span></a>
+<a href="#overbloat_audit" data-group="overbloat_audit"><span class="tag">06</span><span class="name">Overbloat audit: what is said or kept more than once</span></a>
+<a href="#dependency_audit" data-group="dependency_audit"><span class="tag">07</span><span class="name">Dependency audit: what the project installs</span></a>
+<a href="#security_audit" data-group="security_audit"><span class="tag">08</span><span class="name">Security audit: an attacker's reading</span></a>
+<a href="#accessibility_audit" data-group="accessibility_audit"><span class="tag">09</span><span class="name">Accessibility audit: the pages for every reader</span></a>
 </nav>
 <main data-page="audits">
 <section class="group overview" id="overview">
 <h2><span class="tag">ALL</span><span class="name">At a glance</span></h2>
-<div class="tiles few">
-<a class="tile" href="#side_by_side_audits"><img class="light" src="../img/audits/side_by_side_audits.svg" alt="Six audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency and the formal audits read the rules; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="660"><img class="dark" src="../img/audits/side_by_side_audits-dark.svg" alt="Six audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency and the formal audits read the rules; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="660"><span class="name">Side by side</span><template><p class="peek-head"><b>01</b> Side by side: six audits of one project</p><p class="peek-note">An audit reads a whole as it stands on one day and hands over what it found; it changes nothing.</p></template></a>
+<div class="tiles">
+<a class="tile" href="#side_by_side_audits"><img class="light" src="../img/audits/side_by_side_audits.svg" alt="Eight audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency, the formal and the clarity audits read the rules; the overbloat audit the rules and the code; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="780"><img class="dark" src="../img/audits/side_by_side_audits-dark.svg" alt="Eight audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency, the formal and the clarity audits read the rules; the overbloat audit the rules and the code; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="780"><span class="name">Side by side</span><template><p class="peek-head"><b>01</b> Side by side: eight audits of one project</p><p class="peek-note">An audit reads a whole as it stands on one day and hands over what it found; it changes nothing.</p></template></a>
 <a class="tile" href="#project_audit"><img class="light" src="../img/audits/project_audit.svg" alt="The audit note in its order, title and repository line, scope with what did not run, verdict, finding register, findings, what is good, order of work, prior findings, inventory; its register of 268 open findings, 4 high, 73 medium, 191 low, carried into the next audit, each prior finding fixed, still open or withdrawn" width="1200" height="660"><img class="dark" src="../img/audits/project_audit-dark.svg" alt="The audit note in its order, title and repository line, scope with what did not run, verdict, finding register, findings, what is good, order of work, prior findings, inventory; its register of 268 open findings, 4 high, 73 medium, 191 low, carried into the next audit, each prior finding fixed, still open or withdrawn" width="1200" height="660"><span class="name">Project audit</span><template><p class="peek-head"><b>02</b> Project audit: the whole repository, one note</p><p class="peek-note">The whole repository read as it stands on one day: its code, its docs, its tests, its build and its published pages.</p></template></a>
 <a class="tile" href="#consistency_audit"><img class="light" src="../img/audits/consistency_audit.svg" alt="FMT-11, FMT-13 and FMT-18 paired by what they speak of, a short object; one case all three cover, a 66-character object, judged four lines by FMT-11 and one line by the others: a contradiction; behind it, the line width FMT-13 turns on, defined nowhere: an undefined term; a second reading agrees, and the finding is kept as RULES-58" width="1200" height="660"><img class="dark" src="../img/audits/consistency_audit-dark.svg" alt="FMT-11, FMT-13 and FMT-18 paired by what they speak of, a short object; one case all three cover, a 66-character object, judged four lines by FMT-11 and one line by the others: a contradiction; behind it, the line width FMT-13 turns on, defined nowhere: an undefined term; a second reading agrees, and the finding is kept as RULES-58" width="1200" height="660"><span class="name">Consistency audit</span><template><p class="peek-head"><b>03</b> Consistency audit: the rules against each other</p><p class="peek-note">The rules read against one another, not against the code: can every one be followed, all at once?</p></template></a>
 <a class="tile" href="#formal_audit"><img class="light" src="../img/audits/formal_audit.svg" alt="The rules' text turned into Lean values; from them, a proof that every reference resolves, and a lint that lists faults by kind; the lint's hits read twice; out of it, the findings. On US federal law: 302,443 sections, 2,175,207 typed rules, 1,214,903 lists of references proved, 2,365 logic errors; a bill linted, nine findings, then an empty list" width="1200" height="660"><img class="dark" src="../img/audits/formal_audit-dark.svg" alt="The rules' text turned into Lean values; from them, a proof that every reference resolves, and a lint that lists faults by kind; the lint's hits read twice; out of it, the findings. On US federal law: 302,443 sections, 2,175,207 typed rules, 1,214,903 lists of references proved, 2,365 logic errors; a bill linted, nine findings, then an empty list" width="1200" height="660"><span class="name">Formal audit</span><template><p class="peek-head"><b>04</b> Formal audit: the rules as Lean values</p><p class="peek-note">The rules written as values in Lean, a language whose proofs a program checks.</p></template></a>
-<a class="tile" href="#dependency_audit"><img class="light" src="../img/audits/dependency_audit.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660"><img class="dark" src="../img/audits/dependency_audit-dark.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660"><span class="name">Dependency audit</span><template><p class="peek-head"><b>05</b> Dependency audit: what the project installs</p><p class="peek-note">Every package the project installs, its own and theirs, read against what is known about them.</p></template></a>
-<a class="tile" href="#security_audit"><img class="light" src="../img/audits/security_audit.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660"><img class="dark" src="../img/audits/security_audit-dark.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660"><span class="name">Security audit</span><template><p class="peek-head"><b>06</b> Security audit: an attacker's reading</p><p class="peek-note">The project read as someone outside would read it, looking for what they can make it do.</p></template></a>
-<a class="tile" href="#accessibility_audit"><img class="light" src="../img/audits/accessibility_audit.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720"><img class="dark" src="../img/audits/accessibility_audit-dark.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720"><span class="name">Accessibility audit</span><template><p class="peek-head"><b>07</b> Accessibility audit: the pages for every reader</p><p class="peek-note">The pages read as people who do not see them as their author does: with a screen reader, a keyboard alone, low vision, on a narrow screen.</p></template></a>
+<a class="tile" href="#clarity_audit"><img class="light" src="../img/audits/clarity_audit.svg" alt="FLOW-06, arrows only for tiny callbacks, and a case at the edge of tiny: an arrow holding a condition, 68 characters on one line; reader A, by FLOW-06's picture, makes it a function; reader B, by LINT-03's words, keeps the arrow; two readings: what tiny means stands 200 lines down, in LINT-03, a row FLOW-06 does not name; a second reader agrees, and the finding is kept" width="1200" height="660"><img class="dark" src="../img/audits/clarity_audit-dark.svg" alt="FLOW-06, arrows only for tiny callbacks, and a case at the edge of tiny: an arrow holding a condition, 68 characters on one line; reader A, by FLOW-06's picture, makes it a function; reader B, by LINT-03's words, keeps the arrow; two readings: what tiny means stands 200 lines down, in LINT-03, a row FLOW-06 does not name; a second reader agrees, and the finding is kept" width="1200" height="660"><span class="name">Clarity audit</span><template><p class="peek-head"><b>05</b> Clarity audit: what a reader can tell from the text</p><p class="peek-note">Each rule read alone, by a reader who has only its words: an agent handed it by bin/rules-for, a newcomer, whoever wrote it a year on.</p></template></a>
+<a class="tile" href="#overbloat_audit"><img class="light" src="../img/audits/overbloat_audit.svg" alt="Three page templates as bars of their distinct lines over 12 characters, 1,247, 1,059 and 1,005, the 858 in all three marked: a copy kept by hand, 26 functions alike, one fix at three places, the Space key's handler, RULES-416; FILE-18's row, &quot;Libraries follow a fixed order. Library order is fixed.&quot;: said twice, against DOC-16, every word is needed; the last three lines of every prompt on the page: kept on purpose, each is copied alone" width="1200" height="660"><img class="dark" src="../img/audits/overbloat_audit-dark.svg" alt="Three page templates as bars of their distinct lines over 12 characters, 1,247, 1,059 and 1,005, the 858 in all three marked: a copy kept by hand, 26 functions alike, one fix at three places, the Space key's handler, RULES-416; FILE-18's row, &quot;Libraries follow a fixed order. Library order is fixed.&quot;: said twice, against DOC-16, every word is needed; the last three lines of every prompt on the page: kept on purpose, each is copied alone" width="1200" height="660"><span class="name">Overbloat audit</span><template><p class="peek-head"><b>06</b> Overbloat audit: what is said or kept more than once</p><p class="peek-note">The project read for what it holds beyond what it needs: one text kept in several files, a thing said again where it was already said.</p></template></a>
+<a class="tile" href="#dependency_audit"><img class="light" src="../img/audits/dependency_audit.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660"><img class="dark" src="../img/audits/dependency_audit-dark.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660"><span class="name">Dependency audit</span><template><p class="peek-head"><b>07</b> Dependency audit: what the project installs</p><p class="peek-note">Every package the project installs, its own and theirs, read against what is known about them.</p></template></a>
+<a class="tile" href="#security_audit"><img class="light" src="../img/audits/security_audit.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660"><img class="dark" src="../img/audits/security_audit-dark.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660"><span class="name">Security audit</span><template><p class="peek-head"><b>08</b> Security audit: an attacker's reading</p><p class="peek-note">The project read as someone outside would read it, looking for what they can make it do.</p></template></a>
+<a class="tile" href="#accessibility_audit"><img class="light" src="../img/audits/accessibility_audit.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720"><img class="dark" src="../img/audits/accessibility_audit-dark.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720"><span class="name">Accessibility audit</span><template><p class="peek-head"><b>09</b> Accessibility audit: the pages for every reader</p><p class="peek-note">The pages read as people who do not see them as their author does: with a screen reader, a keyboard alone, low vision, on a narrow screen.</p></template></a>
 </div>
 </section>
 <section class="group use" id="use">
@@ -1438,35 +1442,39 @@ main[data-page="audits"] .prose > h3 {
 <p>Paste this into a project's <code>CLAUDE.md</code> or <code>AGENTS.md</code>: it is read at every start, so the agent audits a project this way without being told. To give one in a conversation, copy it with its <b>Copy for an agent</b> button.</p>
 </div>
 <div class="form"><pre>Audit a project the way these guides say:
-- Side by side: six audits of one project: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/side_by_side_audits.md
+- Side by side: eight audits of one project: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/side_by_side_audits.md
 - Project audit: the whole repository, one note: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/project_audit.md
 - Consistency audit: the rules against each other: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/consistency_audit.md
 - Formal audit: the rules as Lean values: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/formal_audit.md
+- Clarity audit: what a reader can tell from the text: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/clarity_audit.md
+- Overbloat audit: what is said or kept more than once: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/overbloat_audit.md
 - Dependency audit: what the project installs: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/dependency_audit.md
 - Security audit: an attacker's reading: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/security_audit.md
 - Accessibility audit: the pages for every reader: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/accessibility_audit.md</pre><button class="copy" type="button">Copy</button></div>
 </section>
 <section class="group guide" id="side_by_side_audits">
-<h2><span class="tag">01</span><span class="name">Side by side: six audits of one project</span></h2>
+<h2><span class="tag">01</span><span class="name">Side by side: eight audits of one project</span></h2>
 <article class="prose">
-<p>An audit reads a whole as it stands on one day and hands over what it found; it changes nothing. The kinds differ in what they read and what they ask: one reads everything, one the rules against each other, one proves what it can, and the others read what the project installs, what someone outside can reach and what every reader meets.</p>
-<a class="figure" href="../img/audits/side_by_side_audits.svg"><img class="light" src="../img/audits/side_by_side_audits.svg" alt="Six audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency and the formal audits read the rules; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="660" loading="lazy"><img class="dark" src="../img/audits/side_by_side_audits-dark.svg" alt="Six audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency and the formal audits read the rules; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="660" loading="lazy"></a>
+<p>An audit reads a whole as it stands on one day and hands over what it found; it changes nothing. The kinds differ in what they read and what they ask: one reads everything, one the rules against each other, one proves what it can, one reads each rule alone, one looks for what is said twice, and the others read what the project installs, what someone outside can reach and what every reader meets.</p>
+<a class="figure" href="../img/audits/side_by_side_audits.svg"><img class="light" src="../img/audits/side_by_side_audits.svg" alt="Eight audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency, the formal and the clarity audits read the rules; the overbloat audit the rules and the code; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="780" loading="lazy"><img class="dark" src="../img/audits/side_by_side_audits-dark.svg" alt="Eight audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency, the formal and the clarity audits read the rules; the overbloat audit the rules and the code; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages" width="1200" height="780" loading="lazy"></a>
 <h3>The question each asks</h3>
-<ul><li><strong>Project audit: how does the whole stand?</strong> Every part, one note, its findings the issue list.</li><li><strong>Consistency audit: can every rule be followed at once?</strong> Two rules that cannot both hold, a word with two meanings, a word with none.</li><li><strong>Formal audit: what can be proved?</strong> The rules as values: a reference to a rule that is not there is proved, not guessed.</li><li><strong>Dependency audit: does it install something known to be broken?</strong> The advisories against the lock file, the packages behind.</li><li><strong>Security audit: what can someone outside make it do?</strong> Every place input crosses in, and what runs with it.</li><li><strong>Accessibility audit: can every reader use the pages?</strong> A screen reader, a keyboard, low vision, a narrow screen.</li></ul>
-<h3>Alike in all six</h3>
+<ul><li><strong>Project audit: how does the whole stand?</strong> Every part, one note, its findings the issue list.</li><li><strong>Consistency audit: can every rule be followed at once?</strong> Two rules that cannot both hold, a word with two meanings, a word with none.</li><li><strong>Formal audit: what can be proved?</strong> The rules as values: a reference to a rule that is not there is proved, not guessed.</li><li><strong>Clarity audit: can a reader tell what each rule asks?</strong> A word that nothing decides, a sentence two readers answer two ways.</li><li><strong>Overbloat audit: what is said or kept more than once?</strong> A copy kept in step by hand, words that carry nothing.</li><li><strong>Dependency audit: does it install something known to be broken?</strong> The advisories against the lock file, the packages behind.</li><li><strong>Security audit: what can someone outside make it do?</strong> Every place input crosses in, and what runs with it.</li><li><strong>Accessibility audit: can every reader use the pages?</strong> A screen reader, a keyboard, low vision, a narrow screen.</li></ul>
+<h3>Alike in all eight</h3>
 <ol><li><strong>One moment, not one change.</strong> It reads the whole as it stands; a review reads a change.</li><li><strong>It reads and reports.</strong> It changes nothing; the fixes come after, from its list.</li><li><strong>Every finding has an id and its evidence:</strong> the file and line, the command run and what it printed (DOC-09).</li><li><strong>The scope says what ran and what did not</strong> (DOC-08): a check not run is said so, never implied.</li></ol>
 <h3>Prompt for an agent</h3>
 <p>Copy it into an agent working in the project:</p>
-<div class="form"><pre><code>Audit this project six ways, one after another, as these guides say, and change
+<div class="form"><pre><code>Audit this project eight ways, one after another, as these guides say, and change
 nothing in it:
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/project_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/consistency_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/formal_audit.md
+https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/clarity_audit.md
+https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/overbloat_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/dependency_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/security_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/accessibility_audit.md
 Skip an audit that does not apply, no rules to read or no pages, and say so in
-the scope. One note, one finding register for all six.
+the scope. One note, one finding register for all eight.
 Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
 evidence; leave the note untracked and commit nothing.</code></pre><button class="copy" type="button">Copy</button></div>
@@ -1477,15 +1485,16 @@ evidence; leave the note untracked and commit nothing.</code></pre><button class
 </details>
 <div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/audits/side_by_side_audits.md" title="audits/side_by_side_audits.md">side_by_side_audits.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
 </div>
-<pre data-md hidden># Side by side: six audits of one project
+<pre data-md hidden># Side by side: eight audits of one project
 
 An audit reads a whole as it stands on one day and hands over what it
 found; it changes nothing. The kinds differ in what they read and what they
 ask: one reads everything, one the rules against each other, one proves
-what it can, and the others read what the project installs, what someone
-outside can reach and what every reader meets.
+what it can, one reads each rule alone, one looks for what is said twice,
+and the others read what the project installs, what someone outside can
+reach and what every reader meets.
 
-![Six audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency and the formal audits read the rules; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/audits/side_by_side_audits.svg)
+![Eight audits, one row each, against the four parts of the project they read, rules, code, dependencies and pages, and what each hands over: the project audit reads all four and hands over one note; the consistency, the formal and the clarity audits read the rules; the overbloat audit the rules and the code; the dependency audit the dependencies; the security audit the code and the dependencies; the accessibility audit the pages](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/audits/side_by_side_audits.svg)
 
 ## The question each asks
 
@@ -1495,6 +1504,10 @@ outside can reach and what every reader meets.
   that cannot both hold, a word with two meanings, a word with none.
 - **Formal audit: what can be proved?** The rules as values: a reference to
   a rule that is not there is proved, not guessed.
+- **Clarity audit: can a reader tell what each rule asks?** A word that
+  nothing decides, a sentence two readers answer two ways.
+- **Overbloat audit: what is said or kept more than once?** A copy kept in
+  step by hand, words that carry nothing.
 - **Dependency audit: does it install something known to be broken?** The
   advisories against the lock file, the packages behind.
 - **Security audit: what can someone outside make it do?** Every place
@@ -1502,7 +1515,7 @@ outside can reach and what every reader meets.
 - **Accessibility audit: can every reader use the pages?** A screen
   reader, a keyboard, low vision, a narrow screen.
 
-## Alike in all six
+## Alike in all eight
 
 1. **One moment, not one change.** It reads the whole as it stands; a
    review reads a change.
@@ -1518,16 +1531,18 @@ outside can reach and what every reader meets.
 Copy it into an agent working in the project:
 
 ```
-Audit this project six ways, one after another, as these guides say, and change
+Audit this project eight ways, one after another, as these guides say, and change
 nothing in it:
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/project_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/consistency_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/formal_audit.md
+https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/clarity_audit.md
+https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/overbloat_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/dependency_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/security_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/accessibility_audit.md
 Skip an audit that does not apply, no rules to read or no pages, and say so in
-the scope. One note, one finding register for all six.
+the scope. One note, one finding register for all eight.
 Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
 evidence; leave the note untracked and commit nothing.
@@ -2053,8 +2068,255 @@ evidence; leave the note untracked and commit nothing.
 ```
 </pre>
 </section>
+<section class="group guide" id="clarity_audit">
+<h2><span class="tag">05</span><span class="name">Clarity audit: what a reader can tell from the text</span></h2>
+<article class="prose">
+<p>Each rule read alone, by a reader who has only its words: an agent handed it by <code>bin/rules-for</code>, a newcomer, whoever wrote it a year on. Can the reader tell what to do, and would two readers do the same? It finds two faults: a word the rule turns on that nothing decides where its reader looks, the <a href="https://vbarbarosh.github.io/rules/docs/glossaries.html#AUDIT-04">undefined term</a> seen from one rule; and a sentence that two readers, given one case, answer two ways.</p>
+<a class="figure" href="../img/audits/clarity_audit.svg"><img class="light" src="../img/audits/clarity_audit.svg" alt="FLOW-06, arrows only for tiny callbacks, and a case at the edge of tiny: an arrow holding a condition, 68 characters on one line; reader A, by FLOW-06's picture, makes it a function; reader B, by LINT-03's words, keeps the arrow; two readings: what tiny means stands 200 lines down, in LINT-03, a row FLOW-06 does not name; a second reader agrees, and the finding is kept" width="1200" height="660" loading="lazy"><img class="dark" src="../img/audits/clarity_audit-dark.svg" alt="FLOW-06, arrows only for tiny callbacks, and a case at the edge of tiny: an arrow holding a condition, 68 characters on one line; reader A, by FLOW-06's picture, makes it a function; reader B, by LINT-03's words, keeps the arrow; two readings: what tiny means stands 200 lines down, in LINT-03, a row FLOW-06 does not name; a second reader agrees, and the finding is kept" width="1200" height="660" loading="lazy"></a>
+<h3>How</h3>
+<ol><li><strong>Read each rule alone,</strong> as the reader who has only it: what does it ask, and in which case?</li><li><strong>For each word a rule turns on, find what decides it:</strong> short, small, tiny, fits, needed. A number, a definition or an example on each side decides it; none, or one in a row the rule does not name, leaves it to the reader.</li><li><strong>Take a case at its edge and give it to two readers,</strong> each with the rule alone. Two answers are two readings.</li><li><strong>Keep a finding only when a second reading agrees.</strong> A rule that leaves a call to its reader on purpose and says what to do when unsure is clear.</li></ol>
+<h3>In this rulebook</h3>
+<p>On 2026/12/11, the rule index, <code>docs/rules.md</code>, each row read alone:</p>
+<ul><li><strong>A word defined 200 lines away:</strong> FLOW-06 (<code>docs/rules.md:154</code>) turns on &quot;tiny&quot; and &quot;non-trivial&quot;. What a tiny arrow is stands in LINT-03 (<code>:354</code>), &quot;a single-line expression callback&quot;, which FLOW-06 does not name. Its own picture marks wrong an arrow holding a condition, 68 characters on one line: tiny by LINT-03, an arrow by FLOW-11 (<code>:159</code>). That the two rules disagree is RULES-215, open since 2026/11/09.</li><li><strong>Two readings:</strong> PROJ-14 (<code>:204</code>), &quot;The project root carries the same standard files&quot;, six of them in its form. Must every project hold all six, or does each one it holds take its name from them? RULES-53, open since 2026/09/23, and RULES-350 both stop on it: this rulebook holds neither a <code>Dockerfile</code> nor an <code>.env.example</code>.</li><li><strong>Two pages for one question:</strong> the project audit of 2026/12/05 found the container sketch and the cloud map each opening with &quot;The question is where&quot; (RULES-420); a reader who asks where a part runs cannot tell which to draw.</li><li><strong>Clear, though it leaves a call to the reader:</strong> DOC-05 (<code>:340</code>) says where a document's top half ends, &quot;There is no strict marker&quot;, and DOC-12 (<code>:347</code>) what to do then: &quot;When its end is unclear, ask first.&quot;</li></ul>
+<h3>Fits when</h3>
+<ul><li><strong>Rules an agent reads one at a time:</strong> <code>bin/rules-for</code> hands it the rules of a file, and it fills a word left open in its own way.</li><li><strong>Rules read by those who did not write them:</strong> whoever wrote a rule reads into it what they meant; a newcomer has only the words.</li></ul>
+<h3>Not when</h3>
+<ul><li><strong>Two rules that disagree:</strong> a <a href="#consistency_audit">consistency audit</a> reads them against each other; this one reads each alone.</li><li><strong>Whether a rule is right:</strong> a clear rule can be a poor one; this audit asks only whether its reader can tell what it asks.</li></ul>
+<h3>Prompt for an agent</h3>
+<p>Copy it into an agent working in the project:</p>
+<div class="form"><pre><code>Read the rules and docs of this project as one who has only their words, for what
+a reader cannot tell from them; change nothing in them.
+Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/clarity_audit.md
+- Read each rule alone: what does it ask, and in which case?
+- For each word a rule turns on, short, small, tiny, fits, needed, find what
+  decides it: a number, a definition, an example on each side. None, or one only
+  in a place the rule does not name, is a finding.
+- Take a case at its edge and ask two readers, each with the rule alone: two
+  answers are two readings.
+- A rule that leaves a call to its reader on purpose and says what to do when
+  unsure is no finding.
+- Read each finding again, as if new; keep it only if the second reading agrees.
+Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
+what did not, each finding with an id never reused, its file and line and its
+evidence; leave the note untracked and commit nothing.</code></pre><button class="copy" type="button">Copy</button></div>
+</article>
+<div class="guide-foot">
+<details class="words"><summary>In the author's words</summary>
+<ul><li>Add clarity to the audits too: check for clarity and for overbloat.</li></ul>
+</details>
+<div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/audits/clarity_audit.md" title="audits/clarity_audit.md">clarity_audit.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
+</div>
+<pre data-md hidden># Clarity audit: what a reader can tell from the text
+
+Each rule read alone, by a reader who has only its words: an agent handed
+it by `bin/rules-for`, a newcomer, whoever wrote it a year on. Can the
+reader tell what to do, and would two readers do the same? It finds two
+faults: a word the rule turns on that nothing decides where its reader
+looks, the
+[undefined term](https://vbarbarosh.github.io/rules/docs/glossaries.html#AUDIT-04)
+seen from one rule; and a sentence that two readers, given one case,
+answer two ways.
+
+![FLOW-06, arrows only for tiny callbacks, and a case at the edge of tiny: an arrow holding a condition, 68 characters on one line; reader A, by FLOW-06's picture, makes it a function; reader B, by LINT-03's words, keeps the arrow; two readings: what tiny means stands 200 lines down, in LINT-03, a row FLOW-06 does not name; a second reader agrees, and the finding is kept](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/audits/clarity_audit.svg)
+
+## How
+
+1. **Read each rule alone,** as the reader who has only it: what does it
+   ask, and in which case?
+2. **For each word a rule turns on, find what decides it:** short, small,
+   tiny, fits, needed. A number, a definition or an example on each side
+   decides it; none, or one in a row the rule does not name, leaves it to
+   the reader.
+3. **Take a case at its edge and give it to two readers,** each with the
+   rule alone. Two answers are two readings.
+4. **Keep a finding only when a second reading agrees.** A rule that
+   leaves a call to its reader on purpose and says what to do when unsure
+   is clear.
+
+## In this rulebook
+
+On 2026/12/11, the rule index, `docs/rules.md`, each row read alone:
+
+- **A word defined 200 lines away:** FLOW-06 (`docs/rules.md:154`) turns
+  on &quot;tiny&quot; and &quot;non-trivial&quot;. What a tiny arrow is stands in LINT-03
+  (`:354`), &quot;a single-line expression callback&quot;, which FLOW-06 does not
+  name. Its own picture marks wrong an arrow holding a condition, 68
+  characters on one line: tiny by LINT-03, an arrow by FLOW-11 (`:159`).
+  That the two rules disagree is RULES-215, open since 2026/11/09.
+- **Two readings:** PROJ-14 (`:204`), &quot;The project root carries the same
+  standard files&quot;, six of them in its form. Must every project hold all
+  six, or does each one it holds take its name from them? RULES-53, open
+  since 2026/09/23, and RULES-350 both stop on it: this rulebook holds
+  neither a `Dockerfile` nor an `.env.example`.
+- **Two pages for one question:** the project audit of 2026/12/05 found
+  the container sketch and the cloud map each opening with &quot;The question
+  is where&quot; (RULES-420); a reader who asks where a part runs cannot tell
+  which to draw.
+- **Clear, though it leaves a call to the reader:** DOC-05 (`:340`) says
+  where a document's top half ends, &quot;There is no strict marker&quot;, and
+  DOC-12 (`:347`) what to do then: &quot;When its end is unclear, ask first.&quot;
+
+## Fits when
+
+- **Rules an agent reads one at a time:** `bin/rules-for` hands it the
+  rules of a file, and it fills a word left open in its own way.
+- **Rules read by those who did not write them:** whoever wrote a rule
+  reads into it what they meant; a newcomer has only the words.
+
+## Not when
+
+- **Two rules that disagree:** a [consistency audit](https://github.com/vbarbarosh/rules/blob/main/audits/consistency_audit.md)
+  reads them against each other; this one reads each alone.
+- **Whether a rule is right:** a clear rule can be a poor one; this audit
+  asks only whether its reader can tell what it asks.
+
+## Prompt for an agent
+
+Copy it into an agent working in the project:
+
+```
+Read the rules and docs of this project as one who has only their words, for what
+a reader cannot tell from them; change nothing in them.
+Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/clarity_audit.md
+- Read each rule alone: what does it ask, and in which case?
+- For each word a rule turns on, short, small, tiny, fits, needed, find what
+  decides it: a number, a definition, an example on each side. None, or one only
+  in a place the rule does not name, is a finding.
+- Take a case at its edge and ask two readers, each with the rule alone: two
+  answers are two readings.
+- A rule that leaves a call to its reader on purpose and says what to do when
+  unsure is no finding.
+- Read each finding again, as if new; keep it only if the second reading agrees.
+Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
+what did not, each finding with an id never reused, its file and line and its
+evidence; leave the note untracked and commit nothing.
+```
+</pre>
+</section>
+<section class="group guide" id="overbloat_audit">
+<h2><span class="tag">06</span><span class="name">Overbloat audit: what is said or kept more than once</span></h2>
+<article class="prose">
+<p>The project read for what it holds beyond what it needs: one text kept in several files, a thing said again where it was already said, words a sentence reads the same without. Every copy is measured, then asked one question: must the copies change together? If they must, a fix is made at each place, and one of them is forgotten. The words are held to DOC-16: every word is needed.</p>
+<a class="figure" href="../img/audits/overbloat_audit.svg"><img class="light" src="../img/audits/overbloat_audit.svg" alt="Three page templates as bars of their distinct lines over 12 characters, 1,247, 1,059 and 1,005, the 858 in all three marked: a copy kept by hand, 26 functions alike, one fix at three places, the Space key's handler, RULES-416; FILE-18's row, &quot;Libraries follow a fixed order. Library order is fixed.&quot;: said twice, against DOC-16, every word is needed; the last three lines of every prompt on the page: kept on purpose, each is copied alone" width="1200" height="660" loading="lazy"><img class="dark" src="../img/audits/overbloat_audit-dark.svg" alt="Three page templates as bars of their distinct lines over 12 characters, 1,247, 1,059 and 1,005, the 858 in all three marked: a copy kept by hand, 26 functions alike, one fix at three places, the Space key's handler, RULES-416; FILE-18's row, &quot;Libraries follow a fixed order. Library order is fixed.&quot;: said twice, against DOC-16, every word is needed; the last three lines of every prompt on the page: kept on purpose, each is copied alone" width="1200" height="660" loading="lazy"></a>
+<h3>How</h3>
+<ol><li><strong>Measure the copies:</strong> lines and functions found in more than one file, a sentence on two pages, a list kept in several files; the command that counted them goes into the evidence.</li><li><strong>For each copy, ask whether the copies change together.</strong> If a fix must be made at each, it is a finding: every place named, and the one that could hold it for all.</li><li><strong>Read for words that carry nothing:</strong> a sentence that says its title again, one thing said twice in a paragraph.</li><li><strong>Keep a copy that has a reason, and say the reason:</strong> a text copied alone carries all it needs.</li></ol>
+<h3>In this rulebook</h3>
+<ul><li><strong>The same code in three files:</strong> the project audit of 2026/12/05 found most of each page template kept in three files (RULES-416). Of the distinct lines over 12 characters of <code>docs/rules.template.html</code>, <code>docs/glossaries.template.html</code> and <code>docs/agents.template.html</code>, 858 are in all three, and 26 functions are the same byte for byte. The Space key's handler, wrong by RULES-403, is one fix at three places: <code>docs/rules.template.html:2638</code>, <code>docs/glossaries.template.html:2299</code> and <code>docs/agents.template.html:2152</code>.</li><li><strong>One list in seventeen files:</strong> commit 02b8d83, which added the Ontologies page, changed 17 files by a line or two each, only to add the page's name to a list: the header, in two templates and three hand-written pages; <code>bin/self-check:42</code>; the pages <code>bin/build-search</code> indexes; the check in <code>package.json:28</code>; seven browser tests and <code>tests/search-json.test.js</code>; the README. A list forgotten fails nothing: the new page is only left out of it, unseen. One list, in <code>bin/build</code>, which writes the pages, could hold it for all.</li><li><strong>A rule said twice in its own row:</strong> FILE-18 (<code>docs/rules.md:181</code>), &quot;Libraries follow a fixed order. Library order is fixed.&quot;, and FILE-19 below it; FLOW-06 (<code>:154</code>) says its one thing three times.</li><li><strong>Kept, with its reason:</strong> every prompt on this page ends in the same three lines on the note: each one is copied alone into an agent.</li></ul>
+<h3>Fits when</h3>
+<ul><li><strong>A fix had to be made at several places:</strong> the copies show themselves when one of them is forgotten.</li><li><strong>A text grown by many changes over months:</strong> each change added what it needed, and none took out what the others had already said.</li></ul>
+<h3>Not when</h3>
+<ul><li><strong>A summary that names its source:</strong> the rule index restates each draft and cites it, on purpose.</li><li><strong>What the words mean:</strong> a <a href="#clarity_audit">clarity audit</a> asks whether a reader can tell what they ask.</li></ul>
+<h3>Prompt for an agent</h3>
+<p>Copy it into an agent working in the project:</p>
+<div class="form"><pre><code>Audit this project for what it says or keeps more than once, and for words that
+carry nothing; change nothing in it.
+Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/overbloat_audit.md
+- Measure the copies: lines and functions found in more than one file, a sentence
+  on two pages, a list kept in several files; put the command in the evidence.
+- For each copy, ask whether the copies must change together; if a fix has to be
+  made at each, it is a finding: name every place, and the one that could hold it.
+- Read each text for words that add nothing: a sentence that says its title
+  again, one thing said twice in a paragraph.
+- A copy kept on purpose, a text copied alone or a summary that names its source,
+  is no finding; say why it stays.
+- Read each finding again, as if new; keep it only if the second reading agrees.
+Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
+what did not, each finding with an id never reused, its file and line and its
+evidence; leave the note untracked and commit nothing.</code></pre><button class="copy" type="button">Copy</button></div>
+</article>
+<div class="guide-foot">
+<details class="words"><summary>In the author's words</summary>
+<ul><li>Add clarity to the audits too: check for clarity and for overbloat.</li></ul>
+</details>
+<div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/audits/overbloat_audit.md" title="audits/overbloat_audit.md">overbloat_audit.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
+</div>
+<pre data-md hidden># Overbloat audit: what is said or kept more than once
+
+The project read for what it holds beyond what it needs: one text kept in
+several files, a thing said again where it was already said, words a
+sentence reads the same without. Every copy is measured, then asked one
+question: must the copies change together? If they must, a fix is made at
+each place, and one of them is forgotten. The words are held to DOC-16:
+every word is needed.
+
+![Three page templates as bars of their distinct lines over 12 characters, 1,247, 1,059 and 1,005, the 858 in all three marked: a copy kept by hand, 26 functions alike, one fix at three places, the Space key's handler, RULES-416; FILE-18's row, &quot;Libraries follow a fixed order. Library order is fixed.&quot;: said twice, against DOC-16, every word is needed; the last three lines of every prompt on the page: kept on purpose, each is copied alone](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/audits/overbloat_audit.svg)
+
+## How
+
+1. **Measure the copies:** lines and functions found in more than one
+   file, a sentence on two pages, a list kept in several files; the
+   command that counted them goes into the evidence.
+2. **For each copy, ask whether the copies change together.** If a fix
+   must be made at each, it is a finding: every place named, and the one
+   that could hold it for all.
+3. **Read for words that carry nothing:** a sentence that says its title
+   again, one thing said twice in a paragraph.
+4. **Keep a copy that has a reason, and say the reason:** a text copied
+   alone carries all it needs.
+
+## In this rulebook
+
+- **The same code in three files:** the project audit of 2026/12/05
+  found most of each page template kept in three files (RULES-416). Of
+  the distinct lines over 12 characters of `docs/rules.template.html`,
+  `docs/glossaries.template.html` and `docs/agents.template.html`, 858 are
+  in all three, and 26 functions are the same byte for byte. The Space
+  key's handler, wrong by RULES-403, is one fix at three places:
+  `docs/rules.template.html:2638`, `docs/glossaries.template.html:2299`
+  and `docs/agents.template.html:2152`.
+- **One list in seventeen files:** commit 02b8d83, which added the
+  Ontologies page, changed 17 files by a line or two each, only to add the
+  page's name to a list: the header, in two templates and three
+  hand-written pages; `bin/self-check:42`; the pages `bin/build-search`
+  indexes; the check in `package.json:28`; seven browser tests and
+  `tests/search-json.test.js`; the README. A list forgotten fails nothing:
+  the new page is only left out of it, unseen. One list, in `bin/build`,
+  which writes the pages, could hold it for all.
+- **A rule said twice in its own row:** FILE-18 (`docs/rules.md:181`),
+  &quot;Libraries follow a fixed order. Library order is fixed.&quot;, and FILE-19
+  below it; FLOW-06 (`:154`) says its one thing three times.
+- **Kept, with its reason:** every prompt on this page ends in the same
+  three lines on the note: each one is copied alone into an agent.
+
+## Fits when
+
+- **A fix had to be made at several places:** the copies show themselves
+  when one of them is forgotten.
+- **A text grown by many changes over months:** each change added what it
+  needed, and none took out what the others had already said.
+
+## Not when
+
+- **A summary that names its source:** the rule index restates each
+  draft and cites it, on purpose.
+- **What the words mean:** a [clarity audit](https://github.com/vbarbarosh/rules/blob/main/audits/clarity_audit.md) asks
+  whether a reader can tell what they ask.
+
+## Prompt for an agent
+
+Copy it into an agent working in the project:
+
+```
+Audit this project for what it says or keeps more than once, and for words that
+carry nothing; change nothing in it.
+Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/overbloat_audit.md
+- Measure the copies: lines and functions found in more than one file, a sentence
+  on two pages, a list kept in several files; put the command in the evidence.
+- For each copy, ask whether the copies must change together; if a fix has to be
+  made at each, it is a finding: name every place, and the one that could hold it.
+- Read each text for words that add nothing: a sentence that says its title
+  again, one thing said twice in a paragraph.
+- A copy kept on purpose, a text copied alone or a summary that names its source,
+  is no finding; say why it stays.
+- Read each finding again, as if new; keep it only if the second reading agrees.
+Write the findings into notes/audit-&lt;YYYY-MM-DD&gt;.md, its scope saying what ran and
+what did not, each finding with an id never reused, its file and line and its
+evidence; leave the note untracked and commit nothing.
+```
+</pre>
+</section>
 <section class="group guide" id="dependency_audit">
-<h2><span class="tag">05</span><span class="name">Dependency audit: what the project installs</span></h2>
+<h2><span class="tag">07</span><span class="name">Dependency audit: what the project installs</span></h2>
 <article class="prose">
 <p>Every package the project installs, its own and theirs, read against what is known about them: the advisories published against a version, the versions released since, and the lock file against what is installed. The lock file is the list: it names every package at its exact version, so the audit reads what really runs, not the ranges in <code>package.json</code>.</p>
 <a class="figure" href="../img/audits/dependency_audit.svg"><img class="light" src="../img/audits/dependency_audit.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660" loading="lazy"><img class="dark" src="../img/audits/dependency_audit-dark.svg" alt="package.json, its ranges, and package-lock.json, the exact versions, read three ways: npm audit against the published advisories, two found through eslint, cross-spawn 7.0.6 critical and minimatch 11.0.8 low; npm outdated against the versions since, 8 behind, one of them a major version; npm ls against node_modules, nothing missing. npm audit fix: cross-spawn 7.1.2, minimatch 11.0.12, npm audit 0" width="1200" height="660" loading="lazy"></a>
@@ -2154,7 +2416,7 @@ evidence; leave the note untracked and commit nothing.
 </pre>
 </section>
 <section class="group guide" id="security_audit">
-<h2><span class="tag">06</span><span class="name">Security audit: an attacker's reading</span></h2>
+<h2><span class="tag">08</span><span class="name">Security audit: an attacker's reading</span></h2>
 <article class="prose">
 <p>The project read as someone outside would read it, looking for what they can make it do. Every place where input from outside crosses in, a file, a folder, a request, a field, an argument, is a boundary; the audit follows the input across it and asks what runs with it, what it can read, change or flood. A finding names the boundary, what crosses and what it reaches, with its proof; never a ready attack.</p>
 <a class="figure" href="../img/audits/security_audit.svg"><img class="light" src="../img/audits/security_audit.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660" loading="lazy"><img class="dark" src="../img/audits/security_audit-dark.svg" alt="The linter given a folder: the folder and its .git configuration come from outside, across the trust boundary; bin/lint runs git in that folder; git runs the program the folder's own configuration names in core.fsmonitor: input from outside runs. The fix at the boundary: git run with core.fsmonitor turned off, or the folder named trusted in LINTING.md" width="1200" height="660" loading="lazy"></a>
@@ -2259,7 +2521,7 @@ evidence; leave the note untracked and commit nothing.
 </pre>
 </section>
 <section class="group guide" id="accessibility_audit">
-<h2><span class="tag">07</span><span class="name">Accessibility audit: the pages for every reader</span></h2>
+<h2><span class="tag">09</span><span class="name">Accessibility audit: the pages for every reader</span></h2>
 <article class="prose">
 <p>The pages read as people who do not see them as their author does: with a screen reader, a keyboard alone, low vision, on a narrow screen. Each check is a criterion of WCAG, the Web Content Accessibility Guidelines, with a number to cite and a level, A or AA; a finding names the criterion, the page and the element.</p>
 <a class="figure" href="../img/audits/accessibility_audit.svg"><img class="light" src="../img/audits/accessibility_audit.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720" loading="lazy"><img class="dark" src="../img/audits/accessibility_audit-dark.svg" alt="Nine pages of the rulebook, each checked in both themes against six criteria: a name for every picture (1.1.1) and every control (4.1.2), the page's language (3.1.1), contrast of text 4.5 to 1 (1.4.3), no sideways scroll at 320 pixels (1.4.10), a visible focus (2.4.7); every check passed, the lowest contrast 5.04 to 1 in light and 6.21 to 1 in dark, two dots between numbers below it, decoration and exempt" width="1200" height="720" loading="lazy"></a>

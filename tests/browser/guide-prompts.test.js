@@ -25,7 +25,7 @@ test('audits: each guide ends with a prompt, and its Copy puts exactly the promp
         await page.route('https://**/*', v => v.abort());
         await page.goto(page_url);
         const guides = await page.locator('section.guide').all();
-        assert.equal(guides.length, 7);
+        assert.equal(guides.length, 9);
         for (const guide of guides) {
             const name = await guide.getAttribute('id');
             assert.equal(await guide.locator('.prose h3').last().textContent(), 'Prompt for an agent', name);

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="1200" height="660" fill="#fffefb"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="780" fill="#fffefb"/>
 <defs><marker id="ag" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#1a7443" stroke-linejoin="round"/></marker><marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="ar" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker><marker id="an" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker></defs>
-<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Six audits, one project</text>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Eight audits, one project</text>
 <text x="48" y="108" fill="#686a61" font-size="22">what each reads, and what it hands over</text>
 <text x="450" y="186" fill="#686a61" font-size="18" font-weight="700" text-anchor="middle">rules</text>
 <text x="550" y="186" fill="#686a61" font-size="18" font-weight="700" text-anchor="middle">code</text>
@@ -30,25 +30,39 @@
 <circle cx="800" cy="356" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
 <text x="870" y="363" fill="#191a17" font-size="18">proofs, and a lint's list</text>
 <rect x="48" y="392" width="1104" height="52" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
-<text x="68" y="425" fill="#191a17" font-size="20" font-weight="700">Dependency audit</text>
-<circle cx="450" cy="418" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<text x="68" y="425" fill="#191a17" font-size="20" font-weight="700">Clarity audit</text>
+<circle cx="450" cy="418" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
 <circle cx="550" cy="418" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
-<circle cx="680" cy="418" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<circle cx="680" cy="418" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
 <circle cx="800" cy="418" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
-<text x="870" y="425" fill="#191a17" font-size="18">advisories and upgrades</text>
+<text x="870" y="425" fill="#191a17" font-size="18">sentences read two ways</text>
 <rect x="48" y="454" width="1104" height="52" rx="8" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
-<text x="68" y="487" fill="#191a17" font-size="20" font-weight="700">Security audit</text>
-<circle cx="450" cy="480" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<text x="68" y="487" fill="#191a17" font-size="20" font-weight="700">Overbloat audit</text>
+<circle cx="450" cy="480" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
 <circle cx="550" cy="480" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
-<circle cx="680" cy="480" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<circle cx="680" cy="480" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
 <circle cx="800" cy="480" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
-<text x="870" y="487" fill="#191a17" font-size="18">what crosses a boundary</text>
+<text x="870" y="487" fill="#191a17" font-size="18">copies, and words to cut</text>
 <rect x="48" y="516" width="1104" height="52" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
-<text x="68" y="549" fill="#191a17" font-size="20" font-weight="700">Accessibility audit</text>
+<text x="68" y="549" fill="#191a17" font-size="20" font-weight="700">Dependency audit</text>
 <circle cx="450" cy="542" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
 <circle cx="550" cy="542" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
-<circle cx="680" cy="542" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
-<circle cx="800" cy="542" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
-<text x="870" y="549" fill="#191a17" font-size="18">barriers, by WCAG criterion</text>
-<text x="48" y="636" fill="#686a61" font-size="21">All six read the whole as it stands, change nothing, and give each finding an id and its evidence.</text>
+<circle cx="680" cy="542" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<circle cx="800" cy="542" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<text x="870" y="549" fill="#191a17" font-size="18">advisories and upgrades</text>
+<rect x="48" y="578" width="1104" height="52" rx="8" fill="#fffefb" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="611" fill="#191a17" font-size="20" font-weight="700">Security audit</text>
+<circle cx="450" cy="604" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<circle cx="550" cy="604" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<circle cx="680" cy="604" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<circle cx="800" cy="604" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<text x="870" y="611" fill="#191a17" font-size="18">what crosses a boundary</text>
+<rect x="48" y="640" width="1104" height="52" rx="8" fill="#f2efe5" stroke="#d9d5c7" stroke-width="2"/>
+<text x="68" y="673" fill="#191a17" font-size="20" font-weight="700">Accessibility audit</text>
+<circle cx="450" cy="666" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<circle cx="550" cy="666" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<circle cx="680" cy="666" r="4" fill="#a19f93" stroke="#a19f93" stroke-width="2"/>
+<circle cx="800" cy="666" r="11" fill="#2743b8" stroke="#2743b8" stroke-width="2"/>
+<text x="870" y="673" fill="#191a17" font-size="18">barriers, by WCAG criterion</text>
+<text x="48" y="756" fill="#686a61" font-size="21">All eight read the whole as it stands, change nothing, and give each finding an id and its evidence.</text>
 </svg>
