@@ -19,7 +19,8 @@ function vue_local_class_style(context)
         if (styles.errors.length > 0) {
             if (!errors_reported) {
                 errors_reported = true;
-                for (const error of styles.errors) {
+                // A block that does not parse is reported by style-rule-format.
+                for (const error of styles.errors.filter(v => !v.syntax)) {
                     context.report({node: error.node, messageId: 'parse', data: {message: error.message}});
                 }
             }

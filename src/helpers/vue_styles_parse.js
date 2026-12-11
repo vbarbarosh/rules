@@ -27,10 +27,18 @@ function vue_styles_parse(source)
         const text = source.text.slice(offset, child.endTag.range[0]);
         // A same-length identifier keeps every diagnostic at its original offset.
         const normalized = text.replace(/\.#-/g, '.\uE000-');
+        let root;
         try {
-            const root = (lang === 'css') ? postcss.parse(normalized)
+            root = (lang === 'css') ? postcss.parse(normalized)
                 : (lang === 'scss') ? scss.parse(normalized)
                     : sass_block_parse(normalized);
+        }
+        catch (error) {
+            const reason = (error.reason || error.message).split('\n')[0];
+            out.errors.push({node: child.startTag, message: `Cannot verify style selectors: ${reason}`, syntax: {reason: reason.replace(/^Error: /, ''), index: offset + index_from_error(text, error)}});
+            continue;
+        }
+        try {
             const block = {root, offset, element: child, lang, text};
             out.blocks.push(block);
             root.walkRules(function (rule) {
@@ -68,6 +76,23 @@ function vue_styles_parse(source)
         }
     }
     cache.set(source, out);
+    return out;
+}
+
+// Where in a style block its parser stopped: postcss gives the line and
+// column, Sass writes them at the end of its message (`- 3:3  root
+// stylesheet`); a column past the line's end stays at its end.
+function index_from_error(text, error)
+{
+    const sass_position = error.message.match(/(\d+):(\d+) +root stylesheet\s*$/);
+    const [line, column] = sass_position ? sass_position.slice(1).map(Number) : [error.line || 1, error.column || 1];
+    const lines = text.split('\n');
+    const row = Math.min(line, lines.length) - 1;
+    let out = 0;
+    for (let i = 0; i < row; ++i) {
+        out += lines[i].length + 1;
+    }
+    out += Math.min(column - 1, lines[row].length);
     return out;
 }
 

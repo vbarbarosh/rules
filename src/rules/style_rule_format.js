@@ -10,7 +10,15 @@ function style_rule_format(context)
     }
     return {
         Program: function () {
-            for (const block of vue_styles_parse(source).blocks) {
+            const styles = vue_styles_parse(source);
+            // A block that does not parse was read by no style check: it
+            // never passes as checked.
+            for (const error of styles.errors) {
+                if (error.syntax) {
+                    context.report({loc: source.getLocFromIndex(error.syntax.index), messageId: 'parse', data: {message: error.syntax.reason}});
+                }
+            }
+            for (const block of styles.blocks) {
                 function report(node, messageId, data) {
                     const position = node.source.start;
                     const start = source.getLocFromIndex(block.offset);
@@ -130,6 +138,7 @@ module.exports = {
         messages: {
             selectors: 'Put each selector of a list on its own line, the comma closing the line.',
             blank: 'Leave one blank line between rules, not {{count}}.',
+            parse: 'These styles do not parse, so no style rule has checked them: {{message}}',
         },
     },
     create: style_rule_format,

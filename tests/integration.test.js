@@ -211,7 +211,31 @@ test('CSS processing does not offer fixes in synthetic source coordinates', asyn
 test('malformed Sass is reported instead of silently accepting local classes', async function () {
     const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
     const [result] = await linter.lintText('<template><div class="#-foo" /></template><style lang="sass">\n.#-foo\n    color: (\n</style>', {filePath: 'example.vue'});
-    assert.equal(result.messages.some(v => (v.ruleId === 'rules/vue-local-class-style') && (v.messageId === 'parse')), true);
+    assert.deepEqual(result.messages.map(v => [v.ruleId, v.messageId, v.line]), [['rules/style-rule-format', 'parse', 3]]);
+});
+
+// A block that does not parse was read by no style check, in whatever kind
+// of file it stands: it is reported where its parser stopped.
+test('styles that do not parse are an error at their line, in every kind of file', async function () {
+    const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
+    const unclosed = '.a, .b {\n    color: red;\n';
+    const cases = [
+        ['example.css', unclosed, 1],
+        ['example.scss', unclosed, 1],
+        ['example.sass', '.a\n    color: red\n    }\n', 3],
+        ['example.vue', `<template><div /></template>\n<style>\n${unclosed}</style>\n`, 3],
+        ['example.html', `<!doctype html>\n<style>\n${unclosed}</style>\n`, 3],
+    ];
+    for (const [file_path, source, line] of cases) {
+        const [result] = await linter.lintText(source, {filePath: file_path});
+        assert.deepEqual(result.messages.map(v => [v.ruleId, v.messageId, v.line]), [['rules/style-rule-format', 'parse', line]], file_path);
+    }
+});
+
+test('a standalone stylesheet may hold </style> in a comment', async function () {
+    const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
+    const [result] = await linter.lintText('/* not </style> here */\n.a {\n    color: red;\n}\n', {filePath: 'example.css'});
+    assert.deepEqual(result.messages, []);
 });
 
 test('standalone styles keep one selector a line and one blank line between rules', async function () {
