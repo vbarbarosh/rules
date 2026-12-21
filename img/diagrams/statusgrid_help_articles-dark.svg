@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 806" width="1000" height="806" font-family="Noto Sans, Ubuntu, system-ui, sans-serif"><rect width="1000" height="806" fill="#1E1D21"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#E8E6DC">Status grid: 13 of 27 help articles rewritten</text>
+<text x="30" y="82" font-size="18" fill="#BAB8AB">A row per section, a column per task, a dot per article; an empty cell has none.</text>
+<circle cx="36" cy="120" r="6" fill="#5CC26A"/>
+<text x="50" y="126" font-size="18" fill="#BAB8AB">13 rewritten</text>
+<circle cx="212" cy="120" r="6" fill="#F08C4A"/>
+<text x="226" y="126" font-size="18" fill="#BAB8AB">10 old</text>
+<circle cx="328" cy="120" r="6" fill="#6B695D"/>
+<text x="342" y="126" font-size="18" fill="#BAB8AB">4 to merge or retire</text>
+<circle cx="584" cy="120" r="5" fill="none" stroke="#6E9BF5" stroke-width="2"/>
+<text x="598" y="126" font-size="18" fill="#BAB8AB">3 in progress</text>
+<text x="170" y="172" font-size="20" font-weight="700" fill="#E8E6DC">Start</text>
+<text x="375" y="172" font-size="20" font-weight="700" fill="#E8E6DC">Change</text>
+<text x="580" y="172" font-size="20" font-weight="700" fill="#E8E6DC">Check</text>
+<text x="785" y="172" font-size="20" font-weight="700" fill="#E8E6DC">Rules</text>
+<line x1="30" y1="188" x2="970" y2="188" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="222" font-size="20" font-weight="700" fill="#E8E6DC">Orders</text>
+<circle cx="381" cy="215" r="6" fill="#5CC26A"/>
+<text x="395" y="221" font-size="18" fill="#E8E6DC">Change an order</text>
+<circle cx="381" cy="245" r="6" fill="#5CC26A"/>
+<text x="395" y="251" font-size="18" fill="#E8E6DC">Cancel an order</text>
+<circle cx="586" cy="215" r="6" fill="#5CC26A"/>
+<text x="600" y="221" font-size="18" fill="#E8E6DC">Track an order</text>
+<circle cx="586" cy="245" r="6" fill="#5CC26A"/>
+<text x="600" y="251" font-size="18" fill="#E8E6DC">Order history</text>
+<circle cx="586" cy="275" r="6" fill="#F08C4A"/>
+<text x="600" y="281" font-size="18" fill="#E8E6DC">Order emails</text>
+<line x1="30" y1="302" x2="970" y2="302" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="336" font-size="20" font-weight="700" fill="#E8E6DC">Payments</text>
+<circle cx="176" cy="329" r="6" fill="#5CC26A"/>
+<text x="190" y="335" font-size="18" fill="#E8E6DC">Pay by card</text>
+<circle cx="176" cy="359" r="6" fill="#5CC26A"/>
+<text x="190" y="365" font-size="18" fill="#E8E6DC">Pay later</text>
+<circle cx="381" cy="329" r="6" fill="#6B695D"/>
+<text x="395" y="335" font-size="18" fill="#8A887C" text-decoration="line-through">Saved cards</text>
+<circle cx="586" cy="329" r="6" fill="#F08C4A"/>
+<text x="600" y="335" font-size="18" fill="#E8E6DC">Invoices</text>
+<circle cx="586" cy="359" r="6" fill="#F08C4A"/>
+<text x="600" y="365" font-size="18" fill="#E8E6DC">Failed payments</text>
+<line x1="30" y1="386" x2="970" y2="386" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="420" font-size="20" font-weight="700" fill="#E8E6DC">Shipping</text>
+<circle cx="176" cy="413" r="6" fill="#5CC26A"/>
+<text x="190" y="419" font-size="18" fill="#E8E6DC">Pick-up points</text>
+<circle cx="176" cy="443" r="5" fill="none" stroke="#6E9BF5" stroke-width="2"/>
+<text x="190" y="449" font-size="18" fill="#BAB8AB">Express post</text>
+<circle cx="586" cy="413" r="6" fill="#5CC26A"/>
+<text x="600" y="419" font-size="18" fill="#E8E6DC">Delivery times</text>
+<circle cx="791" cy="413" r="6" fill="#5CC26A"/>
+<text x="805" y="419" font-size="18" fill="#E8E6DC">Shipping costs</text>
+<circle cx="791" cy="443" r="6" fill="#F08C4A"/>
+<text x="805" y="449" font-size="18" fill="#E8E6DC">Customs</text>
+<line x1="30" y1="470" x2="970" y2="470" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="504" font-size="20" font-weight="700" fill="#E8E6DC">Account</text>
+<circle cx="176" cy="497" r="6" fill="#5CC26A"/>
+<text x="190" y="503" font-size="18" fill="#E8E6DC">Sign in</text>
+<circle cx="381" cy="497" r="6" fill="#F08C4A"/>
+<text x="395" y="503" font-size="18" fill="#E8E6DC">Reset password</text>
+<circle cx="381" cy="527" r="6" fill="#F08C4A"/>
+<text x="395" y="533" font-size="18" fill="#E8E6DC">Two-step sign-in</text>
+<circle cx="381" cy="557" r="6" fill="#F08C4A"/>
+<text x="395" y="563" font-size="18" fill="#E8E6DC">Delete account</text>
+<circle cx="381" cy="587" r="6" fill="#6B695D"/>
+<text x="395" y="593" font-size="18" fill="#8A887C" text-decoration="line-through">Email settings</text>
+<line x1="30" y1="614" x2="970" y2="614" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="648" font-size="20" font-weight="700" fill="#E8E6DC">Gift cards</text>
+<circle cx="176" cy="641" r="6" fill="#5CC26A"/>
+<text x="190" y="647" font-size="18" fill="#E8E6DC">Buy a gift card</text>
+<circle cx="176" cy="671" r="6" fill="#F08C4A"/>
+<text x="190" y="677" font-size="18" fill="#E8E6DC">Spend a gift card</text>
+<circle cx="586" cy="641" r="6" fill="#6B695D"/>
+<text x="600" y="647" font-size="18" fill="#8A887C" text-decoration="line-through">Card balance</text>
+<circle cx="791" cy="641" r="5" fill="none" stroke="#6E9BF5" stroke-width="2"/>
+<text x="805" y="647" font-size="18" fill="#BAB8AB">Card expiry</text>
+<line x1="30" y1="698" x2="970" y2="698" stroke="#45443A" stroke-width="1.5"/>
+<text x="30" y="732" font-size="20" font-weight="700" fill="#E8E6DC">Returns</text>
+<circle cx="176" cy="725" r="6" fill="#5CC26A"/>
+<text x="190" y="731" font-size="18" fill="#E8E6DC">Return an item</text>
+<circle cx="176" cy="755" r="6" fill="#F08C4A"/>
+<text x="190" y="761" font-size="18" fill="#E8E6DC">Return labels</text>
+<circle cx="381" cy="725" r="6" fill="#F08C4A"/>
+<text x="395" y="731" font-size="18" fill="#E8E6DC">Exchanges</text>
+<circle cx="586" cy="725" r="6" fill="#5CC26A"/>
+<text x="600" y="731" font-size="18" fill="#E8E6DC">Refund times</text>
+<circle cx="791" cy="725" r="6" fill="#6B695D"/>
+<text x="805" y="731" font-size="18" fill="#8A887C" text-decoration="line-through">Return policy</text>
+<circle cx="791" cy="755" r="5" fill="none" stroke="#6E9BF5" stroke-width="2"/>
+<text x="805" y="761" font-size="18" fill="#BAB8AB">Free returns</text>
+<line x1="30" y1="782" x2="970" y2="782" stroke="#45443A" stroke-width="1.5"/>
+</svg>
