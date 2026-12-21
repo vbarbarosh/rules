@@ -94,6 +94,8 @@ itself. Text that holds data is the author's work left undone.
   (what is planned when),
   [dashboard](https://vbarbarosh.github.io/rules/docs/diagrams.html#dashboard)
   (many parts at once),
+  [status cards](https://vbarbarosh.github.io/rules/docs/diagrams.html#statuscards)
+  (every item of a long list, in sections),
   [versions](https://vbarbarosh.github.io/rules/docs/diagrams.html#versions)
   (which version runs where).
 - **What went wrong, and why?** A failure, a log:

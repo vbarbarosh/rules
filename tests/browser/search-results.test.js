@@ -38,7 +38,7 @@ test.after(async function () {
 test('diagrams: the guide named by the query comes first, in the page and the sidebar; clearing it restores the order', async function () {
     const page = await open_page('diagrams', 'kanban');
     try {
-        assert.deepEqual(await shown_guides(page), ['kanban', 'swimlanes', 'plangraph', 'roadmap', 'quadrant']);
+        assert.deepEqual(await shown_guides(page), ['kanban', 'swimlanes', 'plangraph', 'roadmap', 'quadrant', 'statuscards']);
         const nav_shown = await page.evaluate(() => Array.from(document.querySelectorAll('nav.groups a')).map(v => v.dataset.group).slice(2, 7));
         assert.deepEqual(nav_shown, ['kanban', 'swimlanes', 'plangraph', 'roadmap', 'quadrant']);
         await page.fill('#q', '');

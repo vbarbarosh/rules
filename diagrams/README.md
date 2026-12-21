@@ -30,6 +30,7 @@ Which kind for which data: the chooser in the guide
 - [class.md](class.md) — the types of a program and how they link: a box per type, its fields and methods, made of with a diamond, uses dashed, a kind of with a hollow triangle; the new one green
 - [breakdown.md](breakdown.md) — a whole split into its parts: the root on top, one parent each, square lines down; the part without an owner amber
 - [dashboard.md](dashboard.md) — where each part stands: a RAG status dashboard, big numbers on top, tiles coloured green, amber or red, or by where each part is; a whole beside its gap
+- [statuscards.md](statuscards.md) — where each item of a long list stands: the whole as one bar, a card per section with its own bar, a row per item with its state's dot and its date; done green, old amber, to merge or retire grey and struck through, not live yet dashed
 - [linechart.md](linechart.md) — a number over time: a point per day or hour joined by a line, a dashed line at a deploy or a fix; red before, green after, a goal line if there is one
 - [barchart.md](barchart.md) — how much of each: a bar per kind as long as its count, all from zero, longest on top; the one that matters amber
 - [piechart.md](piechart.md) — shares of one whole: a ring, the biggest from the top clockwise, two to five slices, the total in the middle

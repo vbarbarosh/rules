@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 842" width="1000" height="842" font-family="Noto Sans, Ubuntu, system-ui, sans-serif"><rect width="1000" height="842" fill="#1E1D21"/>
+<text x="20" y="46" font-size="26" font-weight="700" fill="#E8E6DC">Status cards: 13 of 27 help articles rewritten</text>
+<text x="20" y="82" font-size="18" fill="#BAB8AB">10 still old, 4 to merge or retire; a card per section, a row per article.</text>
+<rect x="20" y="104" width="459" height="40" rx="8" fill="#5CC26A"/>
+<text x="34" y="131" font-size="18" font-weight="700" fill="#26252A">13</text>
+<rect x="482" y="104" width="353" height="40" rx="8" fill="#F08C4A"/>
+<text x="496" y="131" font-size="18" font-weight="700" fill="#26252A">10</text>
+<rect x="838" y="104" width="141" height="40" rx="8" fill="#6B695D"/>
+<text x="852" y="131" font-size="18" font-weight="700" fill="#E8E6DC">4</text>
+<rect x="20" y="164" width="16" height="16" rx="3" fill="#5CC26A"/>
+<text x="46" y="178" font-size="18" fill="#BAB8AB">13 rewritten</text>
+<rect x="206" y="164" width="16" height="16" rx="3" fill="#F08C4A"/>
+<text x="232" y="178" font-size="18" fill="#BAB8AB">10 old</text>
+<rect x="332" y="164" width="16" height="16" rx="3" fill="#6B695D"/>
+<text x="358" y="178" font-size="18" fill="#BAB8AB">4 to merge or retire</text>
+<rect x="598" y="164" width="16" height="16" rx="3" fill="none" stroke="#6E9BF5" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="624" y="178" font-size="18" fill="#BAB8AB">3 in progress, not live yet</text>
+<rect x="430" y="202" width="140" height="36" rx="18" fill="#26252A" stroke="#5E5C4E" stroke-width="2"/>
+<text x="500" y="226" font-size="18" text-anchor="middle" fill="#E8E6DC">help centre</text>
+<line x1="500" y1="238" x2="500" y2="252" stroke="#5E5C4E" stroke-width="2"/>
+<line x1="180" y1="252" x2="820" y2="252" stroke="#5E5C4E" stroke-width="2"/>
+<line x1="180" y1="252" x2="180" y2="266" stroke="#5E5C4E" stroke-width="2"/>
+<line x1="500" y1="252" x2="500" y2="266" stroke="#5E5C4E" stroke-width="2"/>
+<line x1="820" y1="252" x2="820" y2="266" stroke="#5E5C4E" stroke-width="2"/>
+<rect x="30" y="270" width="300" height="248" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="46" y="302" font-size="20" font-weight="700" fill="#E8E6DC">Orders</text>
+<text x="314" y="302" font-size="18" text-anchor="end" fill="#BAB8AB">4 of 5</text>
+<rect x="46" y="314" width="214" height="8" rx="2" fill="#5CC26A"/>
+<rect x="260" y="314" width="54" height="8" rx="2" fill="#F08C4A"/>
+<rect x="42" y="332" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="348" r="6" fill="#5CC26A"/>
+<text x="74" y="354" font-size="18" fill="#E8E6DC">Track an order</text>
+<text x="304" y="354" font-size="18" text-anchor="end" fill="#BAB8AB">12-02</text>
+<rect x="42" y="368" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="384" r="6" fill="#5CC26A"/>
+<text x="74" y="390" font-size="18" fill="#E8E6DC">Change an order</text>
+<text x="304" y="390" font-size="18" text-anchor="end" fill="#BAB8AB">12-09</text>
+<rect x="42" y="404" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="420" r="6" fill="#5CC26A"/>
+<text x="74" y="426" font-size="18" fill="#E8E6DC">Cancel an order</text>
+<text x="304" y="426" font-size="18" text-anchor="end" fill="#BAB8AB">11-18</text>
+<rect x="42" y="440" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="456" r="6" fill="#5CC26A"/>
+<text x="74" y="462" font-size="18" fill="#E8E6DC">Order history</text>
+<text x="304" y="462" font-size="18" text-anchor="end" fill="#BAB8AB">11-20</text>
+<rect x="42" y="476" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="492" r="6" fill="#F08C4A"/>
+<text x="74" y="498" font-size="18" fill="#E8E6DC">Order emails</text>
+<text x="304" y="498" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="30" y="534" width="300" height="248" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="46" y="566" font-size="20" font-weight="700" fill="#E8E6DC">Account</text>
+<text x="314" y="566" font-size="18" text-anchor="end" fill="#BAB8AB">1 of 5</text>
+<rect x="46" y="578" width="54" height="8" rx="2" fill="#5CC26A"/>
+<rect x="100" y="578" width="161" height="8" rx="2" fill="#F08C4A"/>
+<rect x="261" y="578" width="54" height="8" rx="2" fill="#6B695D"/>
+<rect x="42" y="596" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="612" r="6" fill="#5CC26A"/>
+<text x="74" y="618" font-size="18" fill="#E8E6DC">Sign in</text>
+<text x="304" y="618" font-size="18" text-anchor="end" fill="#BAB8AB">12-03</text>
+<rect x="42" y="632" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="648" r="6" fill="#F08C4A"/>
+<text x="74" y="654" font-size="18" fill="#E8E6DC">Reset password</text>
+<text x="304" y="654" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="42" y="668" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="684" r="6" fill="#F08C4A"/>
+<text x="74" y="690" font-size="18" fill="#E8E6DC">Delete account</text>
+<text x="304" y="690" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="42" y="704" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="720" r="6" fill="#F08C4A"/>
+<text x="74" y="726" font-size="18" fill="#E8E6DC">Two-step sign-in</text>
+<text x="304" y="726" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="42" y="740" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="60" cy="756" r="6" fill="#6B695D"/>
+<text x="74" y="762" font-size="18" fill="#8A887C" text-decoration="line-through">Email settings</text>
+<text x="304" y="762" font-size="18" text-anchor="end" fill="#BAB8AB">retire</text>
+<rect x="350" y="270" width="300" height="248" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="366" y="302" font-size="20" font-weight="700" fill="#E8E6DC">Payments</text>
+<text x="634" y="302" font-size="18" text-anchor="end" fill="#BAB8AB">2 of 5</text>
+<rect x="366" y="314" width="107" height="8" rx="2" fill="#5CC26A"/>
+<rect x="473" y="314" width="107" height="8" rx="2" fill="#F08C4A"/>
+<rect x="580" y="314" width="54" height="8" rx="2" fill="#6B695D"/>
+<rect x="362" y="332" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="348" r="6" fill="#5CC26A"/>
+<text x="394" y="354" font-size="18" fill="#E8E6DC">Pay by card</text>
+<text x="624" y="354" font-size="18" text-anchor="end" fill="#BAB8AB">12-04</text>
+<rect x="362" y="368" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="384" r="6" fill="#5CC26A"/>
+<text x="394" y="390" font-size="18" fill="#E8E6DC">Pay later</text>
+<text x="624" y="390" font-size="18" text-anchor="end" fill="#BAB8AB">12-11</text>
+<rect x="362" y="404" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="420" r="6" fill="#F08C4A"/>
+<text x="394" y="426" font-size="18" fill="#E8E6DC">Failed payments</text>
+<text x="624" y="426" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="362" y="440" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="456" r="6" fill="#F08C4A"/>
+<text x="394" y="462" font-size="18" fill="#E8E6DC">Invoices</text>
+<text x="624" y="462" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="362" y="476" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="492" r="6" fill="#6B695D"/>
+<text x="394" y="498" font-size="18" fill="#8A887C" text-decoration="line-through">Saved cards</text>
+<text x="624" y="498" font-size="18" text-anchor="end" fill="#BAB8AB">merge</text>
+<rect x="350" y="534" width="300" height="212" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="366" y="566" font-size="20" font-weight="700" fill="#E8E6DC">Gift cards</text>
+<text x="634" y="566" font-size="18" text-anchor="end" fill="#BAB8AB">1 of 3</text>
+<rect x="366" y="578" width="89" height="8" rx="2" fill="#5CC26A"/>
+<rect x="455" y="578" width="89" height="8" rx="2" fill="#F08C4A"/>
+<rect x="544" y="578" width="89" height="8" rx="2" fill="#6B695D"/>
+<rect x="362" y="596" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="612" r="6" fill="#5CC26A"/>
+<text x="394" y="618" font-size="18" fill="#E8E6DC">Buy a gift card</text>
+<text x="624" y="618" font-size="18" text-anchor="end" fill="#BAB8AB">12-12</text>
+<rect x="362" y="632" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="648" r="6" fill="#F08C4A"/>
+<text x="394" y="654" font-size="18" fill="#E8E6DC">Spend a gift card</text>
+<text x="624" y="654" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="362" y="668" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="380" cy="684" r="6" fill="#6B695D"/>
+<text x="394" y="690" font-size="18" fill="#8A887C" text-decoration="line-through">Card balance</text>
+<text x="624" y="690" font-size="18" text-anchor="end" fill="#BAB8AB">merge</text>
+<rect x="362" y="704" width="276" height="32" rx="6" fill="none" stroke="#6E9BF5" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="378" y="726" font-size="18" fill="#E8E6DC">Card expiry</text>
+<text x="624" y="726" font-size="18" text-anchor="end" fill="#6E9BF5">in progress</text>
+<rect x="670" y="270" width="300" height="248" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="686" y="302" font-size="20" font-weight="700" fill="#E8E6DC">Shipping</text>
+<text x="954" y="302" font-size="18" text-anchor="end" fill="#BAB8AB">3 of 4</text>
+<rect x="686" y="314" width="201" height="8" rx="2" fill="#5CC26A"/>
+<rect x="887" y="314" width="67" height="8" rx="2" fill="#F08C4A"/>
+<rect x="682" y="332" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="348" r="6" fill="#5CC26A"/>
+<text x="714" y="354" font-size="18" fill="#E8E6DC">Delivery times</text>
+<text x="944" y="354" font-size="18" text-anchor="end" fill="#BAB8AB">11-25</text>
+<rect x="682" y="368" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="384" r="6" fill="#5CC26A"/>
+<text x="714" y="390" font-size="18" fill="#E8E6DC">Shipping costs</text>
+<text x="944" y="390" font-size="18" text-anchor="end" fill="#BAB8AB">11-27</text>
+<rect x="682" y="404" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="420" r="6" fill="#5CC26A"/>
+<text x="714" y="426" font-size="18" fill="#E8E6DC">Pick-up points</text>
+<text x="944" y="426" font-size="18" text-anchor="end" fill="#BAB8AB">12-01</text>
+<rect x="682" y="440" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="456" r="6" fill="#F08C4A"/>
+<text x="714" y="462" font-size="18" fill="#E8E6DC">Customs</text>
+<text x="944" y="462" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="682" y="476" width="276" height="32" rx="6" fill="none" stroke="#6E9BF5" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="698" y="498" font-size="18" fill="#E8E6DC">Express post</text>
+<text x="944" y="498" font-size="18" text-anchor="end" fill="#6E9BF5">in progress</text>
+<rect x="670" y="534" width="300" height="284" rx="10" fill="#26252A" stroke="#45443A" stroke-width="2"/>
+<text x="686" y="566" font-size="20" font-weight="700" fill="#E8E6DC">Returns</text>
+<text x="954" y="566" font-size="18" text-anchor="end" fill="#BAB8AB">2 of 5</text>
+<rect x="686" y="578" width="107" height="8" rx="2" fill="#5CC26A"/>
+<rect x="793" y="578" width="107" height="8" rx="2" fill="#F08C4A"/>
+<rect x="900" y="578" width="54" height="8" rx="2" fill="#6B695D"/>
+<rect x="682" y="596" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="612" r="6" fill="#5CC26A"/>
+<text x="714" y="618" font-size="18" fill="#E8E6DC">Return an item</text>
+<text x="944" y="618" font-size="18" text-anchor="end" fill="#BAB8AB">12-08</text>
+<rect x="682" y="632" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="648" r="6" fill="#5CC26A"/>
+<text x="714" y="654" font-size="18" fill="#E8E6DC">Refund times</text>
+<text x="944" y="654" font-size="18" text-anchor="end" fill="#BAB8AB">12-10</text>
+<rect x="682" y="668" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="684" r="6" fill="#F08C4A"/>
+<text x="714" y="690" font-size="18" fill="#E8E6DC">Exchanges</text>
+<text x="944" y="690" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="682" y="704" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="720" r="6" fill="#F08C4A"/>
+<text x="714" y="726" font-size="18" fill="#E8E6DC">Return labels</text>
+<text x="944" y="726" font-size="18" text-anchor="end" fill="#F08C4A">old</text>
+<rect x="682" y="740" width="276" height="32" rx="6" fill="#2E2D33"/>
+<circle cx="700" cy="756" r="6" fill="#6B695D"/>
+<text x="714" y="762" font-size="18" fill="#8A887C" text-decoration="line-through">Return policy</text>
+<text x="944" y="762" font-size="18" text-anchor="end" fill="#BAB8AB">merge</text>
+<rect x="682" y="776" width="276" height="32" rx="6" fill="none" stroke="#6E9BF5" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="698" y="798" font-size="18" fill="#E8E6DC">Free returns</text>
+<text x="944" y="798" font-size="18" text-anchor="end" fill="#6E9BF5">in progress</text>
+</svg>
