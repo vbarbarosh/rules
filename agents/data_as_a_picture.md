@@ -50,6 +50,8 @@ itself. Text that holds data is the author's work left undone.
   (who talks to whom, in order),
   [flowchart](https://vbarbarosh.github.io/rules/docs/diagrams.html#flowchart)
   (what is decided where),
+  [wireflow](https://vbarbarosh.github.io/rules/docs/diagrams.html#wireflow)
+  (the screens a user passes),
   [state](https://vbarbarosh.github.io/rules/docs/diagrams.html#state)
   (what it can be, what moves it),
   [flywheel](https://vbarbarosh.github.io/rules/docs/diagrams.html#flywheel)
@@ -96,6 +98,8 @@ itself. Text that holds data is the author's work left undone.
   (many parts at once),
   [status cards](https://vbarbarosh.github.io/rules/docs/diagrams.html#statuscards)
   (every item of a long list, in sections),
+  [status grid](https://vbarbarosh.github.io/rules/docs/diagrams.html#statusgrid)
+  (the same list by section and task),
   [versions](https://vbarbarosh.github.io/rules/docs/diagrams.html#versions)
   (which version runs where).
 - **What went wrong, and why?** A failure, a log:
