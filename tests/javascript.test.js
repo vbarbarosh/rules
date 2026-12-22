@@ -250,6 +250,38 @@ tester.run('operator-spacing', plugin.rules['operator-spacing'], {
     ],
 });
 
+tester.run('comment-blank-line', plugin.rules['comment-blank-line'], {
+    valid: [
+        'function main()\n{\n    a();\n\n    // b\n    b();\n}',
+        // It opens its block, a case or the switch itself.
+        'function main()\n{\n    // a\n    a();\n}',
+        'switch (a) {\n// one\ncase 1:\n    // b\n    b();\n    break;\ncase 2:\n// three\ncase 3:\ndefault:\n    // c\n    c();\n}',
+        // It goes on from another comment, one at the end of a line too.
+        'function main()\n{\n    a();\n\n    // b,\n    // then c\n    b();\n}',
+        'function main()\n{\n    a(); // a,\n         // then b\n    b();\n}',
+        // It shares its line with the statement.
+        'function main()\n{\n    a(); // a\n    b(); // b\n}',
+        // It stands in no block, or inside one statement.
+        'const a = 1;\n// b\nconst b = 2;',
+        'const items = [\n    a,\n    // b\n    b,\n];',
+        'const options = {\n    a: 1,\n    // b\n    b: 2,\n};',
+        'class Stream\n{\n    open() {\n    }\n    // b\n    close() {\n    }\n}',
+        'function main()\n{\n    if (a) {\n        b();\n    }\n    // or else\n    else {\n        c();\n    }\n}',
+        'function main()\n{\n    return a\n        // b\n        && b;\n}',
+    ],
+    invalid: [
+        {code: 'function main()\n{\n    a();\n    // b\n    b();\n}', errors: [{messageId: 'blank', line: 4}]},
+        {code: 'function main()\n{\n    a();\n    /* b */\n    b();\n}', errors: [{messageId: 'blank', line: 4}]},
+        {code: 'function main()\n{\n    a();\n    // b,\n    // then c\n    b();\n}', errors: [{messageId: 'blank', line: 4}]},
+        {code: 'function main()\n{\n    if (a) {\n        b();\n    }\n    // c\n    c();\n}', errors: [{messageId: 'blank', line: 6}]},
+        {code: 'function main()\n{\n    a();\n    // nothing left to do\n}', errors: [{messageId: 'blank', line: 4}]},
+        {code: 'function main()\n{\n    a(); // a\n    // b\n    b();\n}', errors: [{messageId: 'blank', line: 4}]},
+        {code: 'items.map(function (item) {\n    a(item);\n    // b\n    return b(item);\n});', errors: [{messageId: 'blank', line: 3}]},
+        {code: 'class Stream\n{\n    static {\n        a();\n        // b\n        b();\n    }\n}', errors: [{messageId: 'blank', line: 5}]},
+        {code: 'switch (a) {\ncase 1:\n    b();\n    // c\n    c();\n    break;\n// two\ncase 2:\n    d();\n}', errors: [{messageId: 'blank', line: 4}, {messageId: 'blank', line: 7}]},
+    ],
+});
+
 test('side-effect requires keep the order they run in and are never rewritten', function () {
     const linter = new Linter();
     const source = "require('z');\nrequire('a');\n\nconst b = require('b');\nconst a = require('a');";

@@ -37,6 +37,9 @@ function make_rules_config(options = {})
                 'rules/return-out': 'error',
                 'rules/operator-spacing': 'error',
                 'rules/vocabulary': 'error',
+                // For the lines a change adds, as bin/review reads them: older
+                // code need not follow FMT-38, and lint reads whole files.
+                'rules/comment-blank-line': options.added_lines ? 'error' : 'off',
                 'curly': ['error', 'all'],
                 'no-restricted-syntax': [
                     'error',

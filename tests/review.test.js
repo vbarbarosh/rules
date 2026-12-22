@@ -111,6 +111,20 @@ test('the review reads a node script with no extension, and leaves another to th
     assert.match(result.stdout, /^ESLint read 1 of 2 changed files; left to the review: bin\/test\.$/m);
 });
 
+// FMT-38 is for new lines: a comment that stood under a statement before
+// the change is no finding, and the lint, which reads whole files, is
+// silent on both.
+test('the review names an added comment glued under a statement, not one that was there', function () {
+    const a_js = 'function main()\n{\n    a();\n    // there before\n    b();\n}\n';
+    const dir = repository_make('comments', {'a.js': a_js}, {'a.js': a_js.replace('    b();\n', '    b();\n    // added\n    c();\n')});
+    const result = review([], dir);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^## ESLint on the added lines: 1 finding$/m);
+    assert.match(result.stdout, /^- a\.js:6 .* `rules\/comment-blank-line`: FMT-38$/m);
+    const lint = child_process.spawnSync(path.join(root_dir, 'bin/lint'), ['a.js'], {cwd: dir, encoding: 'utf8'});
+    assert.equal(lint.status, 0, lint.stdout);
+});
+
 function git(args, cwd = project_dir)
 {
     child_process.execFileSync('git', args, {cwd});

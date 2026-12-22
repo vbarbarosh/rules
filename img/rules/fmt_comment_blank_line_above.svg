@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="558" viewBox="0 0 1200 558" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="558" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A comment under a statement: a blank line above</text>
+<text x="48" y="108" fill="#686a61" font-size="22">inside a block, the comment goes with the code below it, not with the line above</text>
+<text x="60" y="168" fill="#b2341f" font-size="18" font-weight="700">✗ glued to the statement above</text>
+<rect x="60" y="180" width="500" height="296" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<rect x="70" y="297" width="480" height="32" rx="6" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="80.0" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">if (is_sent) {</text>
+<text x="123.2" y="250" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// Kept until it is used.</text>
+<text x="123.2" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">session.code_id = id;</text>
+<text x="123.2" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// It opens one action alone,</text>
+<text x="123.2" y="352" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// the one its mail names.</text>
+<text x="123.2" y="386" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">session.code_action = action;</text>
+<text x="80.0" y="420" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<text x="640" y="168" fill="#1a7443" font-size="18" font-weight="700">✓ one blank line sets it off</text>
+<rect x="640" y="180" width="500" height="296" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<rect x="650" y="297" width="480" height="32" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="660.0" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">if (is_sent) {</text>
+<text x="703.2" y="250" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// Kept until it is used.</text>
+<text x="703.2" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">session.code_id = id;</text>
+<text x="703.2" y="352" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// It opens one action alone,</text>
+<text x="703.2" y="386" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// the one its mail names.</text>
+<text x="703.2" y="420" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">session.code_action = action;</text>
+<text x="660.0" y="454" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<text x="1116" y="250" fill="#686a61" font-size="16" font-style="italic" text-anchor="end">opens its block</text>
+<text x="1116" y="318" fill="#2743b8" font-size="16" font-style="italic" text-anchor="end">one blank line</text>
+<text x="1116" y="386" fill="#686a61" font-size="16" font-style="italic" text-anchor="end">goes on</text>
+<line x1="566" y1="328" x2="632" y2="328" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="48" y="526" fill="#686a61" font-size="21">None above a comment that opens its block, or goes on from another comment.</text>
+</svg>

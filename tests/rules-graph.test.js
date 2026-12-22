@@ -39,7 +39,7 @@ test('every group of the rules and of the animations names the files it takes', 
 
 test('every check of the preset names the codes it checks, and each code is a rule', function () {
     const codes = new Set(rules_graph_read().rules.map(v => v.code));
-    const config = make_rules_config();
+    const config = make_rules_config({added_lines: true});
     const enabled = new Set(config.flatMap(v => Object.entries(v.rules ?? {})).filter(v => v[1] !== 'off').map(v => v[0]));
     for (const id of enabled) {
         const rule_codes = id.startsWith('rules/') ? plugin.rules[id.slice(6)].meta.docs.codes : codes_by_check[id];

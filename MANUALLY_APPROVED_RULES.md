@@ -1216,3 +1216,14 @@ In JavaScript a `Set` or a `Map` is not spread in brackets,
 `[...some_set_var]`: the expression misleads. It becomes an array with
 `Array.from()`. It stands in the FLOW group, after FLOW-15. Existing code is
 not rewritten for it (CORE-01).
+
+## MP-108 — A comment under a statement gets a blank line above it
+
+**Scope:** FMT-38, FMT-16, FMT-33, [formatting](FORMATTING.md).
+**Approved:** 2026-12-22.
+
+Inside a block, a comment right under a statement gets a blank line above
+it. A comment that opens its block, or goes on from another comment, gets
+none. That blank line is allowed besides a phase change (FMT-16), as the
+one of FMT-33 is. The linter checks it on new lines alone. Existing code is
+not rewritten for it (CORE-01).

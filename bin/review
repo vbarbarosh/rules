@@ -151,7 +151,7 @@ function name_unquote(text)
 // does not take is left to the review.
 async function lint_added_lines(root, changes_by_file, codes_by_check)
 {
-    const options = {};
+    const options = {added_lines: true};
     if (process.env.PREFIXES) {
         options.app_prefixes = process.env.PREFIXES.split(/[\s,]+/).filter(v => v);
     }

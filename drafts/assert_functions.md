@@ -25,6 +25,7 @@ function sign_up(form)
     assert_valid_username(form.username);
     assert_valid_email(form.email);
     assert_valid_password(form.password);
+
     // the work, on values known to be valid
 }
 ```

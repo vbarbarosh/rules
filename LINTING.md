@@ -66,9 +66,11 @@ brief: what the preset finds on the lines the diff adds, read in the text
 of the diff's right side (for `--cached` the staged one), each finding
 with the codes of its check, a file that does not parse wherever it
 stops, and the changed files the preset did not read; the rules of the
-changed files and of the commit message; then the diff. Whoever commits,
-an agent above all, reads the diff against each rule no check checks and
-names every finding by its code:
+changed files and of the commit message; then the diff. The checks for
+added lines alone (`comment-blank-line`) are on here, and off in `lint`,
+which reads whole files. Whoever commits, an agent above all, reads the
+diff against each rule no check checks and names every finding by its
+code:
 
 ```sh
 cd /path/to/project
@@ -156,6 +158,7 @@ legacy ESLint configuration; that configuration is not automatically merged.
 | `return-out` | Return expressions directly instead of `const out = ...; return out;` (also checks other const names). Arrays, objects and `new` results accumulated across statements use `out`. A returned parameter, loop variable or outer-scope value keeps its name (VAR-02). A local `out` is returned only as `return out;`: one returned transformed or on a condition (`return out.join()`, `return x ? y : out`), or never returned, is reported (VAR-13). |
 | `operator-spacing` | Tight `*`, `/`, `**`; spaces around other binary/logical/assignment operators. Preserves comments and necessary separation before a regex literal. |
 | `vocabulary` | The words of `glossaries/vocabulary.md`, read from that file: a function's name never starts with a word not used (`process`, `handle`, `util`, NAME-17), a variable or a parameter is never a name not used (`err`, `ex`, `t0`, VAR-06, VAR-07, VAR-15), and two names of one scope, alike but for one word, never make a pair not used (`begin`/`finish`, `start`/`end`, CORE-04). A word is a part of a snake_case or camelCase name. Catch bindings and error callbacks are left to `error-name`; an import keeps its library's name. |
+| `comment-blank-line` | Inside a block (a function's body, a branch, a loop, a `case`), a comment on the line right under a statement gets a blank line above it (FMT-38). None above a comment that opens its block or goes on from another one, one lined up under a comment at the end of the line above included. Left alone are a comment at the module's level, which is no block, and one between the items of a literal or inside one statement, such as above its `else`. For added lines alone: `bin/review` turns it on, `lint` leaves it off. |
 | `vue-class-order` | Layout → spacing → sizing → decoration → typography → app prefixes → local classes. `ph*` before `pv*`; `fs*` and `fw*` before `lh*`. CSS-10 then puts alignment and `nowrap`; that part is not checked. Multiple local classes form the final group. Item classes (`fluid`, `grow`, `shrink`, `flex-fluid`, `flex-noshrink`, ...) lead, with position and display. Families come from the smcss 0.10.0 registry; `x*` resets and any class outside the registry are left unconstrained. |
 | `vue-layout-classes` | `gap*` closes the layout group: the flex/grid/split container, then its `flex-*` modifiers, then gap; `grid*` and `flex*` layout classes never share an element; no `mg*`/`mi*` on flex/grid containers; correct fluid/grow/shrink family under a known parent. |
 | `vue-hashtag-syntax` | Exact source forms supported by the existing hashtag loader; catches unsupported quoting, spaces around `=`, unsupported attributes and JS strings. |
@@ -231,6 +234,11 @@ module.exports = make_rules_config({
 - **App prefixes** name the classes that sort after the utilities and the
   transition mixin family: `<prefix>transition`, `-fast`, `-debug`. The first
   prefix is the one the message suggests.
+- **Added lines:** `added_lines: true` turns on the checks that older code
+  need not pass, `comment-blank-line` for now. It is for a caller that
+  reports only the lines a change adds, as `bin/review` does; off by default.
+  The comment's own line counts: a statement added right above an older
+  comment is left to the reader.
 - **Dynamic classes:** literal strings, arrays, object keys, `&&` expressions
   and ternary branches are checked. Unresolved values, spreads, computed keys
   and more than 64 combinations are reported as unverifiable. `check_dynamic:

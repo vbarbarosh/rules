@@ -115,6 +115,26 @@ test('the full preset assigns each callback naming diagnostic to one rule', asyn
     }
 });
 
+test('the preset reads comments under statements for added lines alone, in JavaScript, Vue and a page', async function () {
+    const code = 'function main()\n{\n    a();\n    // b\n    b();\n}';
+    const text_by_file = {
+        'a.js': `\n${code}\n`,
+        'a.vue': `<script>\n${code.replace(/^/gm, '    ')}\n</script>\n`,
+        'a.html': `<script>\n${code}\n</script>\n`,
+    };
+    const cases = [
+        [{}, []],
+        [{added_lines: true}, [['rules/comment-blank-line', 5]]],
+    ];
+    for (const [options, expected] of cases) {
+        const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config(options)});
+        for (const [file, text] of Object.entries(text_by_file)) {
+            const [result] = await linter.lintText(text, {filePath: file});
+            assert.deepEqual(result.messages.map(v => [v.ruleId, v.line]), expected, file);
+        }
+    }
+});
+
 test('the preset checks JavaScript and template/style references in the same Vue file', async function () {
     const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
     const source = `<template>

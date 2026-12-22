@@ -132,6 +132,7 @@ project, so all JavaScript code follows the same conventions.
     * Keep setup adjacent to the loop, condition, or call that immediately uses it
     * Do not separate tightly coupled setup and use merely because the statement type changes
     * Add a blank line only when the following statement begins an independent conceptual step
+    * Two more places take one, each by its own entry below: between a `let` and a `const` run, and above a comment under a statement
 
 * **Top-level functions stand one blank line apart**
 
@@ -260,7 +261,7 @@ project, so all JavaScript code follows the same conventions.
     * A run of declarations, lines with no blank line between them, holds only `let` or only `const`
     * When a block needs both, they are two runs with one blank line between, the `let` run first
     * The `const` run comes first only when a `let` needs a value a `const` above it declares
-    * That blank line is the one a blank line may mark besides a phase change
+    * That blank line is allowed besides a phase change
     * Example:
 
       ```
@@ -274,6 +275,35 @@ project, so all JavaScript code follows the same conventions.
 
       const LIMIT = 10;
       const cache = new Map();
+      ```
+
+* **A comment under a statement gets a blank line above it**
+
+    * Inside a block the comment goes with the code below, and one blank line parts it from the statement above
+    * None above a comment that opens its block, after the `{` or the colon of a `case`, nor above one that goes on from another comment
+    * That blank line is allowed besides a phase change, and stands between a setup and its use too
+    * `bin/review` checks the lines a change adds; older code stays as it is
+    * Example:
+
+      ```
+      // BAD
+      if (is_sent) {
+          // Kept until it is used.
+          session.code_id = id;
+          // It opens one action alone,
+          // the one its mail names.
+          session.code_action = action;
+      }
+
+      // GOOD
+      if (is_sent) {
+          // Kept until it is used.
+          session.code_id = id;
+
+          // It opens one action alone,
+          // the one its mail names.
+          session.code_action = action;
+      }
       ```
 
 * **Do not glue strings**
