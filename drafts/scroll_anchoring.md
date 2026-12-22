@@ -15,7 +15,8 @@ The reader is in the middle of a view, reading. The app adds a message above,
 a summary at the top finishes and grows, or a list re-renders. What the reader
 was looking at stays exactly where it was on the screen. The scroll position
 takes up the difference, so nothing jumps, and the reader never has to scroll
-back to find their place.
+back to find their place. The control they press keeps its place the same way,
+under the pointer, whatever the press changes around it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="scroll-anchoring-dark.gif">
@@ -36,9 +37,15 @@ resizes items on its own, above that item, below it or beside it, the item
 stays at the same screen position, to the pixel, and the scroll position
 takes up the difference, as far as the list's ends allow (MP-55).
 
-A change the reader makes is not covered: a block they click open may push
-down what is below it. Neither is what changes as the reader scrolls, such
-as a control that docks into a bar once the header is out of view.
+A change the reader makes keeps the control they pressed in place instead: a
+chip, a toggle, a check, a choice, a filter, a disclosure. What the press
+opens, closes or filters moves around that control, never the control itself.
+At the page's end, where the scroll has nowhere left to go, the page keeps room
+under its last line until the reader scrolls back (MP-55).
+
+Two things move on purpose and are not covered: what changes as the reader
+scrolls, such as a control that docks into a bar once the header is out of
+view, and a link, a tab or a button that opens another place.
 
 ## The browser is not enough
 
@@ -107,6 +114,39 @@ function scroll_anchor_find(scroller)
 
 The scroll is set in the same task as the change, before the browser paints,
 so the reader never sees the jump and its correction.
+
+## The control pressed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/rules/uim_control_stays-dark.svg">
+  <img alt="a chip pressed at the page's end hides a row of the list: on the left the chip drops a row, off the pointer; on the right it stays under the pointer, with room under the last line" src="../img/rules/uim_control_stays.svg">
+</picture>
+
+A press is heard before the page's own handlers (a listener in the capture
+phase), and the pressed control's place on the screen is noted. For a moment
+after, a second and a half, on every animation frame, the box that scrolls the
+control is scrolled by however far the control moved, whatever moved it: a row
+that came or went above it, the browser keeping some other element in place, or
+the end of the box coming nearer. When the scroll would have to pass the end,
+the shortfall is added as room under the box's last line, and what of that room
+the reader does not see is taken back as they scroll up. The reader's own
+wheel, touch, scroll key or another press ends the hold.
+
+Which elements the browser keeps in place differs between browsers and
+versions, so the hold measures the control itself and never relies on that
+choice. A press on a chip in a list of 52 px rows, measured the same in
+Chromium, Firefox and WebKit:
+
+| Change | Browser alone | Kept in place |
+|---|---|---|
+| a row comes above the chip | 52 px down | 0 px |
+| a row goes above the chip | 52 px up | 0 px |
+| a row goes under it, at the page's end | 52 px down | 0 px |
+| a row comes or goes under it, mid page | 0 px | 0 px |
+
+The test presses a control, makes each change of the first three rows, and
+asserts the control moved 0 px; each check first runs without the hold and must
+see the jump.
 
 ## The test
 

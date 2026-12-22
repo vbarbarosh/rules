@@ -98,7 +98,7 @@ It's just not written down.
 How a screen works: keyboard interaction, choosing an action, updating state,
 and keeping the reader's place. See the [UI mechanics group](rules.html#UIM).
 
-- [drafts/scroll_anchoring.md](../drafts/scroll_anchoring.md) — content the app changes on its own never moves what the reader is looking at; with a test
+- [drafts/scroll_anchoring.md](../drafts/scroll_anchoring.md) — what the reader is looking at never moves when the app changes the page, nor does the control they press; with a test
 - [drafts/file_drop.md](../drafts/file_drop.md) — an element that takes files or folders through an input also takes them dropped onto it
 - [drafts/no_confirmations.md](../drafts/no_confirmations.md) — trust the user: no "Are you sure?"; the action happens at once and can be undone
 - [drafts/optimistic_updates.md](../drafts/optimistic_updates.md) — show local changes immediately over an immutable backend snapshot; confirm, refresh and reconcile, with safe retries

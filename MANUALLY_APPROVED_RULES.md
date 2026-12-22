@@ -635,6 +635,16 @@ removes or grows items around it, as far as the list's ends allow. A
 control that docks, hides or shows as the page scrolls is outside it; the
 docked switches pushing the count are not a breach.
 
+**Widened:** 2026-12-22: UIM-01 holds for the reader's own press too. The
+control they press to change something where it stands, a chip, a toggle, a
+check, a choice, a filter or a disclosure, stays where it is on the screen
+while its press adds, removes or resizes what is above, below or beside it.
+The scroll position takes up the difference, and at the page's end the page
+keeps room under its last line for it until the reader scrolls back. A
+link, a tab or a button that opens another place is outside it: its page
+moves on purpose. UIM-02 and UIM-03 keep and test that control as they do
+the item; ANIM-11 and UI-23 stand as they are.
+
 ## MP-56 — A configuration value at the top is UPPER_CASE
 
 **Scope:** VAR-19.
