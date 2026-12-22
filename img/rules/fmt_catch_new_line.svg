@@ -1,26 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="488" viewBox="0 0 1200 488" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="1200" height="488" fill="#fffefb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="522" viewBox="0 0 1200 522" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="522" fill="#fffefb"/>
 <defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
 <text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">catch and finally start on a new line</text>
 <text x="48" y="108" fill="#686a61" font-size="22">like else: each part starts at the left edge</text>
 <text x="60" y="168" fill="#b2341f" font-size="18" font-weight="700">✗ catch after the closing brace</text>
 <text x="640" y="168" fill="#1a7443" font-size="18" font-weight="700">✓ catch and finally on lines of their own</text>
-<rect x="60" y="180" width="500" height="226" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<rect x="60" y="180" width="500" height="260" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
 <text x="80.0" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">try {</text>
 <rect x="70" y="229" width="480" height="32" rx="6" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
 <text x="80.0" y="250" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">} catch (error) {</text>
-<rect x="70" y="263" width="480" height="32" rx="6" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
-<text x="80.0" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">} finally {</text>
-<text x="80.0" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
-<rect x="640" y="180" width="500" height="226" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="123.2" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<rect x="70" y="297" width="480" height="32" rx="6" fill="#fbeedb" stroke="#b8650a" stroke-width="2"/>
+<text x="80.0" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">} finally {</text>
+<text x="80.0" y="352" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<rect x="640" y="180" width="500" height="260" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
 <text x="660.0" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">try {</text>
 <text x="660.0" y="250" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
 <rect x="650" y="263" width="480" height="32" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
 <text x="660.0" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">catch (error) {</text>
-<text x="660.0" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
-<rect x="650" y="331" width="480" height="32" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
-<text x="660.0" y="352" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">finally {</text>
-<text x="660.0" y="386" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
-<line x1="566" y1="293.0" x2="632" y2="293" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
-<text x="48" y="456" fill="#686a61" font-size="21">try, catch and finally line up the way if and else do.</text>
+<text x="703.2" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="660.0" y="352" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<rect x="650" y="365" width="480" height="32" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="660.0" y="386" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">finally {</text>
+<text x="660.0" y="420" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<line x1="566" y1="310.0" x2="632" y2="310" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="48" y="490" fill="#686a61" font-size="21">try, catch and finally line up the way if and else do.</text>
 </svg>

@@ -33,8 +33,10 @@ Component methods keep one order:
         format_bytes,
         format_size,
         refresh: async function () {
+            // ...
         },
         format_title: function () {
+            // ...
         },
     },
 
