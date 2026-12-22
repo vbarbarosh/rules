@@ -24,7 +24,7 @@ It's just not written down.
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 299 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 300 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 
@@ -51,6 +51,7 @@ It's just not written down.
 - [drafts/imports_sorted.md](../drafts/imports_sorted.md) — the import block is a plain byte-order line sort
 - [drafts/clamp_two_bounds.md](../drafts/clamp_two_bounds.md) — in JavaScript a value between two bounds is one `clamp(min, max, value)` call, never `Math.max` and `Math.min` nested by hand
 - [drafts/one_null_operator.md](../drafts/one_null_operator.md) — one null operator to an expression, `??`, `?->` or `?.`; with more, an `if` asks once whether the value is there
+- [drafts/cleanup_in_finally.md](../drafts/cleanup_in_finally.md) — cleanup goes in `finally`, never in a `catch` that throws the same error again; what belongs to a failure alone stays in `catch`
 - [drafts/record_fields.md](../drafts/record_fields.md) — a record's fields in one order: ids, uids, the rest, dates; ids stay on the backend, the frontend gets uids
 - [drafts/new_code_placement.md](../drafts/new_code_placement.md) — new code takes its place from its surroundings; a run of `render_*` stays unbroken
 - [drafts/php_assert_methods.md](../drafts/php_assert_methods.md) — in a PHP class the `assert_*` methods stand right after the constructor

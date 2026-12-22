@@ -1196,3 +1196,13 @@ The verb already marks the function; `_from_` would mark it twice.
 A name with no verb keeps it, the result first: `json_from_user(user)`.
 `compute_*` joins NAME-18's verb-first families. Existing code is not
 rewritten for it (CORE-01).
+
+## MP-106 — Cleanup goes in finally
+
+**Scope:** FLOW-15, [cleanup goes in finally](drafts/cleanup_in_finally.md).
+**Approved:** 2026-12-22.
+
+What has to be cleaned up however the work ends is cleaned up in `finally`,
+where `.catch(ignore)` may follow it, never in a `catch` that cleans up and
+throws the same error again. It stands in the FLOW group, after FLOW-14.
+Existing code is not rewritten for it (CORE-01).
