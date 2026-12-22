@@ -33,6 +33,32 @@ fs.writeFileSync(path.join(repo, 'src', 'bad.js'), '[1].forEach(v => v);\n');
 fs.writeFileSync(path.join(repo, 'tracked.css'), STYLES_BAD);
 child_process.execFileSync('git', ['add', '-f', 'tracked.css'], {cwd: repo});
 
+// A project whose bin/ holds scripts with no extension, each by its first
+// line; every node script holds what the linter reports at its line 2.
+const FIRST_LINES_OF_NODE = {
+    'build': '#!/usr/bin/env node',
+    'release': '#!/usr/bin/env -S node --no-warnings',
+    'run': '#!/usr/bin/node',
+    'start': '#! /usr/local/bin/nodejs',
+    'watch': '#!/usr/bin/env -S NODE_ENV=test node',
+};
+const FIRST_LINES_OF_OTHERS = {
+    'configure': '#!/bin/bash',
+    'deploy': '#!/usr/bin/env python3 node',
+    'notes': 'node bin/build',
+    'serve': '#!/home/node/bin/python3',
+    'tasks': '#!/usr/bin/env node-red',
+};
+const scripts_bin = path.join(root, 'scripts', 'bin');
+fs.mkdirSync(scripts_bin, {recursive: true});
+child_process.execFileSync('git', ['init', '-q'], {cwd: path.dirname(scripts_bin)});
+for (const [name, first_line] of Object.entries({...FIRST_LINES_OF_NODE, ...FIRST_LINES_OF_OTHERS})) {
+    fs.writeFileSync(path.join(scripts_bin, name), `${first_line}\n[1].forEach(v => v);\n`);
+}
+fs.writeFileSync(path.join(scripts_bin, 'empty'), '');
+fs.mkdirSync(path.join(root, 'scripts', '.git', 'hooks'), {recursive: true});
+fs.writeFileSync(path.join(root, 'scripts', '.git', 'hooks', 'pre-commit'), '#!/usr/bin/env node\n[1].forEach(v => v);\n');
+
 test.after(function () {
     fs.rmSync(root, {recursive: true, force: true});
 });
@@ -88,6 +114,43 @@ test('a given path which git ignores fails instead of passing unchecked', functi
     assert.match(folder.stderr, /^lint: All files matched by .* are ignored/);
 });
 
+// PROJ-01 puts a project's verbs in bin/, often node scripts with no
+// extension, and the preset once took files by extension alone.
+test('a node script with no extension is found by its first line and linted', function () {
+    const result = lint_run([scripts_bin], root);
+    assert.equal(result.status, 1);
+    const files = Array.from(result.stdout.matchAll(/^\/.*\/bin\/(\S+)\n {2}2:1 {2}error {2}Use for\.\.\.of instead of forEach/gm), v => v[1]);
+    assert.deepEqual(files, Object.keys(FIRST_LINES_OF_NODE));
+    assert.match(result.stdout, /✖ 5 problems \(5 errors, 0 warnings\)/);
+});
+
+test('a given script of another language fails instead of passing unchecked', function () {
+    const result = lint_run([path.join(scripts_bin, 'configure')], root);
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /bin\/configure\n\s+0:0\s+warning\s+File ignored because no matching configuration was supplied/);
+});
+
+test('git\'s own folder is never read for scripts, wherever the repository lies', function () {
+    const result = lint_run([path.join(root, 'scripts')], path.join(root, 'other'));
+    assert.match(result.stdout, /bin\/build\n/);
+    assert.doesNotMatch(result.stdout, /pre-commit/);
+});
+
+// Opening a pipe waits for its writer, and what may not be read, or leads
+// nowhere, has no first line to tell.
+test('a pipe, a dead link and a file that may not be read do not stop the lint', {skip: process.platform === 'win32'}, function () {
+    const dir = path.join(root, 'odd');
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, 'a.js'), 'const a = 1;\n');
+    fs.writeFileSync(path.join(dir, 'secret'), '#!/usr/bin/env node\n', {mode: 0});
+    fs.symlinkSync('nowhere', path.join(dir, 'dead'));
+    fs.symlinkSync('loop', path.join(dir, 'loop'));
+    child_process.execFileSync('mkfifo', [path.join(dir, 'pipe')]);
+    const result = lint_run([dir], root, {timeout: 20000});
+    assert.equal(result.error, undefined);
+    assert.equal(result.status, 0, result.stderr);
+});
+
 test('flags and a missing path print one line of usage, not a stack', function () {
     for (const args of [[], ['--fix', 'project'], ['missing.js']]) {
         const result = lint_run(args, root);
@@ -116,7 +179,7 @@ test('a long report reaches a pipe whole', function () {
     assert.match(result.stdout.slice(-200), /\n {2}3000:1 {2}error .*\n\n✖ 3000 problems \(3000 errors, 0 warnings\)\n+$/);
 });
 
-function lint_run(args, cwd)
+function lint_run(args, cwd, options = {})
 {
-    return child_process.spawnSync(process.execPath, [lint_path, ...args], {cwd, encoding: 'utf8'});
+    return child_process.spawnSync(process.execPath, [lint_path, ...args], {cwd, encoding: 'utf8', ...options});
 }

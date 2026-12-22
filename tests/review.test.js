@@ -102,6 +102,15 @@ test('the review names the changed files ESLint did not read', function () {
     assert.match(result.stdout, /^ESLint read 1 of 2 changed files; left to the review: README\.md\.$/m);
 });
 
+test('the review reads a node script with no extension, and leaves another to the reader', function () {
+    const script = '#!/usr/bin/env node\nfunction main()\n{\n    return 1;\n}\n';
+    const dir = repository_make('scripts', {'bin/build': script, 'bin/test': '#!/bin/bash\n'}, {'bin/build': script.replace('    return', '  return'), 'bin/test': '#!/bin/bash\nls\n'});
+    const result = review([], dir);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^- bin\/build:4 .* `@stylistic\/indent`: FMT-01, FMT-10$/m);
+    assert.match(result.stdout, /^ESLint read 1 of 2 changed files; left to the review: bin\/test\.$/m);
+});
+
 function git(args, cwd = project_dir)
 {
     child_process.execFileSync('git', args, {cwd});

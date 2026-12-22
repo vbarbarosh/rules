@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const make_rules_config = require('../src/make_rules_config');
+const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const {ESLint} = require('eslint');
@@ -275,20 +276,40 @@ test('a page\'s script indented under its tag is checked from its own base inden
     assert.deepEqual(result.messages, []);
 });
 
-// The preset takes files by extension; the node scripts of bin/ have none,
-// and once had no rules at all in this repository's own lint run.
+// This repository's own lint run takes bin/ as a folder: each node script
+// in it, found by its first line, gets the rules of a .js file.
 test('every node script of bin/ is linted with the rules of a .js file', async function () {
     const repository_dir = path.join(__dirname, '..');
+    const bin_dir = path.join(repository_dir, 'bin');
     const eslint = new ESLint({cwd: repository_dir});
     const js_rules = Object.keys((await eslint.calculateConfigForFile(path.join(repository_dir, 'src', 'plugin.js'))).rules);
     const lint_script = JSON.parse(fs.readFileSync(path.join(repository_dir, 'package.json'), 'utf8')).scripts.lint.split(' ');
-    for (const name of fs.readdirSync(path.join(repository_dir, 'bin'))) {
-        const file = path.join(repository_dir, 'bin', name);
-        if (!fs.readFileSync(file, 'utf8').startsWith('#!/usr/bin/env node\n')) {
-            continue;
-        }
-        const config = await eslint.calculateConfigForFile(file);
+    assert.ok(lint_script.includes('bin'), 'npm run lint takes bin/');
+    const node_scripts = fs.readdirSync(bin_dir).filter(v => fs.readFileSync(path.join(bin_dir, v), 'utf8').startsWith('#!/usr/bin/env node\n'));
+    const results = await eslint.lintFiles(['bin']);
+    assert.deepEqual(results.map(v => path.basename(v.filePath)).sort(), node_scripts.sort());
+    for (const name of node_scripts) {
+        const config = await eslint.calculateConfigForFile(path.join(bin_dir, name));
         assert.deepEqual(Object.keys(config.rules), js_rules, `bin/${name}`);
-        assert.ok(lint_script.includes(`bin/${name}`), `bin/${name} is not in npm run lint`);
+        assert.equal(config.languageOptions.sourceType, 'commonjs', `bin/${name}`);
+    }
+});
+
+// The override LINTING.md gives a CommonJS project: bin/ whole takes its
+// scripts with an extension and without, and adds no file to the lint.
+test('a project\'s override for bin/ reaches its scripts with no extension', async function () {
+    const project_dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-override-'));
+    fs.mkdirSync(path.join(project_dir, 'bin'));
+    fs.writeFileSync(path.join(project_dir, 'bin', 'build'), '#!/usr/bin/env node\nreturn;\n');
+    fs.writeFileSync(path.join(project_dir, 'bin', 'configure'), '#!/bin/bash\n');
+    fs.writeFileSync(path.join(project_dir, 'bin', 'run.js'), 'return;\n');
+    try {
+        const overrides = [...make_rules_config(), {files: ['bin/**'], languageOptions: {sourceType: 'commonjs'}}];
+        const eslint = new ESLint({cwd: project_dir, overrideConfigFile: true, overrideConfig: overrides});
+        const results = await eslint.lintFiles(['.']);
+        assert.deepEqual(results.map(v => [path.basename(v.filePath), v.messages]), [['build', []], ['run.js', []]]);
+    }
+    finally {
+        fs.rmSync(project_dir, {recursive: true, force: true});
     }
 });

@@ -1,3 +1,4 @@
+const is_node_script = require('./helpers/is_node_script');
 const plugin = require('./plugin');
 const stylistic = require('@stylistic/eslint-plugin');
 const vue = require('eslint-plugin-vue');
@@ -20,9 +21,10 @@ function make_rules_config(options = {})
 {
     const app_prefixes = options.app_prefixes || ['app-', 'vb-', 'np-'];
     return [
-        {ignores: ['**/node_modules/**', '**/dist/**', '**/build/**', '**/vendor/**']},
+        // ESLint leaves out .git/ in its own folder alone, not in one below.
+        {ignores: ['**/.git/**', '**/node_modules/**', '**/dist/**', '**/build/**', '**/vendor/**']},
         {
-            files: ['**/*.{js,cjs,mjs,vue}'],
+            files: ['**/*.{js,cjs,mjs,vue}', is_node_script],
             plugins: {rules: plugin, '@stylistic': stylistic, vue},
             languageOptions: {ecmaVersion: 'latest', sourceType: 'module'},
             rules: {

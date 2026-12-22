@@ -98,6 +98,11 @@ as `git ls-files --others --ignored --exclude-standard` lists it. A file
 git tracks is linted even where a pattern names it, and a path outside any
 repository is linted whole.
 
+A node script with no extension, as many of `bin/` are, is found by its
+first line: with `#!/usr/bin/env node`, `#!/usr/bin/node` or the like it
+gets the rules of a `.js` file, from `lint` and from the preset alike. A
+script of another language is left alone.
+
 npx installs the package from GitHub. To try a local checkout instead, point
 npx at a tarball made with `npm pack`:
 
@@ -121,14 +126,15 @@ module.exports = make_rules_config();
 
 The factory returns a flat configuration array. JavaScript defaults to ES
 modules; `.cjs` uses CommonJS. Both import forms are supported by the sorting
-rule. For CommonJS `.js` files, append a file-specific language override:
+rule. For CommonJS files, `.js` or with no extension, append a language
+override:
 
 ```js
 const make_rules_config = require('@vbarbarosh/rules/config');
 
 module.exports = [
     ...make_rules_config(),
-    {files: ['bin/**/*.js'], languageOptions: {sourceType: 'commonjs'}},
+    {files: ['bin/**'], languageOptions: {sourceType: 'commonjs'}},
 ];
 ```
 
