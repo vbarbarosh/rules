@@ -35,7 +35,7 @@ for right away:
 ```bash
 sandbox=node_modules/electron/dist/chrome-sandbox
 wanted=`node -p "require('./package-lock.json').packages['node_modules/electron'].version"`
-installed=`node -p "require('electron/package.json').version" 2>/dev/null`
+installed=`node -p "require('electron/package.json').version" 2>/dev/null` || true
 if [ "$wanted" != "$installed" ] || [ "`stat -c %U:%a $sandbox 2>/dev/null`" != "root:4755" ]; then
     sudo -v
 fi
@@ -47,6 +47,10 @@ if [ "`stat -c %U:%a $sandbox`" != "root:4755" ]; then
     sudo -n chmod 4755 $sandbox
 fi
 ```
+
+On a fresh checkout Electron is not there yet and the probe fails. `|| true`
+lets the script go on to ask for `sudo`: in strict mode a failed assignment
+ends it at once, without a word.
 
 `npm ci` removes `node_modules`, so a script that runs it always needs `sudo`
 for the sandbox. The later calls are `sudo -n`: should the ticket be gone,

@@ -3242,7 +3242,7 @@ scriptname=&#96;basename $script&#96;</pre><button class="copy" type="button">Co
 <a class="code" href="#PROJ-17">PROJ-17</a>
 <div class="text"><p><strong>bin/configure takes sudo once, up front.</strong> <code>bin/configure</code> first works out what the run will need, predicting the state after the install. When a step will need <code>sudo</code> — an Electron <code>chrome-sandbox</code> that is missing, not <code>root:4755</code>, or about to be replaced by the install — it takes <code>sudo -v</code> up front, and the later calls are <code>sudo -n</code>, which fail at once rather than prompt.</p><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/drafts/configure.md" title="drafts/configure.md">configure.md</a><button class="copy-rule" type="button" title="Copy this rule as Markdown">Copy</button></div>
 <div class="form"><pre>sandbox=node_modules/electron/dist/chrome-sandbox
-state=&#96;stat -c %U:%a $sandbox 2&gt;/dev/null&#96;
+state=&#96;stat -c %U:%a $sandbox 2&gt;/dev/null&#96; || true
 wanted=…      # electron in package-lock.json
 installed=…   # electron in node_modules
 if &#91; "$wanted" != "$installed" ] || &#91; "$state" != "root:4755" ]; then
