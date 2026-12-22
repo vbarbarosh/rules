@@ -175,7 +175,10 @@ Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/au
   conflicting definitions, references to nothing. Run it with lean.
 - Read every hit of the lint before calling it a finding.
 - Hand over the Lean file and what lean printed.
+- If notes/ holds an earlier audit, start from its register and carry every finding
+  over: fixed, still open or withdrawn, or as it stood if outside this audit.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```

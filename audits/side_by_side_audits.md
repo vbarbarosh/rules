@@ -59,8 +59,10 @@ https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/dependency_audit.
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/security_audit.md
 https://raw.githubusercontent.com/vbarbarosh/rules/main/audits/accessibility_audit.md
 Skip an audit that does not apply, no rules to read or no pages, and say so in
-the scope. One note, one finding register for all eight.
+the scope. One note, one finding register for all eight. If notes/ holds an earlier
+audit, start from its register: each prior finding fixed, still open or withdrawn.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```

@@ -58,7 +58,10 @@ Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/au
   (1.4.10); every control reached by Tab, its focus visible (2.1.1, 2.4.7).
 - Measure, do not guess: a script in the browser, its numbers in the findings.
 - Each finding names its criterion, the page and the element.
+- If notes/ holds an earlier audit, start from its register and carry every finding
+  over: fixed, still open or withdrawn, or as it stood if outside this audit.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```

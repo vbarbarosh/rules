@@ -65,5 +65,6 @@ Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/au
   findings, file inventory.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```

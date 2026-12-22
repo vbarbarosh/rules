@@ -60,7 +60,10 @@ Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/au
 - npm ls: anything missing, extra or at another version than the lock says.
 - With another package manager, its own commands for the same four questions.
 - Hand over the upgrades in the order to take them.
+- If notes/ holds an earlier audit, start from its register and carry every finding
+  over: fixed, still open or withdrawn, or as it stood if outside this audit.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```

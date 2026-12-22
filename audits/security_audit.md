@@ -63,7 +63,10 @@ Read the guide first: https://raw.githubusercontent.com/vbarbarosh/rules/main/au
   host names.
 - Prove each finding in a scratch copy, its effect and nothing more, and say how it
   is closed at the boundary. Never write out a ready attack.
+- If notes/ holds an earlier audit, start from its register and carry every finding
+  over: fixed, still open or withdrawn, or as it stood if outside this audit.
 Write the findings into notes/audit-<YYYY-MM-DD>.md, its scope saying what ran and
 what did not, each finding with an id never reused, its file and line and its
-evidence; leave the note untracked and commit nothing.
+evidence; add to today's note if it is there, never write over it; leave the note
+untracked and commit nothing.
 ```
