@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="540" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Ids come from render_dom_id</text>
+<text x="48" y="108" fill="#686a61" font-size="22">the same name gives the same id at every call; another component gets its own</text>
+<rect x="60" y="150" width="620" height="154" rx="10" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="82" y="184" fill="#686a61" font-size="17">this component, _uid 42</text>
+<text x="82" y="228" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">&lt;app-label v-bind:for="render_dom_id('email')"&gt;</text>
+<text x="82" y="274" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">&lt;input v-bind:id="render_dom_id('email')" /&gt;</text>
+<line x1="686" y1="222" x2="792" y2="224" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="686" y1="268" x2="792" y2="246" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="800" y="191" width="340" height="88" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="970" y="230" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">'c42_email'</text>
+<text x="970" y="258" fill="#686a61" font-size="17" text-anchor="middle">one id for both calls</text>
+<rect x="60" y="328" width="620" height="112" rx="10" fill="#efece2" stroke="#a19f93" stroke-width="2"/>
+<text x="82" y="362" fill="#686a61" font-size="17">another component, _uid 43</text>
+<text x="82" y="406" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">&lt;input v-bind:id="render_dom_id('email')" /&gt;</text>
+<line x1="686" y1="384" x2="792" y2="384" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="800" y="340" width="340" height="88" rx="10" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="970" y="379" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">'c43_email'</text>
+<text x="970" y="407" fill="#686a61" font-size="17" text-anchor="middle">its own id: they never clash</text>
+<text x="48" y="496" fill="#686a61" font-size="21">Rendered from the component's _uid and the name, never a new one: so a label finds its input.</text>
+</svg>

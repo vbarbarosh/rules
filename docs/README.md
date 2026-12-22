@@ -136,7 +136,7 @@ How a program handles its errors, on a page of its own:
 ## Vue 2
 
 - [vue2/vue-formatting.md](../vue2/vue-formatting.md) — `v-on`/`v-bind` spelled out; attribute order
-- [vue2/vue-globals.md](../vue2/vue-globals.md) — `px`, `uid`, `emit_input` mixin
+- [vue2/vue-globals.md](../vue2/vue-globals.md) — `px`, `render_dom_id`, `emit_input` mixin
 - [vue2/vue-input.md](../vue2/vue-input.md) — what every input component must do
 - [vue2/vue-form.md](../vue2/vue-form.md) — composing forms
 - [vue2/vue-button.md](../vue2/vue-button.md) — one button, one class
