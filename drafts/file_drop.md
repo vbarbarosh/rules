@@ -59,14 +59,14 @@ function file_drop_bind(element, input, take)
     element.addEventListener('drop', async function (event) {
         event.preventDefault();
         element.classList.remove('is-drop-over');
-        const entries = [...event.dataTransfer.items].map(v => v.webkitGetAsEntry?.()).filter(Boolean);
+        const entries = Array.from(event.dataTransfer.items).map(v => v.webkitGetAsEntry?.()).filter(Boolean);
         const files = [];
         for (const entry of entries) {
             if (entry.isFile || input.webkitdirectory) {
                 await entry_files_read(entry, files);
             }
         }
-        take(files_as_dialog_takes(files.length ? files : [...event.dataTransfer.files], input));
+        take(files_as_dialog_takes(files.length ? files : Array.from(event.dataTransfer.files), input));
     });
 }
 

@@ -37,11 +37,11 @@
 <text x="600.0" y="433.0" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">res, rej</text>
 <text x="600.0" y="459.0" fill="#686a61" font-size="17" text-anchor="middle">Promise resolve, reject</text>
 <rect x="60" y="504" width="500" height="118" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
-<text x="80.0" y="538" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">const out = [...new Set(tags)];</text>
+<text x="80.0" y="538" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">const out = Array.from(new Set(tags));</text>
 <text x="80.0" y="566" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">return … ? tags : out;</text>
 <text x="80" y="606" fill="#b2341f" font-size="17">✗ returned on a condition: not out</text>
 <rect x="640" y="504" width="500" height="118" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
-<text x="660.0" y="538" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">const unique_tags = [...new Set(tags)];</text>
+<text x="660.0" y="538" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">const unique_tags = Array.from(new Set(tags));</text>
 <text x="660.0" y="566" fill="#191a17" font-size="16" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">return … ? tags : unique_tags;</text>
 <text x="660" y="606" fill="#1a7443" font-size="17">✓ named by what it holds</text>
 <line x1="566" y1="563.0" x2="632.0" y2="563.0" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>

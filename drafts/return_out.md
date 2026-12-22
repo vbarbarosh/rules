@@ -51,7 +51,7 @@ function returns one value or another, and each is named by what it is:
 ```js
 function tags_dedupe(tags)
 {
-    const unique_tags = [...new Set(tags)];
+    const unique_tags = Array.from(new Set(tags));
     return (unique_tags.length === tags.length) ? tags : unique_tags;
 }
 ```

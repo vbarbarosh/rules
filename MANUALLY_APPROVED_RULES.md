@@ -1206,3 +1206,13 @@ What has to be cleaned up however the work ends is cleaned up in `finally`,
 where `.catch(ignore)` may follow it, never in a `catch` that cleans up and
 throws the same error again. It stands in the FLOW group, after FLOW-14.
 Existing code is not rewritten for it (CORE-01).
+
+## MP-107 — A Set or a Map becomes an array with Array.from()
+
+**Scope:** FLOW-16, [a Set or a Map into an array](drafts/set_into_array.md).
+**Approved:** 2026-12-22.
+
+In JavaScript a `Set` or a `Map` is not spread in brackets,
+`[...some_set_var]`: the expression misleads. It becomes an array with
+`Array.from()`. It stands in the FLOW group, after FLOW-15. Existing code is
+not rewritten for it (CORE-01).

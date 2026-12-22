@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="644" viewBox="0 0 1200 644" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="644" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A Set or a Map becomes an array with Array.from()</text>
+<text x="48" y="108" fill="#686a61" font-size="22">[...items] is how an array is copied; with a Set or a Map in it, the line misleads</text>
+<ellipse cx="156" cy="222" rx="106" ry="66" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<circle cx="104" cy="212" r="21" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="104" y="218" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">a</text>
+<circle cx="154" cy="252" r="21" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="154" y="258" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">b</text>
+<circle cx="206" cy="206" r="21" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="206" y="212" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">c</text>
+<text x="156" y="320" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">some_set_var</text>
+<rect x="300" y="144" width="404" height="196" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="320" y="182" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[...some_set_var]</text>
+<text x="320" y="320" fill="#b2341f" font-size="17">✗ reads as a copy of an array</text>
+<rect x="320" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="341" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="368" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="389" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="416" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="437" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<rect x="524" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="545" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="572" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="593" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="620" y="212" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="641" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<line x1="466" y1="233" x2="516" y2="233" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="736" y="144" width="404" height="196" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="756" y="182" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Array.from(some_set_var)</text>
+<text x="756" y="320" fill="#1a7443" font-size="17">✓ an array made from something else</text>
+<path d="M772 196 V226 Q772 234 780 234 H808" fill="none" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="816" y="212" width="52" height="44" rx="6" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="842.0" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">a</text>
+<text x="842.0" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="876" y="212" width="52" height="44" rx="6" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="902.0" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">b</text>
+<text x="902.0" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="936" y="212" width="52" height="44" rx="6" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="962.0" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">c</text>
+<text x="962.0" y="278" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<rect x="76" y="390" width="80" height="52" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="116" y="422" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">x</text>
+<rect x="156" y="390" width="80" height="52" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="196" y="422" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="76" y="442" width="80" height="52" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="116" y="474" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">y</text>
+<rect x="156" y="442" width="80" height="52" fill="#fffefb" stroke="#2743b8" stroke-width="2"/>
+<text x="196" y="474" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<text x="156" y="540" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">some_map_var</text>
+<rect x="300" y="364" width="404" height="196" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="320" y="402" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[...some_map_var]</text>
+<text x="320" y="540" fill="#b2341f" font-size="17">✗ reads as a copy of an array</text>
+<rect x="320" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="341" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="368" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="389" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="416" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="437" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<rect x="524" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="545" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="572" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="593" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<rect x="620" y="432" width="42" height="42" rx="6" fill="none" stroke="#686a61" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="641" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">2</text>
+<line x1="466" y1="453" x2="516" y2="453" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="736" y="364" width="404" height="196" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="756" y="402" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">Array.from(some_map_var)</text>
+<text x="756" y="540" fill="#1a7443" font-size="17">✓ its pairs, as the Map holds them</text>
+<path d="M772 416 V446 Q772 454 780 454 H808" fill="none" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="816" y="432" width="92" height="44" rx="6" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="862.0" y="460" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">x, 1</text>
+<text x="862.0" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">0</text>
+<rect x="916" y="432" width="92" height="44" rx="6" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="962.0" y="460" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">y, 2</text>
+<text x="962.0" y="498" fill="#686a61" font-size="15" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">1</text>
+<text x="48" y="612" fill="#686a61" font-size="21">Brackets with a spread stay for arrays: a copy, [...items], or a join, [...items, item].</text>
+</svg>

@@ -19,11 +19,11 @@ holds.
 
 ```js
 // ✗ out returned on a condition
-const out = [...new Set(tags)];
+const out = Array.from(new Set(tags));
 return (out.length === tags.length) ? tags : out;
 
 // ✓ named by what it is
-const unique_tags = [...new Set(tags)];
+const unique_tags = Array.from(new Set(tags));
 return (unique_tags.length === tags.length) ? tags : unique_tags;
 ```
 
