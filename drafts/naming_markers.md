@@ -26,6 +26,7 @@ const users_by_role = users_group_by_role(users);
 | `format_`      | function | strictly returns text for human display             | `format_bytes(n)`             |
 | `render_`      | function | constructs asset content from state           | `$theme->render_css()`  |
 | `export_`      | function | produces downloadable artifact; may be async | `export_zip()`                |
+| `compute_`     | function | works a value out of its arguments           | `compute_overbloat(items)`    |
 
 Rulings:
 
@@ -40,6 +41,10 @@ Rulings:
 - Standalone conversions prefer `_from_` (variable and function share
   their first word: `const json = json_from_tree(tree)`); `_to_` for
   method position, where the source is the receiver.
+- A name that starts with its verb takes no `_from_` (MP-105):
+  `compute_overbloat(items)`, never `compute_overbloat_from_items(items)`.
+  The verb already marks the function, and the argument names the source;
+  `_from_` stays where there is no verb, `json_from_user(user)`.
 - `is_` is not a function's privilege (author, 2026-10-08): `is_ancestor(a, b)`
   is a predicate, `is_open` a stored boolean, and both read well; a plain
   `open` or `ready` is as good where it is clearer. When a check must read

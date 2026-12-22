@@ -1167,3 +1167,16 @@ exception, since nobody knows what it holds. The `message` of a
 `UserFriendlyError` and a `user_friendly_status` are meant to reach the
 person, so nothing secret goes into them. Existing code is not rewritten
 for it (CORE-01).
+
+## MP-105 — A verb-first name takes no _from_; compute_ joins the families
+
+**Scope:** NAME-18, NAME-19, [naming markers](drafts/naming_markers.md),
+[formatting](FORMATTING.md).
+**Approved:** 2026-12-22.
+
+A name that starts with a verb, then a noun, stops there:
+`compute_overbloat(items)`, never `compute_overbloat_from_items(items)`.
+The verb already marks the function; `_from_` would mark it twice.
+A name with no verb keeps it, the result first: `json_from_user(user)`.
+`compute_*` joins NAME-18's verb-first families. Existing code is not
+rewritten for it (CORE-01).
