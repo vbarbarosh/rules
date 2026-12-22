@@ -30,7 +30,14 @@ project, so all JavaScript code follows the same conventions.
 
       // GOOD
       params.update = params.update || function () {};
+      ```
+    * An empty function is never given to `.catch()`, not even with a comment in it: a failure thrown away on purpose is written `promise.catch(ignore)`, with `ignore` of `@vbarbarosh/node-helpers/src/ignore`, whose name says that it is meant:
+      ```js
+      // BAD
       promise.catch(() => {});
+
+      // GOOD
+      promise.catch(ignore);
       ```
     * Do **not** use arrow functions for non-trivial logic
     * Arrow functions allowed **only** for tiny callbacks (`v => v.uid`)

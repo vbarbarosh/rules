@@ -69,7 +69,8 @@ keeps its own credit under References as well.
   [UserFriendlyError](https://github.com/vbarbarosh/node-helpers/blob/main/src/errors/UserFriendlyError.js)
   is the one error whose message is returned ([Errors](errors.md),
   ERR-02); `cli` runs an executable (FILE-04), `clamp` holds a value
-  between two bounds (FLOW-13).
+  between two bounds (FLOW-13), `ignore` throws a failure away on purpose
+  (FMT-32).
 
 ## Pictures and code taken from elsewhere
 

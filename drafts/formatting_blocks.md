@@ -61,8 +61,11 @@ function demo()
 
     // arrow with a block body does not exist — it becomes function (...) {}
     // with optional _this inside; an empty one is a no-op, as ignore is
-    promise.catch(() => {});
-    promise.catch(function () {});
+    server.on('close', () => {});
+    server.on('close', function () {});
+
+    // a failure thrown away on purpose: ignore, never an empty function
+    promise.catch(ignore);
 
     // if / else if / else
     if (a) {

@@ -535,6 +535,12 @@ An empty function expression, `function () {}`, and an empty arrow,
 `() => {}`, are a no-op, as `ignore` is, and stay on one line. Splitting the
 braces over two lines is wrong. The arrow is allowed, not required.
 
+**Narrowed:** 2026-12-22: neither is given to `.catch()`, not even with a
+comment in it. A failure thrown away on purpose is `promise.catch(ignore)`,
+with `ignore` of `@vbarbarosh/node-helpers`, whose name says that it is
+meant. A `catch {}` block (FLOW-08) and an empty function given to anything
+else, a listener or a default, stay as they are.
+
 ## MP-47 — out only for `return out;`; generic names have one meaning
 
 **Scope:** VAR-02, VAR-13, VAR-18, [return values](drafts/return_out.md),
