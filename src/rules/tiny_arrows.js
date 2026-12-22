@@ -1,9 +1,15 @@
+const is_catch_noop = require('../helpers/is_catch_noop');
 const is_error_callback = require('../helpers/is_error_callback');
 
 function tiny_arrows(context)
 {
     return {
         ArrowFunctionExpression: function (node) {
+            // An empty arrow given to .catch() is reported by catch-ignore:
+            // `ignore` takes its place, not another function.
+            if (is_catch_noop(node)) {
+                return;
+            }
             if (is_options_method(node)) {
                 context.report({node, messageId: 'method'});
                 return;

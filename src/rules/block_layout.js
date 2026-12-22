@@ -1,3 +1,5 @@
+const is_catch_noop = require('../helpers/is_catch_noop');
+
 function block_layout(context)
 {
     const source = context.sourceCode;
@@ -20,6 +22,11 @@ function block_layout(context)
         // An arrow's {} body is reported by tiny-arrows; laying it out would
         // "fix" it into another arrow that should not exist.
         if (node.parent?.type === 'ArrowFunctionExpression') {
+            return;
+        }
+        // Nor is an empty function given to .catch() laid out: catch-ignore
+        // reports it, and `ignore` takes its place.
+        if (is_catch_noop(node.parent)) {
             return;
         }
         const open = source.getFirstToken(node);

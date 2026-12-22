@@ -1,4 +1,5 @@
 const block_layout = require('./rules/block_layout');
+const catch_ignore = require('./rules/catch_ignore');
 const error_name = require('./rules/error_name');
 const imports_sorted = require('./rules/imports_sorted');
 const name_grammar = require('./rules/name_grammar');
@@ -20,6 +21,7 @@ const plugin = {
     processors: {pages: page_processor, styles: style_processor},
     rules: {
         'block-layout': block_layout,
+        'catch-ignore': catch_ignore,
         'error-name': error_name,
         'imports-sorted': imports_sorted,
         'name-grammar': name_grammar,

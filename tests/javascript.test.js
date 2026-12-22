@@ -49,10 +49,12 @@ tester.run('block-layout', plugin.rules['block-layout'], {
         'try {\n    a();\n}\ncatch (error) {\n}\nfinally {\n    b();\n}',
         'items.map(function (item) {\n    return item;\n});',
         'items.map(v => { return v; });',
-        'promise.catch(function () {});',
         'const update = params.update || function () {};',
         'emitter.on(\'end\', function (event) {});',
-        'promise.catch(function () {\n    // ignore\n});',
+        'emitter.on(\'end\', function () {\n    // ignore\n});',
+        // Given to .catch() it is reported by catch-ignore, however it is laid out.
+        'promise.catch(function () {/* ignore */});',
+        'promise.catch(function () {\n});',
         'class Stream\n{\n    close() {\n    }\n}',
         'const options = {close() {\n}};',
     ],
@@ -62,7 +64,8 @@ tester.run('block-layout', plugin.rules['block-layout'], {
         {code: 'if (a) {\n    b();\n} else {\n    c();\n}', output: 'if (a) {\n    b();\n}\nelse {\n    c();\n}', errors: [{messageId: 'newline'}]},
         {code: 'function main()\n{}', output: 'function main()\n{\n}', errors: [{messageId: 'newline'}]},
         {code: 'params.update = params.update || function () {\n};', output: 'params.update = params.update || function () {};', errors: [{messageId: 'noop'}]},
-        {code: 'promise.catch(function () {\n\n});', output: 'promise.catch(function () {});', errors: [{messageId: 'noop'}]},
+        {code: 'emitter.on(\'end\', function () {\n\n});', output: 'emitter.on(\'end\', function () {});', errors: [{messageId: 'noop'}]},
+        {code: 'emitter.on(\'end\', function () {/* ignore */});', errors: [{messageId: 'newline'}]},
         {code: 'const options = {update: function () {\n}};', output: 'const options = {update: function () {}};', errors: [{messageId: 'noop'}]},
     ],
 });
@@ -95,8 +98,12 @@ tester.run('tiny-arrows', plugin.rules['tiny-arrows'], {
         'const options = {[section]: {px: v => v}};',
         'const options = {[`methods${suffix}`]: {px: v => v}};',
         'const options = {methods: {settings: {default: () => []}}};',
-        'promise.catch(() => {});',
+        "emitter.on('end', () => {});",
         'const handlers = {end: () => {}};',
+        // Given to .catch() it is reported by catch-ignore, however it is written.
+        'promise.catch(() => {/* ignore */});',
+        'promise.catch(() => {\n});',
+        'promise.catch(e => {});',
     ],
     invalid: [
         {code: "Vue.mixin({methods: {px: v => v ? `${v}px` : '0'}});", errors: [{messageId: 'method'}]},
@@ -106,8 +113,8 @@ tester.run('tiny-arrows', plugin.rules['tiny-arrows'], {
         {code: 'const options = {methods: {status: () => { return "Ready"; }}};', errors: [{messageId: 'method'}]},
         {code: 'const options = {methods: {status: async () => "Ready"}};', errors: [{messageId: 'method'}]},
         {code: 'items.map(v => { return v; });', errors: [{messageId: 'block'}]},
-        {code: 'promise.catch(() => {\n    // ignore\n});', errors: [{messageId: 'block'}]},
-        {code: 'promise.catch(() => {\n});', errors: [{messageId: 'tiny'}]},
+        {code: "emitter.on('end', () => {\n    // ignore\n});", errors: [{messageId: 'block'}]},
+        {code: "emitter.on('end', () => {\n});", errors: [{messageId: 'tiny'}]},
         {code: 'const update = () => {};', errors: [{messageId: 'tiny'}]},
         {code: 'const options = {methods: {close: () => {}}};', errors: [{messageId: 'method'}]},
         {code: 'items.map(v =>\n    v.uid);', errors: [{messageId: 'tiny'}]},
@@ -167,6 +174,38 @@ tester.run('error-name', plugin.rules['error-name'], {
         {code: 'try {} catch (error) { promise.catch(function (error2) {}); }', errors: [{messageId: 'name', data: {name: 'error'}}]},
         {code: 'promise.catch(e => retry(e).catch(ee => report(ee)));', errors: [{messageId: 'name', data: {name: 'e'}}]},
     ],
+});
+
+tester.run('catch-ignore', plugin.rules['catch-ignore'], {
+    valid: [
+        'promise.catch(ignore);',
+        'promise.catch(e => report(e));',
+        'promise.catch(() => null);',
+        'promise.catch(function (error) { report(error); });',
+        // A catch block that ignores its error is FLOW-08's.
+        'try { run(); } catch {}',
+        // An empty function given to anything else is a no-op (FMT-32).
+        "server.on('error', () => {});",
+        'promise.then(null, () => {});',
+        'promise.catch(report, () => {});',
+        'promise.catch({fallback: () => {}});',
+        'promise.catch(report || function () {});',
+        'const update = params.update || function () {};',
+    ],
+    invalid: [
+        'promise.catch(() => {});',
+        'promise.catch(function () {});',
+        'promise.catch(() => {/* ignore */});',
+        'promise.catch(function () {/* ignore */});',
+        'promise.catch(function () {\n    // ignore\n});',
+        'promise.catch(e => {});',
+        'promise.catch(function (error) {});',
+        'promise.catch(async () => {});',
+        'promise.catch(function ignore() {});',
+        "promise['catch'](() => {});",
+        'promise?.catch?.(() => {});',
+        'promise.then(v => run(v)).catch(() => {});',
+    ].map(v => ({code: v, errors: [{messageId: 'ignore'}]})),
 });
 
 tester.run('return-out', plugin.rules['return-out'], {

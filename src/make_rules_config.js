@@ -33,6 +33,7 @@ function make_rules_config(options = {})
                 'rules/block-layout': 'error',
                 'rules/tiny-arrows': 'error',
                 'rules/error-name': 'error',
+                'rules/catch-ignore': 'error',
                 'rules/return-out': 'error',
                 'rules/operator-spacing': 'error',
                 'rules/vocabulary': 'error',
