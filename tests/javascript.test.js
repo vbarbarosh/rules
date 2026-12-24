@@ -221,6 +221,9 @@ tester.run('return-out', plugin.rules['return-out'], {
         'function f(rows) { const out = []; if (!rows) { return out; } out.push(1); return out; }',
         'const out = []; function f() { return out.length; }',
         'function f(tags) { const unique_tags = [...new Set(tags)]; return (unique_tags.length === tags.length) ? tags : unique_tags; }',
+        // What a nested function returns, a getter's or a callback's, is its own.
+        'function f(response) { const out = {page: response.page, get has_prev() { return out.page > 1; }}; return out; }',
+        'function f(rows) { const out = []; each(rows, function (row) { return out.push(row); }); return out; }',
     ],
     invalid: [
         {code: 'function f() { const items = []; items.push(1); return items; }', errors: [{messageId: 'name'}]},
@@ -234,6 +237,8 @@ tester.run('return-out', plugin.rules['return-out'], {
         {code: 'function f(config) { const out = stringify(config); return (out === input) ? input : out; }', errors: [{messageId: 'shape'}]},
         {code: 'function f(rows) { const out = []; out.push(1); send(out); }', errors: [{messageId: 'unreturned'}]},
         {code: 'function f(rows) { const out = []; out.push(1); return {out}; }', errors: [{messageId: 'shape'}]},
+        {code: 'function f() { const out = []; out.push(1); return {get items() { return out; }}; }', errors: [{messageId: 'unreturned'}]},
+        {code: 'function f() { const out = {page: 1, get has_prev() { return out.page > 1; }}; return freeze(out); }', errors: [{messageId: 'shape', column: 80}]},
     ],
 });
 

@@ -68,18 +68,20 @@ function return_out(context)
     };
 }
 
-// The return statement of fn that holds this identifier, if any.
+// The return statement of fn that holds this identifier, if any. One in a
+// function nested in fn, a getter's or a callback's, is that function's own.
 function return_of(identifier, fn)
 {
+    let out = null;
     for (let node = identifier.parent; node && (node !== fn); node = node.parent) {
-        if (node.type === 'ReturnStatement') {
-            return node;
-        }
         if (/Function/.test(node.type)) {
             return null;
         }
+        if (node.type === 'ReturnStatement') {
+            out = node;
+        }
     }
-    return null;
+    return out;
 }
 
 module.exports = {
