@@ -100,6 +100,18 @@ flag. The narrower `--allow-git=root` stops npm 11.9 to 11.12 with the same
 error. The flag stands before the package's name; what follows the name goes
 to `lint`.
 
+The command above takes the linter as it stands on GitHub that day. A project
+that keeps to one commit of it names the commit's archive instead:
+
+```sh
+npx --allow-remote=all https://github.com/vbarbarosh/rules/archive/<commit>.tar.gz resources/
+```
+
+`--allow-remote=all` does for an address what `--allow-git=all` does for git:
+without it npm 12 stops with `EALLOWREMOTE`. `vbarbarosh/rules#<commit>` is
+shorter, but npm 10, which comes with Node 22, stops on a full commit there:
+"GitFetcher requires an Arborist constructor to pack a tarball".
+
 What git ignores is not linted. In each target's repository, whatever its
 `.gitignore` files at any depth, `.git/info/exclude` and the global
 excludes file keep out of git (a downloaded SDK, build output) is skipped,
