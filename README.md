@@ -17,7 +17,7 @@ Rules for naming, formatting, project layout and UI, so all code reads the same 
 Lint a folder with the rulebook's ESLint preset:
 
 ```
-npx vbarbarosh/rules src
+npx --allow-git=all vbarbarosh/rules src
 ```
 
 ## Documentation

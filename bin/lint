@@ -9,7 +9,7 @@ const make_rules_config = require('../src/make_rules_config');
 const path = require('node:path');
 
 const USAGE = [
-    'usage: [PREFIXES=vb-,app-] npx vbarbarosh/rules <path>...',
+    'usage: [PREFIXES=vb-,app-] npx --allow-git=all vbarbarosh/rules <path>...',
     '       [PREFIXES=vb-,app-] lint <path>...',
 ].join('\n');
 
@@ -156,8 +156,8 @@ async function targets_lint(eslint, targets)
         return await eslint.lintFiles(targets);
     }
     catch (error) {
-        // A path that does not exist is a bad argument, often a word
-        // taken for a command (`npx vbarbarosh/rules lint .`).
+        // A path that does not exist is a bad argument, often a word taken
+        // for a command (`npx --allow-git=all vbarbarosh/rules lint .`).
         if (error.messageTemplate === 'file-not-found') {
             throw new ExitCodeError(1, `lint: ${error.message}\n${USAGE}`);
         }

@@ -85,13 +85,20 @@ error is reported, or when a path it was given is not checked — ignored by
 the preset or by git, or matched by no configuration:
 
 ```sh
-PREFIXES=vb- npx vbarbarosh/rules resources/
+PREFIXES=vb- npx --allow-git=all vbarbarosh/rules resources/
 ```
 
 `PREFIXES` is a comma- or space-separated list that replaces the default
 `app_prefixes`. The first prefix also names the transition mixin, so
 `PREFIXES=vb-` expects `@include vb-transition(...)`. Paths may lie outside
 the working directory. `lint` takes no options; there is no `--fix`.
+
+npx installs the package from GitHub, which takes `--allow-git=all`: without
+it npm 12 fetches nothing from git and stops with `EALLOWGIT`. The same
+command runs on npm 10 and 11, some of which warn that they do not know the
+flag. The narrower `--allow-git=root` stops npm 11.9 to 11.12 with the same
+error. The flag stands before the package's name; what follows the name goes
+to `lint`.
 
 What git ignores is not linted. In each target's repository, whatever its
 `.gitignore` files at any depth, `.git/info/exclude` and the global
@@ -105,8 +112,8 @@ first line: with `#!/usr/bin/env node`, `#!/usr/bin/node` or the like it
 gets the rules of a `.js` file, from `lint` and from the preset alike. A
 script of another language is left alone.
 
-npx installs the package from GitHub. To try a local checkout instead, point
-npx at a tarball made with `npm pack`:
+To try a local checkout instead of GitHub's, point npx at a tarball made with
+`npm pack`, which needs no flag:
 
 ```sh
 PREFIXES=vb- npx --package=/path/to/vbarbarosh-rules-0.1.0.tgz lint resources/

@@ -5,6 +5,6 @@
 <text x="48" y="108" fill="#92958c" font-size="22">install and run, nothing more</text>
 <text x="60" y="178" fill="#d3d1c9" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">## Quick start</text>
 <rect x="60" y="200" width="1080" height="52.8" rx="10" fill="#0b0c0e" stroke="#2c3035" stroke-width="2"/>
-<text x="80.0" y="237.4" fill="#d3d1c9" font-size="22" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">npx vbarbarosh/rules src</text>
+<text x="80.0" y="237.4" fill="#d3d1c9" font-size="22" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">npx --allow-git=all vbarbarosh/rules src</text>
 <text x="48" y="380" fill="#92958c" font-size="21">A reader copies a few lines and sees the project run.</text>
 </svg>

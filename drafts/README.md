@@ -69,7 +69,7 @@ always there.
 6. **Quick start.** How to install and run it, in a few lines.
 
    ```
-   npx vbarbarosh/rules src
+   npx --allow-git=all vbarbarosh/rules src
    ```
 
 7. **Documentation.** A `## Documentation` section. Its first line is the

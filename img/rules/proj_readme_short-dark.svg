@@ -13,6 +13,6 @@
 <rect x="640" y="290" width="500" height="120" rx="12" fill="#212428" stroke="#2c3035" stroke-width="2"/>
 <text x="664" y="330" fill="#d3d1c9" font-size="20" font-weight="700">rules</text>
 <text x="664" y="362" fill="#92958c" font-size="17">Rules for naming, formatting, layout and UI.</text>
-<text x="664" y="392" fill="#d3d1c9" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">npx vbarbarosh/rules src</text>
+<text x="664" y="392" fill="#d3d1c9" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">npx --allow-git=all vbarbarosh/rules src</text>
 <text x="48" y="470" fill="#92958c" font-size="21">The rest goes to docs/, linked from the README.</text>
 </svg>
