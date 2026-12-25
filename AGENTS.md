@@ -19,6 +19,10 @@ GIT-01 to GIT-05 in [the index](docs/rules.md), from
   ordinary sentences. Every line of it wraps at 72 characters; a path, a
   URL or a command longer than that keeps a line of its own, whole.
 - Before committing, count: no line of the message is over 72.
+- A change noticed by whoever reads the rules or runs the linter adds its
+  line to [CHANGELOG.md](CHANGELOG.md), under `## Unreleased`, in the same
+  commit (GIT-06). A version bump puts the version and the date over the
+  lines (REL-07).
 
 ```
 docs: the agents page has a picture for each guide

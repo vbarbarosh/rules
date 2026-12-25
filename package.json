@@ -16,6 +16,7 @@
     "src",
     "glossaries/vocabulary.md",
     "LINTING.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "license": "MIT",

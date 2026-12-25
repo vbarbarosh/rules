@@ -1,0 +1,38 @@
+# Changelog
+
+## Unreleased
+
+- npm 12 needs `npx --allow-git=all vbarbarosh/rules src`; a named commit runs from its archive ([LINTING.md](LINTING.md))
+- New check, `vocabulary`: a word not used in names, `process()`, `err`
+- New check, `name-grammar`: a data name called as a function, `users_by_uid()`
+- New check, `catch-ignore`: an empty function given to `.catch()`; write `.catch(ignore)`
+- A stylesheet that does not parse is an error; it used to pass
+- Node scripts with no extension are read, those in `bin/` among them
+- `return-out` no longer counts what a nested function returns
+- A long report is no longer cut in a pipe
+- A path that does not exist prints the usage
+- `bin/review`, in a checkout, prints what the linter finds in a diff and the rules of its files; `bin/rules-for`, the rules of a file
+- `docs/rules.jsonld`: the rules as a graph, for programs
+- VUE-02: a component's ids come from `render_dom_id()`, no longer from `uid()`
+- VUE-10: a form's cancel button takes `type="button"`; with no type it submits
+- FMT-31: a string is written whole; a template literal only where a value has to go in
+- PROJ-22: the cover image always comes light and dark
+- UIM-01: a control the reader presses stays in its place too
+- New rule, FN-17: an `assert_*` function states what is expected, or throws
+- New rules, VAR-20 and VAR-21: a PHP reference ends in `_ref` and is unset right after its last use
+- New rule, FLOW-14: one null operator to an expression; more is an `if`
+- New rule, FLOW-15: cleanup goes in `finally`
+- New rule, FLOW-16: a Set or a Map becomes an array with `Array.from()`
+- New rule, FMT-38: a comment under a statement gets a blank line above it
+- New rule, NAME-19: a verb-first name takes no `_from_`, `compute_overbloat(items)`
+- New rule, PROJ-31: a favicon in the standard sizes
+- New rules, ERR-01 to ERR-04, on a page of their own: [how a program handles its errors](docs/errors.md)
+- New rules, REL-07 and GIT-06: a project with releases keeps a changelog, its line written with the change
+- New guides for agents: review before the commit, keep the changelog
+- New pages: [audits](audits/README.md), [ontologies](ontologies/README.md), [resources](docs/RESOURCES.md)
+- New diagrams: wireflow, status cards, status grid
+- New glossary terms: audit, and the faults it finds in rules
+
+## 0.1.42 · 2026/11/15
+
+- This file starts here; what came before is in `git log`

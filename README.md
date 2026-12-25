@@ -37,6 +37,7 @@ Full documentation: **[vbarbarosh.github.io/rules/docs/rules.html](https://vbarb
 * [Ontologies](https://vbarbarosh.github.io/rules/docs/ontologies.html) — taxonomy, ontology and knowledge graph, each shown on the rulebook itself, and what sets them apart · [as Markdown](ontologies/)
 * [Audits](https://vbarbarosh.github.io/rules/docs/audits.html) — how a project is audited: the whole repository, the rules against each other and proved in Lean, its text for clarity and for overbloat, its dependencies, its security and its accessibility · [as Markdown](audits/)
 * [Resources](docs/RESOURCES.md) — the talks, guides, tools and code the rules came from
+* [Changelog](CHANGELOG.md) — what changed for whoever reads the rules or runs the linter
 
 ## License
 
