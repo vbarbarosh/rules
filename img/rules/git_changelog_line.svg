@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="490" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A change users notice brings its changelog line</text>
+<text x="48" y="108" fill="#686a61" font-size="22">in the same commit, written by whoever makes the change, an agent too</text>
+<text x="60" y="168" fill="#b2341f" font-size="18" font-weight="700">✗ left for the release</text>
+<rect x="60" y="180" width="500" height="222" rx="10" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="80" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">export: columns sorted by their index</text>
+<text x="80" y="250" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">tests: the slide check waits a frame</text>
+<text x="80" y="284" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">ui: the header holds the theme switch</text>
+<text x="80" y="318" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">deps: every library at its latest</text>
+<text x="80" y="376" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">release: v1.5.0</text>
+<text x="540" y="376" fill="#b2341f" font-size="17" font-style="italic" text-anchor="end">which did users notice?</text>
+<line x1="566" y1="291" x2="632" y2="291" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="640" y="168" fill="#1a7443" font-size="18" font-weight="700">✓ with the change</text>
+<rect x="640" y="180" width="500" height="222" rx="10" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="660" y="216" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">export: columns sorted by their index</text>
+<text x="660" y="266" fill="#686a61" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">src/export/table_rows.js</text>
+<text x="660" y="304" fill="#686a61" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">CHANGELOG.md</text>
+<rect x="650" y="324" width="480" height="60" rx="6" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="660" y="360" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#1a7443" font-weight="700">+</tspan>- Export keeps the order of the columns</text>
+<text x="48" y="452" fill="#686a61" font-size="21">A refactoring, a test or a build change brings none: users see nothing of it.</text>
+</svg>

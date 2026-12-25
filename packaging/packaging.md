@@ -20,8 +20,8 @@ Vue, VueRouter, Vuex, jQuery, Bootstrap, Axios, Cuid and Jsondiffpatch
 among others, uses `dist` directory to distribute their prebuild
 packages. This project can do the same. Here is a workflow:
 
-1. Ensure that there are no changes
-2. Increase a version
+1. Ensure that there are no changes, and that `CHANGELOG.md` has new lines
+2. Increase a version, and put it over them
 3. Update `dist` directory
 4. Make a commit
 5. Create a tag
@@ -29,17 +29,22 @@ packages. This project can do the same. Here is a workflow:
 ```
 # Ensure that there are no changes
 test -z "$(git status --porcelain)"
+# Ensure that the changelog has a line about this release
+test -n "$(sed -n '/^## Unreleased$/,/^## [0-9]/{/^- /p}' CHANGELOG.md)"
 # Increase a version without commiting it and making a tag
 npm version $1 --no-git-tag-version
+version=$(node -p 'require("./package.json").version')
+# Put the version and the date over the new lines
+sed -i "s,^## Unreleased$,&\n\n## $version · $(date +%Y/%m/%d)," CHANGELOG.md
 # Rebuild dist
 rm -rf build
 npm run build
 rm -rf dist
 cp -r build dist
-git add package.json package-lock.json dist
-git commit -m "release: v$(node -e 'console.log(require("./package.json").version)')"
+git add package.json package-lock.json CHANGELOG.md dist
+git commit -m "release: v$version"
 # Create a tag
-git tag v$(node -e 'console.log(require("./package.json").version)')
+git tag "v$version"
 ```
 
 For simplicity here is `bin/release major|minor|patch` script which
@@ -78,16 +83,25 @@ will do all of this. Feel free to use and tweak it:
         exit 1
     fi
 
+    # Ensure that the changelog has a line about this release
+    if [ -z "$(sed -n '/^## Unreleased$/,/^## [0-9]/{/^- /p}' CHANGELOG.md)" ]; then
+        echo release: CHANGELOG.md has no line under Unreleased >&2
+        exit 1
+    fi
+
     # Increase a version without commiting it and making a tag
     npm version $1 --no-git-tag-version
+    version=$(node -p 'require("./package.json").version')
+    # Put the version and the date over the new lines
+    sed -i "s,^## Unreleased$,&\n\n## $version · $(date +%Y/%m/%d)," CHANGELOG.md
     # Rebuild dist
     rm -rf build
     npm run build
     rm -rf dist
     cp -r build dist
-    git add package.json package-lock.json dist
-    git commit -m "release: v$(node -e 'console.log(require("./package.json").version)')"
+    git add package.json package-lock.json CHANGELOG.md dist
+    git commit -m "release: v$version"
     # Create a tag
-    git tag v$(node -e 'console.log(require("./package.json").version)')
+    git tag "v$version"
 
     EXIT_MESSAGE="${GREEN}bin/release succeeded${RESET}"

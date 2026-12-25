@@ -11,3 +11,4 @@ from the rules, which say how the code looks.
 - [data_as_a_picture.md](data_as_a_picture.md) — a reply that carries data shows it as a picture: ask what the data answers, take the kind of diagram the chooser gives, draw it as its page says, check it; no shape, no picture
 - [fixing.md](fixing.md) — a failure is made to happen on demand before a line of fix is written; the change goes to the cause, not to where it hurts; muting the report or loosening the test fixes nothing
 - [review_before_commit.md](review_before_commit.md) — before every commit the diff is read against the rules of its files, `bin/review` printing them; every finding is named by its rule's code and fixed
+- [keep_the_changelog.md](keep_the_changelog.md) — a change its users notice brings its line in `CHANGELOG.md`, in the same commit and in their words; nobody has to ask, and the release finds it written

@@ -125,6 +125,8 @@ A unit test sits next to the file it tests:
 ## Documentation
 
 - `README.md` stays short: what the project is and how to start it.
+- `CHANGELOG.md`, in a project with releases, tells its users what changed,
+  a line per change (REL-07, [changelog.md](changelog.md)).
 - `docs/` holds the official documentation.
 - `notes/` holds working notes: hints and findings made during development.
 - `img/` holds static images, mostly for `README.md`.

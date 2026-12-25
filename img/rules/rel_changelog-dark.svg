@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="560" fill="#16181b"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">A project with releases keeps a CHANGELOG.md</text>
+<text x="48" y="108" fill="#92958c" font-size="22">a line per change its users notice, the newest version on top</text>
+<text x="60" y="166" fill="#d3d1c9" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">CHANGELOG.md</text>
+<rect x="60" y="182" width="620" height="118" rx="10" fill="#1b2346" stroke="#9db2ff" stroke-width="2"/>
+<text x="84" y="216" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">## Unreleased</text>
+<text x="84" y="250" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">- Dark theme, switched in the header</text>
+<text x="84" y="280" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">- Export keeps the order of the columns</text>
+<text x="724" y="230" fill="#d3d1c9" font-size="21" font-weight="700">new lines gather here</text>
+<text x="724" y="260" fill="#92958c" font-size="18">each written with its change,</text>
+<text x="724" y="286" fill="#92958c" font-size="18">in the same commit</text>
+<line x1="120" y1="306" x2="120" y2="354" stroke="#9db2ff" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="144" y="338" fill="#9db2ff" font-size="18"><tspan font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">bin/release</tspan> puts the version and the date over them</text>
+<rect x="60" y="362" width="620" height="118" rx="10" fill="#16301f" stroke="#72d39c" stroke-width="2"/>
+<text x="84" y="396" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">## 1.4.0 · 2026/12/25</text>
+<text x="84" y="430" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">- Node 20 no longer works: use Node 22</text>
+<text x="84" y="460" fill="#d3d1c9" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">- Upload takes several files at once</text>
+<text x="724" y="410" fill="#d3d1c9" font-size="21" font-weight="700">what 1.4.0 brought</text>
+<text x="724" y="440" fill="#92958c" font-size="18">what no longer works goes first,</text>
+<text x="724" y="466" fill="#92958c" font-size="18">with what to do instead</text>
+<text x="48" y="530" fill="#92958c" font-size="21">Read before an update: what is new, what broke, what to do about it.</text>
+</svg>

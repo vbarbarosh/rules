@@ -1227,3 +1227,16 @@ it. A comment that opens its block, or goes on from another comment, gets
 none. That blank line is allowed besides a phase change (FMT-16), as the
 one of FMT-33 is. The linter checks it on new lines alone. Existing code is
 not rewritten for it (CORE-01).
+
+## MP-109 — A project with releases keeps a changelog, and the agent maintains it
+
+**Scope:** REL-07, GIT-06, REL-02, PROJ-14, [changelog](drafts/changelog.md),
+[Keep the changelog](agents/keep_the_changelog.md),
+[packaging](packaging/packaging.md).
+**Approved:** 2026-12-25.
+
+A project with releases keeps `CHANGELOG.md`: one line per change its users
+notice, written in that change's commit, and the agent maintains it.
+`bin/release` puts the version over the lines. The file's rule stands in the
+REL group, after REL-06; the commit's in the GIT group, after GIT-05. An
+existing project is given its file as work of its own (CORE-01).

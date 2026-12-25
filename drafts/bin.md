@@ -64,10 +64,10 @@ Rebuilds on every change. In a node.js project it wraps `npm run watch`.
 ## bin/release
 
 Releases a new version, in one command: `bin/release major|minor|patch`
-(REL-04). It makes sure there are no changes, bumps the version, runs the
-one build and copies `build/` into `dist/`, then commits and tags
-(REL-02, PROJ-04). The steps are in
-[packaging.md](../packaging/packaging.md).
+(REL-04). It makes sure there are no changes, bumps the version and puts it
+over the new lines of `CHANGELOG.md` (REL-07), runs the one build and copies
+`build/` into `dist/`, then commits and tags (REL-02, PROJ-04). The steps
+are in [packaging.md](../packaging/packaging.md).
 
 ## bin/self-check
 

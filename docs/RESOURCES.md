@@ -24,6 +24,10 @@ keeps its own credit under References as well.
   a Spring guide: a service that answers `GET /greeting` with JSON.
 - [Code Guide](https://codeguide.co/), by Mark Otto: standards for HTML and
   CSS, attribute and property order, class names and selectors.
+- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), by Olivier Lacan:
+  a changelog is for people, not a dump of the git log. The `Unreleased`
+  section on top came here from it
+  ([drafts/changelog.md](../drafts/changelog.md)).
 - [Code Review Emoji Guide](https://github.com/erikthedeveloper/code-review-emoji-guide),
   by erikthedeveloper: an emoji that says what a review comment means.
 

@@ -73,10 +73,10 @@ test('rules-for gives a style file its groups, each rule with its check', functi
     assert.doesNotMatch(result.stdout, /^## (NAME|GIT|VUE):/m);
 });
 
-test('rules-for gives a commit message the five GIT rules alone', function () {
+test('rules-for gives a commit message the six GIT rules alone', function () {
     const result = rules_for(['.git/COMMIT_EDITMSG']);
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual([...result.stdout.matchAll(/^### ([A-Z]+-\d+)/gm)].map(v => v[1]), ['GIT-01', 'GIT-02', 'GIT-03', 'GIT-04', 'GIT-05']);
+    assert.deepEqual([...result.stdout.matchAll(/^### ([A-Z]+-\d+)/gm)].map(v => v[1]), ['GIT-01', 'GIT-02', 'GIT-03', 'GIT-04', 'GIT-05', 'GIT-06']);
 });
 
 test('rules-for lists the rules no check checks, and refuses a file no group takes', function () {

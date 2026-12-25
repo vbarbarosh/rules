@@ -1383,7 +1383,7 @@ main[data-page="audits"] .prose > h3 {
     </div>
     <h1>Instructions for agents</h1>
     <p class="lede">What is expected of an agent: how it does the work, without the author having to say it each time. Handed to an agent as it is, &quot;work like this&quot;. Kept apart from the rules, which say how the code looks.</p>
-    <p class="stats"><b>7</b> guides</p>
+    <p class="stats"><b>8</b> guides</p>
 </div>
 </header>
 
@@ -1392,7 +1392,7 @@ main[data-page="audits"] .prose > h3 {
         <label class="search">
             <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="filter guides, e.g. states, scope, ask" aria-label="Filter guides">
         </label>
-        <span class="count" id="count">7 guides</span>
+        <span class="count" id="count">8 guides</span>
         <button class="copy-shown" id="copy_shown" type="button" title="Copy the guides shown, as Markdown">Copy</button>
         <div class="pictures pictures-docked" role="group" aria-label="Pictures" title="Pictures">
             <svg class="pictures-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.25"/><path d="M2 12 L6.5 8 L9.5 10.5 L11.5 9 L14 11"/></svg>
@@ -1417,6 +1417,7 @@ main[data-page="audits"] .prose > h3 {
 <a href="#data_as_a_picture" data-group="data_as_a_picture"><span class="tag">05</span><span class="name">Data as a picture</span></a>
 <a href="#fixing" data-group="fixing"><span class="tag">06</span><span class="name">Fixing: reproduce it, then fix the cause</span></a>
 <a href="#review_before_commit" data-group="review_before_commit"><span class="tag">07</span><span class="name">Review before the commit</span></a>
+<a href="#keep_the_changelog" data-group="keep_the_changelog"><span class="tag">08</span><span class="name">Keep the changelog</span></a>
 </nav>
 <main data-page="agents">
 <section class="group overview" id="overview">
@@ -1429,6 +1430,7 @@ main[data-page="audits"] .prose > h3 {
 <a class="tile" href="#data_as_a_picture"><img class="light" src="../img/guides/data_as_a_picture.svg" alt="Six questions about the data, each with the kinds of picture that answer it: how it works, what it is made of, where it stands, what went wrong, how much and how often, what it changes" width="1400" height="824"><img class="dark" src="../img/guides/data_as_a_picture-dark.svg" alt="Six questions about the data, each with the kinds of picture that answer it: how it works, what it is made of, where it stands, what went wrong, how much and how often, what it changes" width="1400" height="824"><span class="name">Data as a picture</span><template><p class="peek-head"><b>05</b> Data as a picture</p><p class="peek-note">A reply that carries data shows it as a picture.</p></template></a>
 <a class="tile" href="#fixing"><img class="light" src="../img/guides/fixing.svg" alt="The order of work on a failure, left to right: a failure is reported, its trace only a guess; reproduce it on demand; a red line, no line of fix before this; name the condition in one sentence; decide the response; wire it in at the cause, not where it hurts; only then the reporting" width="1200" height="600"><img class="dark" src="../img/guides/fixing-dark.svg" alt="The order of work on a failure, left to right: a failure is reported, its trace only a guess; reproduce it on demand; a red line, no line of fix before this; name the condition in one sentence; decide the response; wire it in at the cause, not where it hurts; only then the reporting" width="1200" height="600"><span class="name">Fixing</span><template><p class="peek-head"><b>06</b> Fixing: reproduce it, then fix the cause</p><p class="peek-note">Fixing a bug means the system handles one more case.</p></template></a>
 <a class="tile" href="#review_before_commit"><img class="light" src="../img/guides/review_before_commit.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600"><img class="dark" src="../img/guides/review_before_commit-dark.svg" alt="The diff, its rules from rules.jsonld, 255 for a.js, a.vue and the commit's title, ESLint on a few dozen and a review of the rest; the findings named NAME-17, CSS-11 and GIT-02, fixed, then the commit; below, ESLint passes and the commit follows at once, crossed out: the rules no check checks go unread" width="1200" height="600"><span class="name">Review before the commit</span><template><p class="peek-head"><b>07</b> Review before the commit</p><p class="peek-note">A change is not ready because ESLint passes. The linter checks a few dozen of the rulebook's rules.</p></template></a>
+<a class="tile" href="#keep_the_changelog"><img class="light" src="../img/guides/keep_the_changelog.svg" alt="The question asked of every change, will its users notice it: yes, one commit holds the change and its line, bin/release puts the version over the lines, and the user reads them before the update; no, a commit with no line, a refactoring or a test; below, crossed out: commits with no lines, and at the release the lines are guessed from the titles" width="1200" height="600"><img class="dark" src="../img/guides/keep_the_changelog-dark.svg" alt="The question asked of every change, will its users notice it: yes, one commit holds the change and its line, bin/release puts the version over the lines, and the user reads them before the update; no, a commit with no line, a refactoring or a test; below, crossed out: commits with no lines, and at the release the lines are guessed from the titles" width="1200" height="600"><span class="name">Keep the changelog</span><template><p class="peek-head"><b>08</b> Keep the changelog</p><p class="peek-note">CHANGELOG.md tells the users of a project what changed, and the agent keeps it.</p></template></a>
 </div>
 </section>
 <section class="group use" id="use">
@@ -1445,6 +1447,7 @@ main[data-page="audits"] .prose > h3 {
 - Data as a picture: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/data_as_a_picture.md
 - Fixing: reproduce it, then fix the cause: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/fixing.md
 - Review before the commit: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/review_before_commit.md
+- Keep the changelog: https://raw.githubusercontent.com/vbarbarosh/rules/main/agents/keep_the_changelog.md
 Draw the pictures in your replies the way these diagrams say:
 - Sequence diagram: who talks to whom: https://raw.githubusercontent.com/vbarbarosh/rules/main/diagrams/sequence.md
 - One case: today beside fixed: https://raw.githubusercontent.com/vbarbarosh/rules/main/diagrams/case.md
@@ -2223,6 +2226,68 @@ one who wrote it.
    column right`. A rule that does not apply is passed over, not listed.
 5. **Fix every finding, then commit.** A finding left as it is goes in the
    reply, with its code and the reason.
+</pre>
+</section>
+<section class="group guide" id="keep_the_changelog">
+<h2><span class="tag">08</span><span class="name">Keep the changelog</span></h2>
+<article class="prose">
+<p><code>CHANGELOG.md</code> tells the users of a project what changed, and the agent keeps it. A change they will notice brings its line in the same commit; nobody has to ask for it.</p>
+<p>It is one case of <a href="#consequences_first">Consequences first</a>: who will notice the change is asked before it goes in, not on the day of the release.</p>
+<a class="figure" href="../img/guides/keep_the_changelog.svg"><img class="light" src="../img/guides/keep_the_changelog.svg" alt="The question asked of every change, will its users notice it: yes, one commit holds the change and its line, bin/release puts the version over the lines, and the user reads them before the update; no, a commit with no line, a refactoring or a test; below, crossed out: commits with no lines, and at the release the lines are guessed from the titles" width="1200" height="600" loading="lazy"><img class="dark" src="../img/guides/keep_the_changelog-dark.svg" alt="The question asked of every change, will its users notice it: yes, one commit holds the change and its line, bin/release puts the version over the lines, and the user reads them before the update; no, a commit with no line, a refactoring or a test; below, crossed out: commits with no lines, and at the release the lines are guessed from the titles" width="1200" height="600" loading="lazy"></a>
+<h3>Why</h3>
+<p>Whoever makes a change knows, that day, what it does for a user. At the release only the commit titles are left: they name places in the code, and do not say which of them a user would notice. Lines left for later are guessed or never written, and users learn what changed from what stopped working.</p>
+<h3>The rule</h3>
+<ol><li><strong>Ask of every change: will its users notice it?</strong> Users are whoever installs, calls, runs or reads the project. A new option, a fixed bug, another default, another text on the screen: yes. A refactoring, a test, a build change: no, and the commit goes without a line.</li><li><strong>Write the line in the same commit,</strong> under <code>## Unreleased</code> of <code>CHANGELOG.md</code>: what is so now, in the users' words, &quot;Export keeps the order of the columns&quot;, not &quot;columns sorted by their index&quot;. What no longer works goes first, with what to do instead.</li><li><strong>Keep the lines true until the release.</strong> A change undone before it was released takes its line away; one done over changes its line. The list is what the release brings, not how it came to be.</li><li><strong>Start the file where there is none.</strong> A project with releases and no <code>CHANGELOG.md</code> gets one, in a commit of its own: <code># Changelog</code>, <code>## Unreleased</code> with what changed since the last release, and the heading of that release, which closes the file.</li><li><strong>Leave the versions to <code>bin/release</code>.</strong> It puts the version and the date over the lines; nobody writes that heading by hand.</li></ol>
+<p>The form of the file is <a href="https://vbarbarosh.github.io/rules/docs/rules.html#REL-07">REL-07</a>.</p>
+</article>
+<div class="guide-foot">
+<details class="words"><summary>In the author's words</summary>
+<ul><li>a project must have a changelog, and the agent must maintain it</li></ul>
+</details>
+<div class="guide-actions"><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/agents/keep_the_changelog.md" title="agents/keep_the_changelog.md">keep_the_changelog.md</a><button class="copy-guide" type="button">Copy for an agent</button></div>
+</div>
+<pre data-md hidden># Keep the changelog
+
+`CHANGELOG.md` tells the users of a project what changed, and the agent
+keeps it. A change they will notice brings its line in the same commit;
+nobody has to ask for it.
+
+It is one case of [Consequences first](https://github.com/vbarbarosh/rules/blob/main/agents/consequences_first.md): who will
+notice the change is asked before it goes in, not on the day of the
+release.
+
+![The question asked of every change, will its users notice it: yes, one commit holds the change and its line, bin/release puts the version over the lines, and the user reads them before the update; no, a commit with no line, a refactoring or a test; below, crossed out: commits with no lines, and at the release the lines are guessed from the titles](https://raw.githubusercontent.com/vbarbarosh/rules/main/img/guides/keep_the_changelog.svg)
+
+## Why
+
+Whoever makes a change knows, that day, what it does for a user. At the
+release only the commit titles are left: they name places in the code, and
+do not say which of them a user would notice. Lines left for later are
+guessed or never written, and users learn what changed from what stopped
+working.
+
+## The rule
+
+1. **Ask of every change: will its users notice it?** Users are whoever
+   installs, calls, runs or reads the project. A new option, a fixed bug,
+   another default, another text on the screen: yes. A refactoring, a
+   test, a build change: no, and the commit goes without a line.
+2. **Write the line in the same commit,** under `## Unreleased` of
+   `CHANGELOG.md`: what is so now, in the users' words, &quot;Export keeps the
+   order of the columns&quot;, not &quot;columns sorted by their index&quot;. What no
+   longer works goes first, with what to do instead.
+3. **Keep the lines true until the release.** A change undone before it
+   was released takes its line away; one done over changes its line. The
+   list is what the release brings, not how it came to be.
+4. **Start the file where there is none.** A project with releases and no
+   `CHANGELOG.md` gets one, in a commit of its own: `# Changelog`,
+   `## Unreleased` with what changed since the last release, and the
+   heading of that release, which closes the file.
+5. **Leave the versions to `bin/release`.** It puts the version and the
+   date over the lines; nobody writes that heading by hand.
+
+The form of the file is
+[REL-07](https://vbarbarosh.github.io/rules/docs/rules.html#REL-07).
 </pre>
 </section>
 <p class="nothing" id="nothing" hidden>No guide matches that.</p>
