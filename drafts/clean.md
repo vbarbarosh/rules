@@ -11,7 +11,7 @@
 fresh clone of the same commit holds: the same as deleting the directory and
 cloning the repository again.
 
-![A checkout with node_modules/, build/, .idea/, .env, data/ and edits not committed; bin/clean leaves the committed files alone, as a fresh clone has them, and bin/configure makes it work again](../img/rules/proj_clean_leaves_fresh_clone.svg)
+![A checkout with node_modules/, build/, .idea/, data/, data/env and edits not committed; bin/clean leaves the committed files alone, as a fresh clone has them, and bin/configure makes it work again](../img/rules/proj_clean_leaves_fresh_clone.svg)
 
 ## What goes
 
@@ -19,8 +19,8 @@ Everything, with no exception and no question:
 
 - what is made again: `node_modules/`, `build/`, caches, downloads, temporary
   files;
-- what is not: `.env`, `data/`, the editor's folder (`.idea/`), new files,
-  edits of committed ones.
+- what is not: `data/`, `data/env` in it (PROJ-06), the editor's folder
+  (`.idea/`), new files, edits of committed ones.
 
 The second kind does not come back, so commit first.
 

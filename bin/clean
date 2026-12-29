@@ -35,7 +35,7 @@ if [ ! -e .git ]; then
     exit 1
 fi
 
-# Everything that is not committed goes for good, .env and edits included:
+# Everything that is not committed goes for good, data/env and edits included:
 # what is left is a fresh clone of this commit. Before the first commit there
 # is no HEAD, and nothing goes.
 {

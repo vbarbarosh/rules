@@ -65,12 +65,12 @@ It's just not written down.
 ### Projects, scripts and releases (PROJ, REL, GIT)
 
 - Bash scripts — every script starts as a copy of [bin/templ](../bin/templ). Its header, strict mode included, and the `script` / `scriptdir` / `scriptname` lines stay; the colors, the exit message, the temporary directory, `part_print` and the four `echo` lines stay only where the script uses them.
-- [drafts/layout.md](../drafts/layout.md) — the fixed directory layout of a project; `bin/` holds its verbs
+- [drafts/layout.md](../drafts/layout.md) — the fixed directory layout of a project; `bin/` holds its verbs, `data/env` its environment
 - [drafts/bin.md](../drafts/bin.md) — the bin/ scripts and their aliases: build `bb`, run `rr`, configure, clean, test `tt`, watch `ww`, release, self-check
 - [drafts/README.md](../drafts/README.md) — a README in one order: badges, cover, name, description, website, quick start, docs, license
 - [drafts/favicon.md](../drafts/favicon.md) — a favicon in the standard sizes: one drawing, `icon.svg`, and the `.ico`, touch and manifest icons made from it
 - [drafts/configure.md](../drafts/configure.md) — `bin/configure` sets up everything, and asks every question up front, `sudo` included
-- [drafts/clean.md](../drafts/clean.md) — `bin/clean` deletes everything not committed, `.env` and `data/` too: what is left is a fresh clone
+- [drafts/clean.md](../drafts/clean.md) — `bin/clean` deletes everything not committed, `data/` and `data/env` too: what is left is a fresh clone
 - [drafts/script_output.md](../drafts/script_output.md) — every line a script prints shows the time since its start and its part of the work: `[00:04 npm]`
 - [drafts/data.md](../drafts/data.md) — `data/` is the project's permanent data; one mount keeps it in docker
 - [drafts/commits.md](../drafts/commits.md) — a commit title is `scope: description`, lowercase, 72 characters at most

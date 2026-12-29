@@ -96,11 +96,32 @@ wrappers are still worth having:
   ships nothing: an image is never made, `build/` is never released.
 - `data/` holds runtime state, for example `data/logs/2026-08-24.txt`. Never
   committed.
-- `bin/clean` deletes all that is not committed, `.env` and `data/` too
-  (PROJ-32, [clean.md](clean.md)).
-- `.env` belongs to whoever runs the application, not to the application;
-  docker usually loads it, or the Dockerfile sets the variables. The rules
-  set nothing for it (MP-33).
+- `bin/clean` deletes all that is not committed, `data/` and `data/env` in
+  it too (PROJ-32, [clean.md](clean.md)).
+
+## data/env
+
+The environment lives in `data/env`, one `NAME=value` a line; `.env` is
+obsolete (PROJ-06, MP-112). The file belongs to whoever runs the application,
+not to the application: docker usually loads it, or the Dockerfile sets the
+variables (MP-33). Docker is told the file's name, compose too, which looks
+for `.env` by itself:
+
+    docker run --env-file data/env app
+    docker compose --env-file data/env up
+
+`.env.example`, at the root, shows what goes in it.
+
+An old project is not reworked (CORE-01). The advice for it is to move the
+file and leave a link in its place, and whatever reads `.env` works as
+before:
+
+    mv .env data/env
+    ln -s data/env .env
+
+The link is not committed: `bin/configure` makes it (PROJ-02). Changes go to
+`data/env` itself, for `sed -i` on `.env` puts a second file in the place of
+the link.
 
 ## config/
 

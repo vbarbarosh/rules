@@ -58,9 +58,9 @@ password included, comes at the very start, before any work
 ## bin/clean
 
 Deletes everything that is not committed, with no exception:
-`node_modules/`, `build/`, caches, `.env` and `data/` too. What is left is a
-fresh clone, and `bin/configure` alone makes it work again (PROJ-32,
-[clean.md](clean.md)).
+`node_modules/`, `build/`, caches, `data/` and `data/env` in it too. What is
+left is a fresh clone, and `bin/configure` alone makes it work again
+(PROJ-32, [clean.md](clean.md)).
 
 ## bin/test · tt
 

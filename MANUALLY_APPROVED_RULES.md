@@ -389,6 +389,9 @@ environment.
 rules set nothing for it. Usually docker loads it, or the variables are set
 in the Dockerfile.
 
+**Superseded in part:** 2026-12-29 by MP-112, the environment lives in
+`data/env`.
+
 ## MP-34 — A release commit is titled release: v1.2.3
 
 **Scope:** REL-02, GIT-01, [packaging](packaging/packaging.md).
@@ -1266,3 +1269,15 @@ parts, as in
 [receipt-camera](https://github.com/vbarbarosh/receipt-camera/blob/master/bin/configure).
 The `bin/configure` of every project comes first; then any command or
 program that does work. It stands in the PROJ group, after PROJ-32.
+
+## MP-112 — The environment lives in data/env; .env is obsolete
+
+**Scope:** PROJ-06, PROJ-14, PROJ-19, PROJ-32,
+[project layout](drafts/layout.md), [data](drafts/data.md),
+[clean](drafts/clean.md); MP-33.
+**Approved:** 2026-12-29.
+
+`.env` is obsolete; `data/env` is used instead of it. This holds for new
+projects: old ones are not reworked for it. The recommendation for an old
+project is to leave a symbolic link, `ln -s data/env .env`. It replaces the
+`.env` of the layout notes, and MP-33's "these rules set nothing for it".

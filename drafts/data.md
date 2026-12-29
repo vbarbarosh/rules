@@ -26,15 +26,19 @@ docker run -v app-data:/app/data app          # a named volume
 docker run -v /srv/app/data:/app/data app     # a host directory
 ```
 
-Moving the project to another host is moving its `data/`, and running it
-with the same environment variables.
+Moving the project to another host is moving its `data/`: the environment
+goes with it, in `data/env` (PROJ-06).
 
 ## Configuration
 
 `config/` is part of the code: it reads the environment variables, may load
-files, and gives the application its configuration ready to use. The
-environment, a `.env` file included, belongs to whoever runs the application,
-not to the application (MP-33).
+files, and gives the application its configuration ready to use.
+
+The environment belongs to whoever runs the application, not to the
+application (MP-33). Its file lies in `data/` all the same, `data/env`
+(PROJ-06, [layout.md](layout.md)), but the application never writes it. It
+holds secrets, so what the application serves is a folder inside `data/`,
+never `data/` itself.
 
 A setting the application changes while it runs is data: it is kept in
 `data/`, a file such as `data/settings.json`, and survives a restart as the

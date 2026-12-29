@@ -13,9 +13,9 @@
 <text x="476" y="336" fill="#92958c" font-size="17" text-anchor="end">made again</text>
 <text x="84" y="374" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">.idea/</text>
 <text x="476" y="374" fill="#ff937c" font-size="17" text-anchor="end">gone for good</text>
-<text x="84" y="412" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">.env</text>
+<text x="84" y="412" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">data/</text>
 <text x="476" y="412" fill="#ff937c" font-size="17" text-anchor="end">gone for good</text>
-<text x="84" y="450" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">data/</text>
+<text x="84" y="450" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">data/env</text>
 <text x="476" y="450" fill="#ff937c" font-size="17" text-anchor="end">gone for good</text>
 <text x="84" y="488" fill="#d3d1c9" font-size="19">new files, edits</text>
 <text x="476" y="488" fill="#ff937c" font-size="17" text-anchor="end">gone for good</text>
