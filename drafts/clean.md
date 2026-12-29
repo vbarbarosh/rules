@@ -22,11 +22,25 @@ Everything, with no exception and no question:
 - what is not: `.env`, `data/`, the editor's folder (`.idea/`), new files,
   edits of committed ones.
 
-The second kind does not come back, so commit first. What git must not have
-and nobody can make again, a signing key for one, is kept outside the
-checkout too, where `bin/configure` finds it.
+The second kind does not come back, so commit first.
 
 Commits, branches and stashes stay: they live in `.git`.
+
+## A key nobody can make again
+
+What git must not have and nobody can make again, a signing key for one, has
+a copy outside the checkout. `bin/configure` makes the copy, and puts the key
+back after `bin/clean`.
+
+- **The copy lies in the home directory,** in a folder of the project's own
+  that only you can open (mode 700): `~/receipt-camera-signing/`.
+- **There is none until `bin/configure` has run where the key is.** It runs
+  there first, before `bin/clean` and before a second clone is set up: a clone
+  that finds no copy makes a new key, and copies that one.
+- **When the key and the copy differ, both are kept.** The key stays in use in
+  its checkout and gets a copy of its own, under another name: `bin/clean`
+  would delete the only one. `bin/configure` says that they differ, and a
+  person settles which of the two comes back after `bin/clean`.
 
 ## The script
 
@@ -61,4 +75,8 @@ fi
 After `bin/clean`, `bin/configure` alone makes the project work again, as
 after a fresh clone (PROJ-02). Run one after the other, they show whether it
 does: a step someone once did by hand, and never wrote down, is missing at
-once. Try it in a second clone, not in the one that holds your work.
+once.
+
+Try it in a second clone, not in the one that holds your work, and commit
+there first whatever you are trying: an uncommitted `bin/clean` deletes
+itself, and puts the old `bin/configure` back.
