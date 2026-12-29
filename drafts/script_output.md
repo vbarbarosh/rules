@@ -52,6 +52,8 @@ npm ci 2>&1 | part_print npm
   the version, so its part is never empty.
 - **A filter on the way must not hold lines back:** `sed` takes `-u`.
   Without it, every line of a step shows the time the step ended.
+- **A progress bar shows once, as it ended:** `curl`'s, or the count of dpkg.
+  It goes back and draws over its line, and would draw over the time too.
 - **A script called by another prints its lines plain:** the caller's part
   gives them the time.
 
