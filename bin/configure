@@ -16,7 +16,26 @@ EXIT_MESSAGE="${RED}bin/configure failed${RESET}"
 trap 'echo -e "$EXIT_MESSAGE"' EXIT
 cd $scriptdir/..
 
-npm ci --include=dev
-npx playwright install chromium
+# Prints a step's lines, each with the time since the script started and the
+# name of the part; the time alone closes the part (PROJ-33).
+function part_print
+{
+    local line now
+    while IFS= read -r line || [ -n "$line" ]; do
+        now=$SECONDS
+        printf '[%02d:%02d %s] %s\n' $((now / 60)) $((now % 60)) "$1" "$line"
+    done
+    now=$SECONDS
+    printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
+}
+
+npm ci --include=dev 2>&1 | part_print npm
+
+# The installer says nothing when the browser is there already, so its path
+# is printed too.
+{
+    npx playwright install chromium
+    node -p 'require("playwright").chromium.executablePath()'
+} 2>&1 | part_print chromium
 
 EXIT_MESSAGE="${GREEN}bin/configure succeeded${RESET}"

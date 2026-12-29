@@ -16,6 +16,19 @@ EXIT_MESSAGE="${RED}bin/test failed${RESET}"
 trap 'echo -e "$EXIT_MESSAGE"' EXIT
 cd $scriptdir/..
 
-npm test
+# Prints a step's lines, each with the time since the script started and the
+# name of the part; the time alone closes the part (PROJ-33).
+function part_print
+{
+    local line now
+    while IFS= read -r line || [ -n "$line" ]; do
+        now=$SECONDS
+        printf '[%02d:%02d %s] %s\n' $((now / 60)) $((now % 60)) "$1" "$line"
+    done
+    now=$SECONDS
+    printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
+}
+
+npm test 2>&1 | part_print test
 
 EXIT_MESSAGE="${GREEN}bin/test succeeded${RESET}"

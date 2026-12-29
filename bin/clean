@@ -1,0 +1,46 @@
+#!/bin/bash
+
+# http://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin
+# http://redsymbol.net/articles/unofficial-bash-strict-mode
+set -o nounset -o errexit -o pipefail
+
+script=`realpath $0`
+scriptdir=`dirname $script`
+scriptname=`basename $script`
+
+RED="\e[31m" GREEN="\e[32m" RESET="\e[0m"
+
+EXIT_MESSAGE="${RED}bin/clean failed${RESET}"
+
+# http://redsymbol.net/articles/bash-exit-traps/
+trap 'echo -e "$EXIT_MESSAGE"' EXIT
+cd $scriptdir/..
+
+# Prints a step's lines, each with the time since the script started and the
+# name of the part; the time alone closes the part (PROJ-33).
+function part_print
+{
+    local line now
+    while IFS= read -r line || [ -n "$line" ]; do
+        now=$SECONDS
+        printf '[%02d:%02d %s] %s\n' $((now / 60)) $((now % 60)) "$1" "$line"
+    done
+    now=$SECONDS
+    printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
+}
+
+# With no .git here, git would take the repository around this folder.
+if [ ! -e .git ]; then
+    echo "$PWD: not the root of a git checkout" >&2
+    exit 1
+fi
+
+# Everything that is not committed goes for good, .env and edits included:
+# what is left is a fresh clone of this commit. Before the first commit there
+# is no HEAD, and nothing goes.
+{
+    git reset --hard HEAD
+    git clean -ffdx
+} 2>&1 | part_print git
+
+EXIT_MESSAGE="${GREEN}bin/clean succeeded${RESET}"
