@@ -3308,8 +3308,14 @@ scriptname=&#96;basename $script&#96;</pre><button class="copy" type="button">Co
 </article>
 <article class="rule" id="PROJ-16">
 <a class="code" href="#PROJ-16">PROJ-16</a>
-<div class="text"><p><strong>bin/configure asks everything up front.</strong> <code>bin/configure</code> asks every question it may have — the <code>sudo</code> password, a choice, a key — at the very start, before any work. Once the work has started there are no more questions; it never stops halfway, waiting for a password.</p><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/drafts/configure.md" title="drafts/configure.md">configure.md</a><button class="copy-rule" type="button" title="Copy this rule as Markdown">Copy</button></div>
-<a class="form figure" href="../img/rules/proj_configure_asks_up_front.svg"><img class="light" src="../img/rules/proj_configure_asks_up_front.svg" alt="Questions for a password, a choice and a key come first and the work runs to the end; a run that stops halfway to ask for a password is the wrong way" width="1200" height="520" loading="lazy"><img class="dark" src="../img/rules/proj_configure_asks_up_front-dark.svg" alt="Questions for a password, a choice and a key come first and the work runs to the end; a run that stops halfway to ask for a password is the wrong way" width="1200" height="520" loading="lazy"></a>
+<div class="text"><p><strong>bin/configure asks everything up front.</strong> <code>bin/configure</code> asks every question it may have — the <code>sudo</code> password, a choice, a key — at the very start, before any work. Once the work has started there are no more questions; it never stops halfway, waiting for a password. After its last question it closes its input, so that no program waits for an answer inside a part, where nobody sees the question (PROJ-33).</p><a class="src" href="https://github.com/vbarbarosh/rules/blob/main/drafts/configure.md" title="drafts/configure.md">configure.md</a><button class="copy-rule" type="button" title="Copy this rule as Markdown">Copy</button></div>
+<div class="form"><pre>sudo -v           # its own questions
+exec &lt;/dev/null   # then no more
+
+# apt asks the terminal itself, so it is told not to
+sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y &#92;
+    -o Dpkg::Options::=--force-confold ffmpeg 2&gt;&amp;1 | part_print apt</pre><button class="copy" type="button">Copy</button></div>
+<div class="figures"><a class="figure" href="../img/rules/proj_configure_asks_up_front.svg"><img class="light" src="../img/rules/proj_configure_asks_up_front.svg" alt="Questions for a password, a choice and a key come first and the work runs to the end; a run that stops halfway to ask for a password is the wrong way" width="1200" height="520" loading="lazy"><img class="dark" src="../img/rules/proj_configure_asks_up_front-dark.svg" alt="Questions for a password, a choice and a key come first and the work runs to the end; a run that stops halfway to ask for a password is the wrong way" width="1200" height="520" loading="lazy"></a></div>
 </article>
 <article class="rule" id="PROJ-17">
 <a class="code" href="#PROJ-17">PROJ-17</a>

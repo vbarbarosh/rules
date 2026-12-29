@@ -46,6 +46,7 @@ npm ci 2>&1 | part_print npm
 - **A failure still stops the script,** as `pipefail` is always on.
 - **Questions come before the first part** (PROJ-16). Inside one, a question
   shows only once its line ends: the script waits, and nobody sees for what.
+  [configure.md](configure.md) says how to keep a program from asking.
 - **A variable set inside a part is lost after it:** a part runs in a shell of
   its own.
 - **A step that can end without a word says what it left ready,** the path or

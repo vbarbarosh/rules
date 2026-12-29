@@ -29,6 +29,38 @@ So the script first works out what the run will need. When a step will need
 `sudo`, it takes it up front with `sudo -v`, and the later `sudo` calls reuse
 it.
 
+After its last question it closes its input:
+
+```bash
+exec </dev/null
+```
+
+A program that asks all the same then gets no answer. It takes its default, or
+it fails at once, its question in the output. With the input open it would
+wait, and nobody would see for what: `npx` does, before it downloads a
+package.
+
+## Example: apt
+
+`apt-get install -y` answers apt's own question alone. A package may still ask
+about its settings, and dpkg about a settings file changed on this machine.
+This asks nothing:
+
+```bash
+{
+    sudo -n apt-get update
+    sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y \
+        -o Dpkg::Options::=--force-confold ffmpeg
+} 2>&1 | part_print apt
+```
+
+- `apt-get update` comes first: a new machine has no lists of packages yet.
+- `DEBIAN_FRONTEND=noninteractive` makes a package take its defaults. The
+  closed input does not: this question goes to the terminal itself.
+- `env` stands after `sudo`, which drops what is set before it.
+- `--force-confold` keeps the changed file as it is. The package's new one is
+  put beside it, `<name>.dpkg-dist`.
+
 ## Example: Electron
 
 Electron's downloaded `chrome-sandbox` has to be owned by root with mode 4755,

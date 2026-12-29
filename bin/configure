@@ -36,6 +36,9 @@ function part_print
     printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
 }
 
+# No step waits for an answer: inside a part nobody sees the question (PROJ-16).
+exec </dev/null
+
 npm ci --include=dev 2>&1 | part_print npm
 
 # The installer says nothing when the browser is there already, so its path
