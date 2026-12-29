@@ -37,10 +37,18 @@ back after `bin/clean`.
 - **There is none until `bin/configure` has run where the key is.** It runs
   there first, before `bin/clean` and before a second clone is set up: a clone
   that finds no copy makes a new key, and copies that one.
+- **A key that is there is copied before any other step.** Made later, the copy
+  would be missing when a download fails, and `bin/clean`, the next thing one
+  tries, would delete the only key.
+- **A new key is made by `bin/configure`, never by the build.** The build runs
+  after it, so a key made there would have no copy either.
 - **When the key and the copy differ, both are kept.** The key stays in use in
-  its checkout and gets a copy of its own, under another name: `bin/clean`
-  would delete the only one. `bin/configure` says that they differ, and a
-  person settles which of the two comes back after `bin/clean`.
+  its checkout and gets a copy of its own, once, under another name:
+  `bin/clean` would delete the only one. A person settles which of the two
+  comes back after `bin/clean`, and gives that one the copy's name.
+- **Each run of `bin/configure` names the keys in the folder that are not in
+  use.** After `bin/clean` the key in use is the copy, the two are the same,
+  and nothing else would tell of the other key.
 
 ## The script
 
