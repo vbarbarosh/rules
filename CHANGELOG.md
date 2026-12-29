@@ -18,7 +18,7 @@
 - FMT-31: a string is written whole; a template literal only where a value has to go in
 - PROJ-22: the cover image always comes light and dark
 - PROJ-06: a new project keeps its environment in `data/env`; `.env` is obsolete, an old project leaves a link in its place
-- PROJ-16: `bin/configure` closes its input after its last question, so no program waits for an answer where nobody sees it ask
+- PROJ-16: `bin/configure` closes its input before its first part, whether it asked or not, so no program waits for an answer where nobody sees it ask
 - UIM-01: a control the reader presses stays in its place too
 - New rule, FN-17: an `assert_*` function states what is expected, or throws
 - New rules, VAR-20 and VAR-21: a PHP reference ends in `_ref` and is unset right after its last use

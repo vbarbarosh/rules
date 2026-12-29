@@ -29,11 +29,18 @@ So the script first works out what the run will need. When a step will need
 `sudo`, it takes it up front with `sudo -v`, and the later `sudo` calls reuse
 it.
 
-After its last question it closes its input:
+Between its questions and its first part it closes its input:
 
 ```bash
+if [ "$packages" ]; then
+    sudo -v
+fi
 exec </dev/null
 ```
+
+The line stands in no `if`. A question often does, as most runs need no
+password, and with the line in there too a run that asks nothing keeps its
+input open.
 
 A program that asks all the same then gets no answer. It takes its default, or
 it fails at once, its question in the output. With the input open it would
@@ -77,6 +84,7 @@ installed=`node -p "require('electron/package.json').version" 2>/dev/null` || tr
 if [ "$wanted" != "$installed" ] || [ "`stat -c %U:%a $sandbox 2>/dev/null`" != "root:4755" ]; then
     sudo -v
 fi
+exec </dev/null
 
 npm install 2>&1 | part_print npm
 
