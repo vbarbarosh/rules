@@ -41,5 +41,7 @@ every case found.
   `docs/rules.jsonld`, the rules as a graph; run it after changing them.
 - `npm run check`: lint, the unit tests, and the built pages unchanged.
 - The browser tests: `node --test tests/browser/*.test.js`.
+- `bin/clean` deletes everything not committed, edits and new files too. Run
+  it only in a clone made for that, never here: your work is not committed.
 - Before a commit, `bin/review`: every finding named by its rule's code
   and fixed, as [the guide](agents/review_before_commit.md) says.
