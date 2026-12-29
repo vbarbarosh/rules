@@ -57,6 +57,13 @@ A copy of [bin/templ](../bin/templ) (PROJ-15) with these lines:
 ```bash
 cd $scriptdir/..
 
+# It takes no argument: --help, -n or a folder's name must not pass for a yes.
+if [ $# -gt 0 ]; then
+    echo "usage: clean    deletes all that is not committed, data/ and edits too" >&2
+    echo "see first what would go: git status --short --ignored" >&2
+    exit 1
+fi
+
 # With no .git here, git would take the repository around this folder.
 if [ ! -e .git ]; then
     echo "$PWD: not the root of a git checkout" >&2
@@ -69,6 +76,9 @@ fi
 } 2>&1 | part_print git
 ```
 
+- It takes no argument. A script that never looks takes `--help`, `-n` or a
+  folder's name for a yes, and deletes everything. This one prints its usage
+  and stops, as `bin/release` does (REL-06).
 - `git reset --hard HEAD` takes back edits and deletions, and the new files
   already added; `git clean` leaves all three. Before the first commit there
   is no `HEAD`: it fails, and nothing is deleted.

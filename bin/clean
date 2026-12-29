@@ -29,6 +29,13 @@ function part_print
     printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
 }
 
+# It takes no argument: --help, -n or a folder's name must not pass for a yes.
+if [ $# -gt 0 ]; then
+    echo "usage: clean    deletes all that is not committed, data/ and edits too" >&2
+    echo "see first what would go: git status --short --ignored" >&2
+    exit 1
+fi
+
 # With no .git here, git would take the repository around this folder.
 if [ ! -e .git ]; then
     echo "$PWD: not the root of a git checkout" >&2
