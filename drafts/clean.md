@@ -37,9 +37,10 @@ back after `bin/clean`.
 - **There is none until `bin/configure` has run where the key is.** It runs
   there first, before `bin/clean` and before a second clone is set up: a clone
   that finds no copy makes a new key, and copies that one.
-- **A key that is there is copied before any other step.** Made later, the copy
-  would be missing when a download fails, and `bin/clean`, the next thing one
-  tries, would delete the only key.
+- **A key that is there is copied before any other step,** the questions too.
+  Made later, the copy would be missing when a password is refused or a
+  download fails, and `bin/clean`, the next thing one tries, would delete the
+  only key.
 - **A new key is made by `bin/configure`, never by the build.** The build runs
   after it, so a key made there would have no copy either.
 - **When the key and the copy differ, both are kept.** The key stays in use in
@@ -91,24 +92,97 @@ fi
 ## A folder git cannot delete
 
 `git clean` deletes as you, so a folder of another user stays, and so does one
-that lets nobody write. Containers leave both under `data/`: a database's
-files, podman's image store. git says "Permission denied", deletes the rest
-and fails, and fails again on every later run.
+that lets nobody write. Containers leave both: a database's files, podman's
+image store. git says "Permission denied", deletes the rest and fails, and
+fails again on every later run.
 
-In a project whose containers write there, the `git clean` line of `bin/clean`
-runs as somebody who can delete it all:
+In a project whose containers write as root, or as a user of their own, the
+`git clean` line of `bin/clean` runs as somebody who can delete it all:
 
 | The containers run in | The line                         |
 |-----------------------|----------------------------------|
 | podman, without root  | `podman unshare git clean -ffdx` |
-| docker                | `sudo git clean -ffdx`           |
+| docker                | `sudo -n git clean -ffdx`        |
 
-- The containers are ended first: one that still runs goes on without its
-  files, and holds its name.
+- **Containers that run as you need neither:** what they write is yours. In
+  podman that is `--userns=keep-id`, in docker `-u` with your ids.
+- **The command `docker` may be podman,** under docker's name. A script that
+  calls it asks which it is on every run, as below: a line chosen on one
+  machine fails on another.
 - `git reset` stays as it is: under `sudo`, the files it puts back would
   belong to root.
-- With `sudo`, a `sudo -v` before the part asks for the password (PROJ-17).
+- With `sudo`, a `sudo -v` before the part asks for the password, and only
+  where something in the checkout is not yours (PROJ-17).
 - A folder of your own that lets nobody write needs only `chmod -R u+w`.
+
+## Its containers end first
+
+One that still runs goes on without its files, and holds its name: compose,
+told to start it again, finds it running, and what it writes from then on is
+in no folder.
+
+`bin/clean` ends the containers of its own checkout and no others. It knows
+them by their folder, never by a name: `docker compose down` goes by the name
+of the folder, and ends the containers of another checkout that has the same.
+
+```bash
+# With no docker here there are no containers to end, and every file is yours.
+as_owner=
+if command -v docker >/dev/null; then
+
+    # `docker` may be podman under docker's name.
+    if docker --version | grep -q podman; then
+        as_owner="podman unshare"
+        rm_options=--depend
+    else
+        rm_options=
+
+        # A password only where something here is not yours.
+        if [ "`find . ! -user $(id -u) -print -quit`" ]; then
+            as_owner="sudo -n"
+            sudo -v
+        fi
+    fi
+
+    {
+        echo "ending those of $PWD"
+
+        # Compose writes the folder it was started in on each of its containers.
+        format='{{index .Config.Labels "com.docker.compose.project.working_dir"}}'
+        names=`docker ps -a --format '{{.Names}}'`
+        for name in $names; do
+            # One that ended meanwhile is no longer there to ask.
+            dir=`docker container inspect --format "$format" $name` || continue
+            if [ "$dir" -ef . ]; then
+                docker rm -f $rm_options $name
+            fi
+        done
+    } 2>&1 | part_print containers
+fi
+
+{
+    git reset --hard HEAD
+    $as_owner git clean -ffdx
+} 2>&1 | part_print git
+```
+
+- `-ef` compares the folders and not their paths: Docker Compose writes the
+  path as it was typed, through a link too.
+- Without `--depend` podman keeps a container that another one `depends_on`.
+  Docker has no such option and needs none.
+- Where ending a container loses work, `bin/clean` names it and stops, before
+  it deletes anything.
+
+A container started with `docker run` has no such label. It is the project's
+when it has `data/` mounted, here at `/app/data`, so two lines differ:
+
+```bash
+        format='{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Source}}{{end}}{{end}}'
+            if [ "$dir" -ef data ]; then
+```
+
+Look for `data/`, not for the checkout itself: an agent's box has the whole
+checkout mounted, and the agent would lose its session.
 
 ## What proves a fresh clone
 
@@ -131,4 +205,10 @@ once.
 
 Try it in a second clone, not in the one that holds your work, and commit
 there first whatever you are trying: an uncommitted `bin/clean` deletes
-itself, and puts the old `bin/configure` back.
+itself, and puts the old `bin/configure` back. The clone's containers are at
+work then, started with the same `HOME`: podman without root shows no others,
+and `bin/clean` would end none and still succeed.
+
+Where agents work, the project's `AGENTS.md` says what `bin/clean` deletes,
+and that no agent runs it in the folder it works in: agents leave their work
+uncommitted, and the name reads like `make clean`.
