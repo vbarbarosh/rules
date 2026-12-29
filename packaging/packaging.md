@@ -68,6 +68,19 @@ will do all of this. Feel free to use and tweak it:
     trap 'echo -e "$EXIT_MESSAGE"' EXIT
     cd $scriptdir/..
 
+    # Prints a step's lines, each with the time since the script started and the
+    # name of the part; the time alone closes the part (PROJ-33).
+    function part_print
+    {
+        local line now
+        while IFS= read -r line || [ -n "$line" ]; do
+            now=$SECONDS
+            printf '[%02d:%02d %s] %s\n' $((now / 60)) $((now % 60)) "$1" "$line"
+        done
+        now=$SECONDS
+        printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
+    }
+
     case "${1-}"  in
     major|minor|patch)
         ;;
@@ -90,17 +103,17 @@ will do all of this. Feel free to use and tweak it:
     fi
 
     # Increase a version without commiting it and making a tag
-    npm version $1 --no-git-tag-version
+    npm version $1 --no-git-tag-version 2>&1 | part_print version
     version=$(node -p 'require("./package.json").version')
     # Put the version and the date over the new lines
     sed -i "s,^## Unreleased$,&\n\n## $version · $(date +%Y/%m/%d)," CHANGELOG.md
     # Rebuild dist
     rm -rf build
-    npm run build
+    npm run build 2>&1 | part_print build
     rm -rf dist
     cp -r build dist
     git add package.json package-lock.json CHANGELOG.md dist
-    git commit -m "release: v$version"
+    git commit -m "release: v$version" 2>&1 | part_print git
     # Create a tag
     git tag "v$version"
 

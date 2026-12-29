@@ -19,6 +19,7 @@ set up, run, tested and built the same way, whatever its language
 | `bin/build`      | `bb`  | builds the project into `build/`                |
 | `bin/run`        | `rr`  | starts the program                              |
 | `bin/configure`  |       | makes a fresh checkout ready to work in         |
+| `bin/clean`      |       | deletes everything that is not committed        |
 | `bin/test`       | `tt`  | runs the tests                                  |
 | `bin/watch`      | `ww`  | rebuilds on every change                        |
 | `bin/release`    |       | releases a new version: builds, commits `dist/` |
@@ -34,7 +35,7 @@ alias tt='bin/test'
 alias ww='bin/watch'
 ```
 
-`bin/configure`, `bin/release` and `bin/self-check` have none.
+`bin/configure`, `bin/clean`, `bin/release` and `bin/self-check` have none.
 
 ## bin/build · bb
 
@@ -49,9 +50,17 @@ Starts the program. In a node.js project it wraps `npm start`.
 ## bin/configure
 
 Makes a fresh checkout ready for development: the only command to run after
-`git pull` (PROJ-02). Every question it may ask, the `sudo` password
-included, comes at the very start, before any work
+`git pull` (PROJ-02). It sets up everything, what the project needs to run
+and what it takes to work on it. Every question it may ask, the `sudo`
+password included, comes at the very start, before any work
 ([configure.md](configure.md)).
+
+## bin/clean
+
+Deletes everything that is not committed, with no exception:
+`node_modules/`, `build/`, caches, `.env` and `data/` too. What is left is a
+fresh clone, and `bin/configure` alone makes it work again (PROJ-32,
+[clean.md](clean.md)).
 
 ## bin/test · tt
 
@@ -77,6 +86,12 @@ prefixed with its name, so a failure says what to fix. It changes
 nothing, only reads and reports. It is the last step of `bin/build`
 (PROJ-30), and the first of the run when the host may differ from the
 build. The glossary's [Self-check](../glossaries/testing.md) says more.
+
+## What they print
+
+A script that does work shows the time and the part on every line,
+`[00:04 npm]`, `bin/configure` first (PROJ-33,
+[script_output.md](script_output.md)).
 
 ## Why wrappers
 

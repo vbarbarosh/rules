@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="600" fill="#16181b"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#9db2ff" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#d3d1c9" font-size="40" font-weight="700">Every line shows its time and its part</text>
+<text x="48" y="108" fill="#92958c" font-size="22">one clock for the whole run; bin/templ has the function, part_print</text>
+<rect x="60" y="160" width="750" height="360" rx="10" fill="#1d2024" stroke="#4a4f57" stroke-width="2"/>
+<text x="84" y="204" fill="#92958c" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">$ bin/configure</text>
+<text x="84" y="248" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:04</tspan> <tspan fill="#72d39c">npm</tspan>] added 183 packages, and audited 184 packages</text>
+<text x="84" y="284" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:04</tspan> <tspan fill="#72d39c">npm</tspan>] 50 packages are looking for funding</text>
+<text x="84" y="320" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:04</tspan>]</text>
+<text x="84" y="356" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:05</tspan> <tspan fill="#72d39c">chromium</tspan>] Downloading Chrome for Testing 159.0.8154.6</text>
+<text x="84" y="392" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:09</tspan> <tspan fill="#72d39c">chromium</tspan>] |■■■■■■■■■■          |  50% of 199.3 MiB</text>
+<text x="84" y="428" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:15</tspan> <tspan fill="#72d39c">chromium</tspan>] Chrome for Testing 159.0.8154.6 downloaded</text>
+<text x="84" y="464" fill="#d3d1c9" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">[<tspan fill="#9db2ff">00:24</tspan>]</text>
+<text x="84" y="500" fill="#72d39c" font-size="19" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">bin/configure succeeded</text>
+<text x="856" y="252" fill="#9db2ff" font-size="21" font-weight="700">the time</text>
+<text x="856" y="280" fill="#92958c" font-size="18">since the script started</text>
+<text x="856" y="338" fill="#72d39c" font-size="21" font-weight="700">the part</text>
+<text x="856" y="366" fill="#92958c" font-size="18">the step the line belongs to</text>
+<text x="856" y="440" fill="#d3d1c9" font-size="21" font-weight="700">the time alone</text>
+<text x="856" y="468" fill="#92958c" font-size="18">closes a part; the last one is</text>
+<text x="856" y="492" fill="#92958c" font-size="18">how long the whole run took</text>
+<text x="48" y="568" fill="#92958c" font-size="21">A slow step is seen while it runs, and so is one that hangs.</text>
+</svg>

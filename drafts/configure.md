@@ -9,15 +9,21 @@
 
 # bin/configure
 
-`bin/configure` makes a checkout ready in one run. Whatever the project needs
-it does itself, including the steps that need `sudo`.
+`bin/configure` makes a checkout ready in one run. It sets up everything,
+what the project needs to run and what it takes to work on it, the steps
+that need `sudo` included. After a `git pull`, in a fresh clone and after
+[`bin/clean`](clean.md) it is the one command to run (PROJ-02).
+
+Each step is a part of its output, and every line shows the time
+(PROJ-33, [script_output.md](script_output.md)).
 
 ## Questions come first
 
 Every question the script may ask — the `sudo` password, a choice, a key — is
 asked at the very start, before any work. Once the work has started there are
 no more questions: everything is settled. The script never stops halfway,
-waiting for a password.
+waiting for a password, and no question is asked inside a part, where it
+would not show.
 
 So the script first works out what the run will need. When a step will need
 `sudo`, it takes it up front with `sudo -v`, and the later `sudo` calls reuse
@@ -40,7 +46,7 @@ if [ "$wanted" != "$installed" ] || [ "`stat -c %U:%a $sandbox 2>/dev/null`" != 
     sudo -v
 fi
 
-npm install
+npm install 2>&1 | part_print npm
 
 if [ "`stat -c %U:%a $sandbox`" != "root:4755" ]; then
     sudo -n chown root:root $sandbox

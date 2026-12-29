@@ -10,7 +10,8 @@ scriptname=`basename $script`
 
 # The lines above stay in every script (PROJ-15). Keep what follows only
 # if the script needs it: the colors, the exit message, the temporary
-# directory and its trap; the four echo lines only show the variables.
+# directory and its trap, part_print; the four echo lines only show the
+# variables.
 
 BLACK="\e[30m" RED="\e[31m" GREEN="\e[32m" YELLOW="\e[33m" BLUE="\e[34m"
 PURPLE="\e[35m" CYAN="\e[36m" WHITE="\e[37m" RESET="\e[0m"
@@ -23,9 +24,24 @@ tempdir=`mktemp -d -t tmp.XXXXXXXXXX`
 trap 'rm -rf $tempdir; echo -e "$EXIT_MESSAGE"' EXIT
 cd $tempdir
 
-echo script=$script
-echo scriptdir=$scriptdir
-echo scriptname=$scriptname
-echo tempdir=$tempdir
+# Prints a step's lines, each with the time since the script started and the
+# name of the part; the time alone closes the part (PROJ-33).
+function part_print
+{
+    local line now
+    while IFS= read -r line || [ -n "$line" ]; do
+        now=$SECONDS
+        printf '[%02d:%02d %s] %s\n' $((now / 60)) $((now % 60)) "$1" "$line"
+    done
+    now=$SECONDS
+    printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
+}
+
+{
+    echo script=$script
+    echo scriptdir=$scriptdir
+    echo scriptname=$scriptname
+    echo tempdir=$tempdir
+} 2>&1 | part_print variables
 
 EXIT_MESSAGE="${GREEN}bin/templ succeeded${RESET}"

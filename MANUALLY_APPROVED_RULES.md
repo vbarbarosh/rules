@@ -1240,3 +1240,29 @@ notice, written in that change's commit, and the agent maintains it.
 `bin/release` puts the version over the lines. The file's rule stands in the
 REL group, after REL-06; the commit's in the GIT group, after GIT-05. An
 existing project is given its file as work of its own (CORE-01).
+
+## MP-110 — bin/configure sets up everything; bin/clean deletes all that is not committed
+
+**Scope:** PROJ-01, PROJ-02, PROJ-18, PROJ-32, [clean](drafts/clean.md),
+[configure](drafts/configure.md), [bin scripts](drafts/bin.md),
+[project layout](drafts/layout.md), [data](drafts/data.md).
+**Approved:** 2026-12-26.
+
+`bin/configure` sets up everything: what the project needs to run, and what
+it takes to work on it. `bin/clean` deletes everything that is not
+committed, `node_modules/`, builds, caches, even `.env`, without exception:
+the same as deleting the directory and cloning the repository again. It
+stands in the PROJ group, after PROJ-31.
+
+## MP-111 — A script's lines show the time and the part
+
+**Scope:** PROJ-33, PROJ-15, [the output of a script](drafts/script_output.md),
+[bin/templ](bin/templ), [packaging](packaging/packaging.md).
+**Approved:** 2026-12-26.
+
+Every line a script prints while it works shows the time since the script
+started, one clock for the whole run, and the work is split into logical
+parts, as in
+[receipt-camera](https://github.com/vbarbarosh/receipt-camera/blob/master/bin/configure).
+The `bin/configure` of every project comes first; then any command or
+program that does work. It stands in the PROJ group, after PROJ-32.
