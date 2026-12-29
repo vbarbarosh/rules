@@ -88,6 +88,40 @@ fi
 - `git clean` works in the folder it is started in, so the script goes to the
   project's root first.
 
+## A folder git cannot delete
+
+`git clean` deletes as you, so a folder of another user stays, and so does one
+that lets nobody write. Containers leave both under `data/`: a database's
+files, podman's image store. git says "Permission denied", deletes the rest
+and fails, and fails again on every later run.
+
+In a project whose containers write there, the `git clean` line of `bin/clean`
+runs as somebody who can delete it all:
+
+| The containers run in | The line                         |
+|-----------------------|----------------------------------|
+| podman, without root  | `podman unshare git clean -ffdx` |
+| docker                | `sudo git clean -ffdx`           |
+
+- The containers are ended first: one that still runs goes on without its
+  files, and holds its name.
+- `git reset` stays as it is: under `sudo`, the files it puts back would
+  belong to root.
+- With `sudo`, a `sudo -v` before the part asks for the password (PROJ-17).
+- A folder of your own that lets nobody write needs only `chmod -R u+w`.
+
+## What proves a fresh clone
+
+Two commands, and both print nothing:
+
+```bash
+git status --short     # an edit, a file deleted, a new one
+git clean -ndffx       # an ignored file, an empty folder
+```
+
+One is not enough. `git status` names no empty folder, not even with
+`--ignored`, and `git clean` names no edit.
+
 ## Its pair, bin/configure
 
 After `bin/clean`, `bin/configure` alone makes the project work again, as
