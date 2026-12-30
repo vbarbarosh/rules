@@ -1317,6 +1317,8 @@ provided under another's key takes that one's names.
 It stands in the VUE group, after VUE-25. Existing code is not rewritten
 for it (CORE-01).
 
+**Clarified:** 2026-12-30 by MP-117, only others call a public method.
+
 ## MP-115 — An event handler returns nothing
 
 **Scope:** VUE-27, [Vue components](vue2/vue-components.md), the sample of
@@ -1345,3 +1347,19 @@ to be awaited later, is not thrown away.
 
 It stands in the FLOW group, after FLOW-16: it holds in every file. Existing
 code is not rewritten for it (CORE-01).
+
+## MP-117 — Only others call a public method
+
+**Scope:** VUE-26, [Vue components](vue2/vue-components.md); clarifies
+MP-114.
+**Approved:** 2026-12-30.
+
+A component never calls its own public method, neither in its script nor in
+its template. What it needs too is a plain method that does the work, and
+the public one is a thin wrapper over it: `card_body__refresh` awaits
+`this.refresh()` and does nothing else. The prefix says that others call the
+method, a plain name that only this file does; called from both sides, the
+name says neither.
+
+A wrapper is not made without need: a public method that only others call
+does the work itself.

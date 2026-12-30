@@ -147,7 +147,7 @@ How a program handles its errors, on a page of its own:
 - [vue2/vue-button.md](../vue2/vue-button.md) — one button, one class
 - [vue2/vue-slider.md](../vue2/vue-slider.md) — thumb position is `0 .. 100%`
 - [vue2/vue-svg-icon.md](../vue2/vue-svg-icon.md) — one `svg-icon-*.vue` per icon, `currentColor`
-- [vue2/vue-components.md](../vue2/vue-components.md) — option order; the order of methods; a public method is `<component_name>__<method_name>`; `click_*` handlers named after the UI part, returning nothing; a piece shown in two places is a `<kind>-*` component
+- [vue2/vue-components.md](../vue2/vue-components.md) — option order; the order of methods; a public method is `<component_name>__<method_name>`, called only by others; `click_*` handlers named after the UI part, returning nothing; a piece shown in two places is a `<kind>-*` component
 
 ## Natural Pairs
 

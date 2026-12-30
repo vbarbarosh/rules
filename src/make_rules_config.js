@@ -66,6 +66,7 @@ function make_rules_config(options = {})
                 'vue/v-on-style': ['error', 'longform'],
                 'vue/no-use-v-if-with-v-for': 'error',
                 'rules/vue-handler-return': 'error',
+                'rules/vue-public-method': 'error',
                 'rules/vue-class-order': ['error', {app_prefixes, check_dynamic: options.check_dynamic !== false}],
                 'rules/vue-layout-classes': options.layout_patterns ? ['error', {layout_patterns: options.layout_patterns}] : 'error',
                 'rules/vue-hashtag-syntax': 'error',

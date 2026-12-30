@@ -213,6 +213,12 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
     invalid: [],
 });
 
+// Read in a .vue file alone, the script together with its template.
+tester.run('vue-public-method', plugin.rules['vue-public-method'], {
+    valid: ['const card_body = {created: function () { this.card_body__refresh(); }, methods: {card_body__refresh: function () {}}};'],
+    invalid: [],
+});
+
 tester.run('catch-ignore', plugin.rules['catch-ignore'], {
     valid: [
         'promise.catch(ignore);',

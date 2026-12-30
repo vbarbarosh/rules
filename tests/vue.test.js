@@ -67,6 +67,30 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
     ],
 });
 
+tester.run('vue-public-method', plugin.rules['vue-public-method'], {
+    valid: [
+        render_component('created: async function () { await this.refresh(); }, methods: {card_body__refresh: async function () { await this.refresh(); }, refresh: async function () {}}', 'v-on:click="refresh"'),
+        render_component('methods: {card_page__show: function () { this.$refs.body.card_body__refresh(); this.card_body.card_body__refresh(); }}', 'v-on:click="$refs.body.card_body__refresh()"'),
+        // A tree's node calls the ones in it: others, of its own kind
+        render_component('methods: {tree_node__close: function () { this.$refs.child.tree_node__close(); this.parent.tree_node__close(); }}', 'v-on:click="$refs.child.tree_node__close()"'),
+        render_component('created: function () { this.__init(); }, methods: {__init: function () {}}', 'v-on:click="__init"'),
+        render_component('methods: {\'card_body__refresh\': function () { this.$emit(\'card_body__refresh\'); }}'),
+        render_component('data: function () { return {card_body__uid: null}; }, watch: {card_body__uid: \'refresh\'}, methods: {refresh: function () { this.card_body__uid = 1; }}', 'v-bind:title="card_body__uid"'),
+    ],
+    invalid: [
+        {code: render_component('created: async function () { await this.card_body__refresh(); }, methods: {card_body__refresh: async function () {}}'), errors: [{messageId: 'own', data: {name: 'card_body__refresh'}, line: 3}]},
+        {code: render_component('computed: {rows: function () { return this.card_body__rows(); }}, methods: {card_body__rows: function () { return []; }}'), errors: 1},
+        {code: render_component('methods: {card_body__open: function () { this.card_body__refresh(); }, card_body__refresh: function () {}}'), errors: [{messageId: 'own', data: {name: 'card_body__refresh'}}]},
+        {code: render_component('methods: {card_body__refresh: function () {}, listen: function () { const _this = this; window.addEventListener(\'focus\', this.card_body__refresh); setTimeout(function () { _this.card_body__refresh(); }); }}'), errors: 2},
+        {code: render_component('methods: {card_body__refresh: function () {}, search: debounce(function () { this.card_body__refresh(); }, 300)}'), errors: 1},
+        {code: render_component('watch: {uid: \'card_body__refresh\', page: {immediate: true, handler: \'card_body__refresh\'}}, methods: {card_body__refresh: function () {}}'), errors: 2},
+        {code: render_component('methods: {card_body__refresh: function () {}}', 'v-on:click="card_body__refresh"'), errors: [{messageId: 'own', data: {name: 'card_body__refresh'}, line: 1, column: 26}]},
+        {code: render_component('methods: {card_body__refresh: function () {}}', 'v-on:click="is_open = false; card_body__refresh()" v-on:focus="this.card_body__refresh()"'), errors: 2},
+        {code: render_component('methods: {\'card_body__title\': function () { return this.title; }}', 'v-bind:title="card_body__title()"'), errors: 1},
+        {code: render_component('methods: {card_body__refresh}', 'v-on:click="card_body__refresh"'), errors: 1},
+    ],
+});
+
 tester.run('vue-class-order', plugin.rules['vue-class-order'], {
     valid: [
         '<template><div class="flex-row-c gap5 ph10 pv5 w100 br4 fs11 fw5 lh12 nowrap app-shadow #-foo #-active" /></template>',

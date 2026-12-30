@@ -86,24 +86,41 @@ marks none of them.
 
 1. **Public methods stand first in `methods`,** above the listed names too.
    One below them is called in its component alone: it can be renamed, or
-   its arguments changed, by reading that one file. The first call from
-   outside renames it, in the component too, and moves it up: one method,
-   one name.
-2. **`refresh` has the same name in every component** (FN-10), so a parent
-   calls a second method, which calls it:
+   its arguments changed, by reading that one file.
+2. **Only others call a public method.** The component itself never does,
+   neither in its script nor in its template. What it needs too is a plain
+   method that does the work, and the public one is a thin wrapper over
+   it. In `card-body.vue`:
 
-       card_body__refresh: async function () {
-           await this.refresh();
+       methods: {
+           card_body__refresh: async function () {
+               await this.refresh();
+           },
+           refresh: async function () {
+               // ...
+           },
+       },
+       created: async function () {
+           await this.card_body__refresh();   ✗ no
+           await this.refresh();              ✓ yes
        },
 
-3. **A handler keeps its name too** (VUE-16), and nobody calls it from
-   outside: `click_approve` calls `card_header__approve`, and so does the
-   parent.
-4. **An element and a library's component keep the names they have:**
+   The prefix says that others call the method; a plain name, that only
+   this file does. Called from both sides, the name says neither. So a
+   search of `card-body.vue` for `card_body__` finds the definitions of
+   its public methods, and nothing else.
+3. **No wrapper without need.** A public method that only others call does
+   the work itself, as `card_header__foo` does. Once the component needs it
+   too, the work moves into a plain method, and those who call the public
+   one notice nothing.
+4. **A handler keeps its name** (VUE-16), and nobody calls it from outside.
+   What the parent needs too is a plain method, `approve`, which
+   `click_approve` and `card_header__approve` both call.
+5. **An element and a library's component keep the names they have:**
    `this.$refs.email.focus()` is right for an `<input>` and for an
    `<el-input>`. With the ref on a component of the project, it is
    `this.$refs.email.app_input_email__focus()`.
-5. **A caller that cannot know which component it holds** calls one name
+6. **A caller that cannot know which component it holds** calls one name
    that all of them have, after their kind. It stands first in `methods`
    too:
 

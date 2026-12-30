@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="722" viewBox="0 0 1200 722" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="722" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="wrong" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">Only others call a public method</text>
+<text x="48" y="108" fill="#686a61" font-size="22">what the component needs too is a plain method, and the public one calls it</text>
+<text x="60" y="162" fill="#b2341f" font-size="20" font-weight="700">✗ the component calls it too</text>
+<rect x="60" y="180" width="510" height="492" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="84" y="220" fill="#686a61" font-size="17">another component</text>
+<rect x="84" y="230" width="462" height="46" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="315" y="259" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">this.$refs.body.<tspan fill="#2743b8" font-weight="700">card_body</tspan>__refresh()</text>
+<line x1="315" y1="284" x2="315" y2="324" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="84" y="320" fill="#686a61" font-size="17">card-body.vue</text>
+<rect x="84" y="332" width="462" height="214" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="85" y="333" width="460" height="102" rx="7" fill="#e2e7fb"/>
+<text x="136" y="366" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#2743b8" font-weight="700">card_body</tspan>__refresh: async function () {</text>
+<text x="177" y="394" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="136" y="422" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<text x="136" y="468" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">created: async function () {</text>
+<text x="177" y="496" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">await this.<tspan fill="#b2341f" font-weight="700">card_body__refresh</tspan>();</text>
+<text x="136" y="524" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<path d="M168 491 H108 Q98 491 98 481 V371 Q98 361 108 361 H126" fill="none" stroke="#b2341f" stroke-width="1.75" stroke-linecap="round" marker-end="url(#wrong)"/>
+<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓ the component calls the plain one</text>
+<rect x="630" y="180" width="510" height="492" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="654" y="220" fill="#686a61" font-size="17">another component</text>
+<rect x="654" y="230" width="462" height="46" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="885" y="259" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" text-anchor="middle">this.$refs.body.<tspan fill="#2743b8" font-weight="700">card_body</tspan>__refresh()</text>
+<line x1="885" y1="284" x2="885" y2="324" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="654" y="320" fill="#686a61" font-size="17">card-body.vue</text>
+<rect x="654" y="332" width="462" height="316" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="655" y="333" width="460" height="102" rx="7" fill="#e2e7fb"/>
+<text x="706" y="366" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#2743b8" font-weight="700">card_body</tspan>__refresh: async function () {</text>
+<text x="747" y="394" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">await this.refresh();</text>
+<text x="706" y="422" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<text x="706" y="468" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">refresh: async function () {</text>
+<text x="747" y="496" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="706" y="524" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<text x="706" y="570" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">created: async function () {</text>
+<text x="747" y="598" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">await this.<tspan fill="#1a7443" font-weight="700">refresh</tspan>();</text>
+<text x="706" y="626" fill="#191a17" font-size="17" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<path d="M738 389 H678 Q668 389 668 399 V453 Q668 463 678 463 H696" fill="none" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M738 593 H678 Q668 593 668 583 V473 Q668 463 678 463 H696" fill="none" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>
