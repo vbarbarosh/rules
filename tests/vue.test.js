@@ -8,6 +8,18 @@ RuleTester.it = test.it;
 
 const tester = new RuleTester({languageOptions: {parser: vue_parser, ecmaVersion: 'latest', sourceType: 'module'}});
 
+tester.run('operator-spacing', plugin.rules['operator-spacing'], {
+    valid: [
+        '<template><div v-bind:style="{left: px(i*HEIGHT)}" v-bind:max="(count - 1)" v-on:click="x = a/2" /></template>',
+        '<template><p>{{ a /* reason */ * b }} a * b</p></template>',
+    ],
+    invalid: [
+        {code: '<template><div v-bind:max="(count-1)" /></template>', output: '<template><div v-bind:max="(count - 1)" /></template>', errors: [{messageId: 'space', column: 34}]},
+        {code: '<template><p>{{ scale * 100 }}%</p></template>', output: '<template><p>{{ scale*100 }}%</p></template>', errors: [{messageId: 'tight', column: 23}]},
+        {code: '<template><p v-on:click="x=1" /></template>\n<script>\n    const a = b / 2;\n</script>', output: '<template><p v-on:click="x = 1" /></template>\n<script>\n    const a = b/2;\n</script>', errors: [{messageId: 'space', line: 1}, {messageId: 'tight', line: 3}]},
+    ],
+});
+
 tester.run('vue-class-order', plugin.rules['vue-class-order'], {
     valid: [
         '<template><div class="flex-row-c gap5 ph10 pv5 w100 br4 fs11 fw5 lh12 nowrap app-shadow #-foo #-active" /></template>',

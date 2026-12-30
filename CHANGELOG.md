@@ -6,6 +6,7 @@
 - New check, `vocabulary`: a word not used in names, `process()`, `err`
 - New check, `name-grammar`: a data name called as a function, `users_by_uid()`
 - New check, `catch-ignore`: an empty function given to `.catch()`; write `.catch(ignore)`
+- `operator-spacing` reads the expressions of a Vue template too
 - A stylesheet that does not parse is an error; it used to pass
 - Node scripts with no extension are read, those in `bin/` among them
 - `return-out` no longer counts what a nested function returns

@@ -1,12 +1,15 @@
 function operator_spacing(context)
 {
     const source = context.sourceCode;
-    function check(node) {
+    const services = source.parserServices;
+
+    // The tokens are the script's, or those of a Vue component's template.
+    function check(node, tokens) {
         const tight = ['*', '/', '**'].includes(node.operator);
-        const token = source.getTokenAfter(node.left, v => v.value === node.operator);
-        const before = source.getTokenBefore(token);
-        const after = source.getTokenAfter(token);
-        if (source.getCommentsInside(node).some(v => (v.range[0] >= before.range[1]) && (v.range[1] <= after.range[0]))) {
+        const token = tokens.getTokenAfter(node.left, v => v.value === node.operator);
+        const before = tokens.getTokenBefore(token);
+        const after = tokens.getTokenAfter(token);
+        if (tokens.commentsExistBetween(before, after)) {
             return;
         }
         const gaps = [];
@@ -35,7 +38,19 @@ function operator_spacing(context)
             });
         }
     }
-    return {BinaryExpression: check, LogicalExpression: check, AssignmentExpression: check};
+    const script_visitor = visitor_from_tokens(source);
+    if (!services.defineTemplateBodyVisitor) {
+        return script_visitor;
+    }
+    return services.defineTemplateBodyVisitor(visitor_from_tokens(services.getTemplateBodyTokenStore()), script_visitor);
+
+    function visitor_from_tokens(tokens) {
+        return {
+            BinaryExpression: v => check(v, tokens),
+            LogicalExpression: v => check(v, tokens),
+            AssignmentExpression: v => check(v, tokens),
+        };
+    }
 }
 
 module.exports = {
