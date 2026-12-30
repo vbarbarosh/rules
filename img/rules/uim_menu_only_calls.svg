@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="596" viewBox="0 0 1200 596" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="596" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">A menu only shows the state and calls functions</text>
+<text x="48" y="108" fill="#686a61" font-size="22">no implementation in it: a click on an item is one call</text>
+<text x="60" y="162" fill="#b2341f" font-size="20" font-weight="700">✗ each menu has its own code</text>
+<rect x="60" y="180" width="510" height="366" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="84" y="218" fill="#686a61" font-size="17">a menu</text>
+<rect x="84" y="230" width="160" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="90" y="306" width="148" height="34" rx="5" fill="#e2e7fb"/>
+<text x="104" y="260" fill="#191a17" font-size="18">Open</text>
+<text x="104" y="293" fill="#191a17" font-size="18">Rename</text>
+<text x="104" y="329" fill="#191a17" font-size="18">Delete</text>
+<line x1="252" y1="323" x2="336" y2="323" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="344" y="230" width="202" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="368" y="268" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{</text>
+<text x="411" y="294" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="368" y="320" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<text x="84" y="390" fill="#686a61" font-size="17">a context menu</text>
+<rect x="84" y="402" width="160" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="90" y="478" width="148" height="34" rx="5" fill="#e2e7fb"/>
+<text x="104" y="432" fill="#191a17" font-size="18">Open</text>
+<text x="104" y="465" fill="#191a17" font-size="18">Rename</text>
+<text x="104" y="501" fill="#191a17" font-size="18">Delete</text>
+<line x1="252" y1="495" x2="336" y2="495" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="344" y="402" width="202" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="368" y="440" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{</text>
+<text x="411" y="466" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="368" y="492" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓ every menu calls the same function</text>
+<rect x="630" y="180" width="510" height="366" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="654" y="218" fill="#686a61" font-size="17">a menu</text>
+<rect x="654" y="230" width="160" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="660" y="306" width="148" height="34" rx="5" fill="#e2e7fb"/>
+<text x="674" y="260" fill="#191a17" font-size="18">Open</text>
+<text x="674" y="293" fill="#191a17" font-size="18">Rename</text>
+<text x="674" y="329" fill="#191a17" font-size="18">Delete</text>
+<line x1="822" y1="323" x2="886" y2="371" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="654" y="390" fill="#686a61" font-size="17">a context menu</text>
+<rect x="654" y="402" width="160" height="116" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="660" y="478" width="148" height="34" rx="5" fill="#e2e7fb"/>
+<text x="674" y="432" fill="#191a17" font-size="18">Open</text>
+<text x="674" y="465" fill="#191a17" font-size="18">Rename</text>
+<text x="674" y="501" fill="#191a17" font-size="18">Delete</text>
+<line x1="822" y1="495" x2="886" y2="447" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="894" y="338" width="222" height="142" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="914" y="375" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-weight="700">file_delete(file)</text>
+<text x="914" y="403" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">{</text>
+<text x="957" y="429" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">// ...</text>
+<text x="914" y="455" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">}</text>
+</svg>

@@ -1281,3 +1281,13 @@ program that does work. It stands in the PROJ group, after PROJ-32.
 projects: old ones are not reworked for it. The recommendation for an old
 project is to leave a symbolic link, `ln -s data/env .env`. It replaces the
 `.env` of the layout notes, and MP-33's "these rules set nothing for it".
+
+## MP-113 — A menu only shows the state and calls functions
+
+**Scope:** UIM-16, [menus](drafts/menus.md).
+**Approved:** 2026-12-30.
+
+A menu, a context menu too, is UI alone: a list that shows the current
+state and calls functions that already exist. No implementation is written
+in it: a click on an item calls a function. It stands in the UIM group,
+after UIM-15. Existing code is not rewritten for it (CORE-01).

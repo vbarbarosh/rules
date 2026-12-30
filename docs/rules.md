@@ -3,7 +3,7 @@
 Every rule in this repository, stated once, in one table. Each row cites the
 document it came from; that document stays the source of truth.
 
-306 rules · 18 groups · 70 sources · filterable version: [rules.html](rules.html)
+307 rules · 18 groups · 71 sources · filterable version: [rules.html](rules.html)
 
 How a screen moves has a page of its own: [animations.md](animations.md).
 How a system is built too, its rules still settling: [system.md](system.md).
@@ -38,7 +38,7 @@ In the canonical forms, `✓` and `✗` are verdicts, not code.
 | SQL | SQL queries | 6 | MySQL: upper-case keywords; the query laid out like code. | `*.sql` `*.php` |
 | VUE | Vue 2 | 25 | Components that behave like the platform. | `*.vue` |
 | UI | UI appearance | 11 | How a screen looks. | `*.css` `*.scss` `*.sass` `*.vue` `*.html` |
-| UIM | UI mechanics | 15 | How a screen works. | `*.vue` `*.html` |
+| UIM | UI mechanics | 16 | How a screen works. | `*.vue` `*.html` |
 | DOC | Writing the rules | 16 | How a document in this repo is built. | `*.md` |
 | LINT | Stated by the linter | 11 | Rules that only LINTING.md and the preset spell out. | `*.js` `*.cjs` `*.mjs` `*.vue` `*.css` `*.scss` `*.sass` `*.html` `bin/*` |
 
@@ -339,6 +339,7 @@ In the canonical forms, `✓` and `✗` are verdicts, not code.
 | UIM-13 | **Show only what works.** A control the app already knows will fail is not drawn as if it would work: an expired option, the button of an ended chat, an action the user has no right to. Nobody presses a button to be told "Sorry, this has expired". | ![a support chat: on the left End chat answers Sorry, this option has timed out; on the right the expired options are gone and the reason is shown](../drafts/dead-controls.png) | [dead_controls.md](../drafts/dead_controls.md) |
 | UIM-14 | **Ask the action first: a dry run.** Every action can answer "would it work now?" without doing anything. The screen asks before drawing the control, and again whenever the answer can change; a button that expires on screen changes at that moment, not on the next click. | <pre>can_end_chat(chat) → false<br>→ no End chat button</pre> ![can_end_chat(chat) is asked before drawing: true shows End chat, false draws none; a button that says Sorry after the click beside it](../img/rules/uim_dry_run.svg) | [dead_controls.md](../drafts/dead_controls.md) |
 | UIM-15 | **No means hidden, or disabled with the reason on it.** Hide what nobody would look for there; disable what the user expects in its place, with the reason written on it or beside it. Never a control whose only answer comes after the click. | `Expired yesterday at 10:51` ![A control hidden where nobody looks for it, or disabled with Expired yesterday at 10:51 beside it; a Sorry after the click beside that](../img/rules/uim_hidden_or_disabled_with_reason.svg) | [dead_controls.md](../drafts/dead_controls.md) |
+| UIM-16 | **A menu only shows the state and calls functions.** A menu, a context menu too, is UI alone: a list that shows the current state and calls functions that already exist. No implementation is written in it: a click on an item is one call. Otherwise the same action is written one way in this menu, another way in that one, and a third way somewhere else. | <pre>click_delete: async function () {   ✗ no<br>    const pos = this.files.indexOf(this.file);<br>    this.files.splice(pos, 1);<br>    await axios.delete(this.file.url);<br>},<br><br>click_delete: function () {         ✓ yes<br>    file_delete(this.file);<br>},</pre> ![Delete in a menu and in a context menu: on the left each menu has its own code; on the right both call the same function, file_delete(file)](../img/rules/uim_menu_only_calls.svg) | [menus.md](../drafts/menus.md) |
 | **DOC** | **Writing the rules** — How a document in this repo is built. | | |
 | DOC-16 | **A text is written for a person.** The first rule of writing: a text is short, compact and to the point, with no filler. The point comes first, and every word is needed. | <pre>I would like to let you know that,<br>after looking into it, the build<br>works again now.                   ✗ no<br><br>The build works again.             ✓ yes</pre> ![The point buried in a greeting and a long preamble, beside the same point said alone: The build works again.](../img/rules/doc_text_for_a_person.svg) | [text_for_a_person.md](../drafts/text_for_a_person.md) |
 | DOC-01 | **A document has two halves.** The author writes the top half, compressed around what he already knows; the AI writes the bottom half, restating it for a reader who lacks that context. | ![A document as two stacked halves: the author's compressed notes on top, the AI's restated explanation below, each written by one of them](../img/rules/doc_two_halves.svg) | [WRITING.md](../drafts/WRITING.md) |

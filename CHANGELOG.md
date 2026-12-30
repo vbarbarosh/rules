@@ -30,6 +30,7 @@
 - New rule, PROJ-31: a favicon in the standard sizes
 - New rule, PROJ-32: `bin/clean` deletes everything not committed, as if the repository were cloned again
 - New rule, PROJ-33: every line a script prints shows its time and its part; `bin/templ` has the function
+- New rule, UIM-16: a menu only shows the state and calls functions; no implementation in it
 - New rules, ERR-01 to ERR-04, on a page of their own: [how a program handles its errors](docs/errors.md)
 - New rules, REL-07 and GIT-06: a project with releases keeps a changelog, its line written with the change
 - New guides for agents: review before the commit, keep the changelog

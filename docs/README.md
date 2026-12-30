@@ -24,7 +24,7 @@ It's just not written down.
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 306 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 307 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 
@@ -110,6 +110,7 @@ and keeping the reader's place. See the [UI mechanics group](rules.html#UIM).
 - [drafts/main_search.md](../drafts/main_search.md) — typing outside editable fields focuses the primary search and keeps the first character
 - [drafts/default_list_item.md](../drafts/default_list_item.md) — select the first actionable list item by default; Enter acts on it unless the user selects another
 - [drafts/dead_controls.md](../drafts/dead_controls.md) — show only what works: a control known to fail is hidden, or disabled with the reason on it
+- [drafts/menus.md](../drafts/menus.md) — a menu, a context menu too, only shows the current state and calls functions that already exist; no implementation in it
 
 ## Animations
 
