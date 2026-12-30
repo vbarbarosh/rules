@@ -1,5 +1,6 @@
 const is_catch_noop = require('../helpers/is_catch_noop');
 const is_error_callback = require('../helpers/is_error_callback');
+const is_options_method = require('../helpers/is_options_method');
 
 function tiny_arrows(context)
 {
@@ -62,23 +63,6 @@ function is_taken(scope, name)
 function is_noop(node, source)
 {
     return (node.body.body.length === 0) && (source.getCommentsInside(node.body).length === 0);
-}
-
-function is_options_method(node)
-{
-    const property = node.parent;
-    const table = property?.parent;
-    const option = table?.parent;
-    if ((property?.type !== 'Property') || (property.value !== node) || (table?.type !== 'ObjectExpression') || (option?.type !== 'Property') || (option.value !== table)) {
-        return false;
-    }
-    if (option.key.type === 'Identifier') {
-        return !option.computed && (option.key.name === 'methods');
-    }
-    if (option.key.type === 'TemplateLiteral') {
-        return (option.key.expressions.length === 0) && (option.key.quasis[0].value.cooked === 'methods');
-    }
-    return (option.key.type === 'Literal') && (option.key.value === 'methods');
 }
 
 module.exports = {

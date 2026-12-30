@@ -1316,3 +1316,32 @@ provided under another's key takes that one's names.
 
 It stands in the VUE group, after VUE-25. Existing code is not rewritten
 for it (CORE-01).
+
+## MP-115 — An event handler returns nothing
+
+**Scope:** VUE-27, [Vue components](vue2/vue-components.md), the sample of
+UIM-16 in [menus](drafts/menus.md).
+**Approved:** 2026-12-30.
+
+An event handler has no `return` with a value: a click takes no answer. An
+async function it calls is awaited, `await this.refresh();`, never
+`return this.refresh();`. A handler with nothing to do leaves by a bare
+`return;`. `return false` stops no event: `.prevent` and `.stop` in the
+template do.
+
+It stands in the VUE group, after VUE-26. Existing code is not rewritten for
+it (CORE-01).
+
+## MP-116 — An async call is awaited
+
+**Scope:** FLOW-17, [async calls](drafts/async_call_awaited.md).
+**Approved:** 2026-12-30.
+
+A call of an async function is always awaited, and the function around it is
+`async`. On a line of its own the call throws its promise away: the next
+line runs before the work is done, and its error is an unhandled rejection
+that no caller sees. A promise returned to a caller that awaits it, or kept
+to be awaited later, is not thrown away.
+
+It stands in the FLOW group, after FLOW-16: it holds in every file. Existing
+code is not rewritten for it (CORE-01).

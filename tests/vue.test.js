@@ -20,6 +20,53 @@ tester.run('operator-spacing', plugin.rules['operator-spacing'], {
     ],
 });
 
+tester.run('async-awaited', plugin.rules['async-awaited'], {
+    valid: [
+        render_component('created: async function () { await this.save(); }, methods: {save: async function () {}}'),
+        render_component('methods: {save: async function () {}, both: async function () { this.saving = this.save(); await Promise.all([this.save(), this.saving]); return this.save(); }}'),
+        render_component('methods: {save: async function () {}, leave: function () { this.save().catch(ignore); }}'),
+        render_component('methods: {save: function () {}, leave: function () { this.save(); this.load(); }}'),
+        render_component('methods: {save: async function () {}, leave: function () { this.api.save(); api.save(); this[save](); }}'),
+        render_component('methods: {[save]: async function () {}, leave: function () { this.save(); }}'),
+        render_component('methods: {save: async function () {}, leave: function () { const {api} = this; api.save(); }}'),
+        // The object made inside a method has a `this` and a `save` of its own
+        render_component('methods: {save: async function () {}, leave: function () { return {save: function () {}, done: function () { this.save(); }}; }}'),
+    ],
+    invalid: [
+        {code: render_component('methods: {save: async function () {}, leave: function () { this.save(); this.$emit(\'close\'); }}'), errors: [{messageId: 'await', data: {name: 'this.save'}}]},
+        {code: render_component('created: function () { this.load(); }, watch: {uid: {immediate: true, handler: function () { this.load(); }}}, methods: {\'load\': async function () {}}'), errors: 2},
+        {code: render_component('methods: {async save() {}, leave() { if (this.is_changed) { this.save?.(); } }}'), errors: 1},
+        {code: render_component('methods: {save: async function () {}, leave: function () { const _this = this; setTimeout(function () { _this.save(); }); setTimeout(() => { this.save(); }); }}'), errors: [{data: {name: '_this.save'}}, {data: {name: 'this.save'}}].map(v => ({messageId: 'await', ...v}))},
+    ],
+});
+
+tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
+    valid: [
+        render_component('methods: {click_save: async function () { if (!this.is_changed) { return; } await this.save(); }}', 'v-on:click="click_save"'),
+        render_component('methods: {click_save: function () { this.uids = this.items.filter(v => v.uid).map(function (item) { return item.uid; }); }}', 'v-on:click="click_save"'),
+        render_component('methods: {title: function () { return this.name; }}', 'v-bind:title="title()" v-on:click="click_save"'),
+        render_component('methods: {next_page: function (page) { return page + 1; }}', 'v-on:click="page = next_page(page)"'),
+        render_component('methods: {return: function () { return 1; }}', 'v-on:click="modal.return(false)"'),
+        // Asked before the handler is called, its answer is used
+        render_component('methods: {can_open: function () { return this.uid; }}', 'v-on:click="can_open() && open()" v-on:keydown="can_open() ? open() : null"'),
+        render_component('data: function () { return {}; }', 'v-on:click="data" v-on:input="" v-on:change'),
+        render_component('methods: {[click_save]: function () { return 1; }}', 'v-on:click="click_save"'),
+        '<script>\nexport default {methods: {click_save: function () { return 1; }}};\n</script>',
+    ],
+    invalid: [
+        {code: render_component('methods: {click_save: function () { return this.save(); }}', 'v-on:click="click_save"'), errors: [{messageId: 'value', data: {name: 'click_save'}, line: 3}]},
+        {code: render_component('methods: {click_row: async function (row) { if (row.is_open) { return false; } return await this.open(row); }}', 'v-on:click="click_row(row)"'), errors: 2},
+        {code: render_component('methods: {pick() { return this.item; }}', '@click="pick" @picked.once="pick()"'), errors: 1},
+        {code: render_component('methods: {pick: function () { return 1; }}', 'v-on:picked="v => pick(v)"'), errors: 1},
+        {code: render_component('methods: {pick: function () { return 1; }}', 'v-on:click="is_open = false; pick()"'), errors: 1},
+        {code: render_component('methods: {pick: function () { return 1; }}', 'v-on:click="is_open && pick()"'), errors: 1},
+        {code: render_component('methods: {open: function () { return 1; }, close: function () { return 2; }}', 'v-on:click="is_open ? close() : open()"'), errors: 2},
+        {code: render_component('methods: {pick: function () { return 1; }, drop: function () { return 2; }}', 'v-on:click="() => { pick(); }" v-on:drop="function (event) { drop(event); }"'), errors: 2},
+        {code: render_component('methods: {\'start\': function () { return 1; }, stop: function () { return 2; }}', 'v-on="{mousedown: start, mouseup: stop}"'), errors: 2},
+        {code: '<template><b v-on:click="click_save" /></template>\n<script>\nconst app_save = {methods: {click_save: function () { return 1; }}};\nexport default app_save;\n</script>', errors: 1},
+    ],
+});
+
 tester.run('vue-class-order', plugin.rules['vue-class-order'], {
     valid: [
         '<template><div class="flex-row-c gap5 ph10 pv5 w100 br4 fs11 fw5 lh12 nowrap app-shadow #-foo #-active" /></template>',
@@ -191,3 +238,9 @@ tester.run('style-rule-format', plugin.rules['style-rule-format'], {
         {code: '<style lang="sass">\n    .a, .b\n        color: red\n    .c\n        color: blue\n</style>', errors: [{messageId: 'selectors', line: 2, column: 5}, {messageId: 'blank', line: 4, column: 5}]},
     ],
 });
+
+// A component of these options, its template one element with these attributes
+function render_component(options, attributes = '')
+{
+    return `<template><b ${attributes} /></template>\n<script>\nexport default {${options}};\n</script>`;
+}

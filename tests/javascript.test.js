@@ -176,6 +176,43 @@ tester.run('error-name', plugin.rules['error-name'], {
     ],
 });
 
+tester.run('async-awaited', plugin.rules['async-awaited'], {
+    valid: [
+        'async function save() {}\nasync function main() { await save(); }',
+        'async function save() {}\nfunction main() { return save(); }',
+        'async function save() {}\nasync function main() { const saving = save(); await Promise.all([save(), saving]); }',
+        'async function save() {}\nfunction main() { save().catch(ignore); }',
+        // Nothing around a call at the module's level can be made async.
+        'async function main() {}\nmain();',
+        'function save() {}\nfunction main() { save(); }',
+        "import save from './save';\nfunction main() { save(); }",
+        // The same name, another function
+        'async function save() {}\nfunction main(save) { save(); }',
+        'async function save() {}\nfunction main() { const save = () => null; save(); }',
+        'async function* pages() {}\nfunction main() { pages(); }',
+        'let save = async function () {};\nsave = report;\nfunction main() { save(); }',
+        'const api = {save: async function () {}, main: function () { api.save(); this.save(); }};',
+        'function main() { save(); }',
+        {code: 'function main() { fetch(\'/\'); }', languageOptions: {globals: {fetch: 'readonly'}}},
+    ],
+    invalid: [
+        {code: 'async function save() {}\nfunction main() { save(); }', errors: [{messageId: 'await', data: {name: 'save'}, line: 2}]},
+        {code: 'async function main() { save(); async function save() {} }', errors: 1},
+        {code: 'const save = async function () {};\nconst load = async () => {};\nfunction main() { save(); load(); }', errors: 2},
+        {code: "async function save() {}\nserver.on('close', function () { save(); });\nserver.on('end', () => { save(); });", errors: 2},
+        {code: 'async function save() {}\nfunction main() { if (is_changed) { save(); } }', errors: 1},
+        // Written twice, the last one is called
+        {code: 'function save() {}\nasync function save() {}\nfunction main() { save(); }', languageOptions: {sourceType: 'script'}, errors: 1},
+        {code: 'const app_save = {methods: {save: async function () {}, leave: function () { this.save(); }}};', errors: [{data: {name: 'this.save'}, messageId: 'await'}]},
+    ],
+});
+
+// Without a template nothing is a handler.
+tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
+    valid: ['const app_save = {methods: {click_save: function () { return 1; }}};'],
+    invalid: [],
+});
+
 tester.run('catch-ignore', plugin.rules['catch-ignore'], {
     valid: [
         'promise.catch(ignore);',

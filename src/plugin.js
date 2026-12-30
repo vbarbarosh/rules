@@ -1,3 +1,4 @@
+const async_awaited = require('./rules/async_awaited');
 const block_layout = require('./rules/block_layout');
 const catch_ignore = require('./rules/catch_ignore');
 const comment_blank_line = require('./rules/comment_blank_line');
@@ -12,6 +13,7 @@ const style_rule_format = require('./rules/style_rule_format');
 const tiny_arrows = require('./rules/tiny_arrows');
 const vocabulary = require('./rules/vocabulary');
 const vue_class_order = require('./rules/vue_class_order');
+const vue_handler_return = require('./rules/vue_handler_return');
 const vue_hashtag_syntax = require('./rules/vue_hashtag_syntax');
 const vue_layout_classes = require('./rules/vue_layout_classes');
 const vue_local_class_style = require('./rules/vue_local_class_style');
@@ -21,6 +23,7 @@ const plugin = {
     meta: {name: '@vbarbarosh/rules', version: '0.1.0'},
     processors: {pages: page_processor, styles: style_processor},
     rules: {
+        'async-awaited': async_awaited,
         'block-layout': block_layout,
         'catch-ignore': catch_ignore,
         'comment-blank-line': comment_blank_line,
@@ -33,6 +36,7 @@ const plugin = {
         'tiny-arrows': tiny_arrows,
         'vocabulary': vocabulary,
         'vue-class-order': vue_class_order,
+        'vue-handler-return': vue_handler_return,
         'vue-hashtag-syntax': vue_hashtag_syntax,
         'vue-layout-classes': vue_layout_classes,
         'vue-local-class-style': vue_local_class_style,

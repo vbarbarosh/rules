@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="452" viewBox="0 0 1200 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="452" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#686a61" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">An async call is awaited</text>
+<text x="48" y="108" fill="#686a61" font-size="22">called alone, it throws its promise away, and the next line runs too early</text>
+<text x="60" y="162" fill="#b2341f" font-size="20" font-weight="700">✗ says Saved while still saving</text>
+<rect x="60" y="180" width="510" height="222" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<rect x="84" y="208" width="316" height="52" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="104" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">file_save(file)</text>
+<rect x="84" y="276" width="92" height="44" rx="8" fill="#fffefb" stroke="#b2341f" stroke-width="2"/>
+<text x="130" y="304" fill="#191a17" font-size="18" text-anchor="middle">Saved</text>
+<line x1="84" y1="350" x2="538" y2="350" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="84" y="378" fill="#686a61" font-size="17">time</text>
+<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓ says Saved once it is saved</text>
+<rect x="630" y="180" width="510" height="222" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<rect x="654" y="208" width="316" height="52" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="674" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#1a7443" font-weight="700">await</tspan> file_save(file)</text>
+<rect x="976" y="276" width="92" height="44" rx="8" fill="#fffefb" stroke="#1a7443" stroke-width="2"/>
+<text x="1022" y="304" fill="#191a17" font-size="18" text-anchor="middle">Saved</text>
+<line x1="654" y1="350" x2="1108" y2="350" stroke="#686a61" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="654" y="378" fill="#686a61" font-size="17">time</text>
+</svg>

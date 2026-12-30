@@ -6,6 +6,8 @@
 - New check, `vocabulary`: a word not used in names, `process()`, `err`
 - New check, `name-grammar`: a data name called as a function, `users_by_uid()`
 - New check, `catch-ignore`: an empty function given to `.catch()`; write `.catch(ignore)`
+- New check, `async-awaited`: an async function of the same file called with no `await`
+- New check, `vue-handler-return`: a value returned by a method that `v-on` names
 - `operator-spacing` reads the expressions of a Vue template too
 - A stylesheet that does not parse is an error; it used to pass
 - Node scripts with no extension are read, those in `bin/` among them
@@ -34,6 +36,8 @@
 - New rule, PROJ-33: every line a script prints shows its time and its part; `bin/templ` has the function
 - New rule, UIM-16: a menu only shows the state and calls functions; no implementation in it
 - New rule, VUE-26: a component's public method starts with the component's name, `card_header__foo()`, and stands first in `methods` (VUE-25)
+- New rule, VUE-27: an event handler returns nothing, `await this.refresh()` and no `return this.refresh()`
+- New rule, FLOW-17: an async call is awaited, `await file_save(file)`; on a line of its own it throws its promise away
 - New rules, ERR-01 to ERR-04, on a page of their own: [how a program handles its errors](docs/errors.md)
 - New rules, REL-07 and GIT-06: a project with releases keeps a changelog, its line written with the change
 - New guides for agents: review before the commit, keep the changelog

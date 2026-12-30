@@ -140,6 +140,36 @@ For icons, after the icon:
 
 ⚠️ After the text or icon is changed, rename the corresponding event handler.
 
+A handler returns nothing:
+
+    click_refresh: function () {
+        return this.refresh();   ✗ no
+    },
+
+    click_refresh: async function () {
+        await this.refresh();    ✓ yes
+    },
+
+A click takes no answer, and a `return` with a value makes the reader look
+for who does. An async function the handler calls is awaited (FLOW-17), so
+the handler is `async`. Its error reaches Vue's `errorHandler`, the one
+handler of ERR-01, just as from the `return` (Vue 2.6 and later). From the
+call alone, `this.refresh();`, it goes past Vue.
+
+1. **A bare `return;` still leaves early** (FN-15), after an awaited call
+   too:
+
+       click_row: async function (row) {
+           if (this.is_selecting) {
+               await this.row_toggle(row);
+               return;
+           }
+           await this.row_open(row);
+       },
+
+2. **`return false` stops no event,** as it did in jQuery:
+   `v-on:click.prevent` and `v-on:click.stop` do, in the template.
+
 ## Splitting an app into components
 
 A piece the screen shows in more than one place is a component of its own,

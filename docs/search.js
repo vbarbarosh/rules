@@ -4,7 +4,7 @@
 // first is selected, and Enter or a click lands on it. Matched the way the
 // page filters (filter1_from_spec); the data is search.json, written by
 // bin/build-search, fetched beside this script.
-(function () {
+(async function () {
     const LIMIT = 8;
     const STYLE = `
 .everywhere {
@@ -73,9 +73,9 @@
     let hits = [];
     let selected = -1;
 
-    main();
+    await main();
 
-    function main() {
+    async function main() {
         if (!q_el) {
             return;
         }
@@ -100,7 +100,7 @@
         list_el.addEventListener('pointerdown', v => v.preventDefault());
         list_el.addEventListener('click', click_list);
         list_el.addEventListener('pointermove', pointermove_list);
-        search_load();
+        await search_load();
     }
 
     // Opened from disk, the browser fetches nothing: the box filters this

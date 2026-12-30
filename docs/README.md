@@ -24,7 +24,7 @@ It's just not written down.
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 308 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 310 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 
@@ -53,6 +53,7 @@ It's just not written down.
 - [drafts/one_null_operator.md](../drafts/one_null_operator.md) — one null operator to an expression, `??`, `?->` or `?.`; with more, an `if` asks once whether the value is there
 - [drafts/cleanup_in_finally.md](../drafts/cleanup_in_finally.md) — cleanup goes in `finally`, never in a `catch` that throws the same error again; what belongs to a failure alone stays in `catch`
 - [drafts/set_into_array.md](../drafts/set_into_array.md) — in JavaScript a `Set` or a `Map` becomes an array with `Array.from()`, never `[...some_set_var]`; a spread in brackets is for arrays
+- [drafts/async_call_awaited.md](../drafts/async_call_awaited.md) — an async call is awaited; on a line of its own it throws its promise away
 - [drafts/record_fields.md](../drafts/record_fields.md) — a record's fields in one order: ids, uids, the rest, dates; ids stay on the backend, the frontend gets uids
 - [drafts/new_code_placement.md](../drafts/new_code_placement.md) — new code takes its place from its surroundings; a run of `render_*` stays unbroken
 - [drafts/php_assert_methods.md](../drafts/php_assert_methods.md) — in a PHP class the `assert_*` methods stand right after the constructor
@@ -146,7 +147,7 @@ How a program handles its errors, on a page of its own:
 - [vue2/vue-button.md](../vue2/vue-button.md) — one button, one class
 - [vue2/vue-slider.md](../vue2/vue-slider.md) — thumb position is `0 .. 100%`
 - [vue2/vue-svg-icon.md](../vue2/vue-svg-icon.md) — one `svg-icon-*.vue` per icon, `currentColor`
-- [vue2/vue-components.md](../vue2/vue-components.md) — option order; the order of methods; a public method is `<component_name>__<method_name>`; `click_*` handlers named after the UI part; a piece shown in two places is a `<kind>-*` component
+- [vue2/vue-components.md](../vue2/vue-components.md) — option order; the order of methods; a public method is `<component_name>__<method_name>`; `click_*` handlers named after the UI part, returning nothing; a piece shown in two places is a `<kind>-*` component
 
 ## Natural Pairs
 

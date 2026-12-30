@@ -38,8 +38,8 @@ click_delete: async function () {
 },
 
 // ✓ this menu calls what every other place calls
-click_delete: function () {
-    file_delete(this.file);
+click_delete: async function () {
+    await file_delete(this.file);
 },
 ```
 
