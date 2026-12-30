@@ -20,7 +20,7 @@ const VUE_OPTIONS_ORDER = [
 function make_rules_config(options = {})
 {
     const app_prefixes = options.app_prefixes || ['app-', 'vb-', 'np-'];
-    return [
+    const config = [
         // ESLint leaves out .git/ in its own folder alone, not in one below.
         {ignores: ['**/.git/**', '**/node_modules/**', '**/dist/**', '**/build/**', '**/vendor/**']},
         {
@@ -90,6 +90,29 @@ function make_rules_config(options = {})
         // own kind at the page's own lines.
         {files: ['**/*.html'], plugins: {rules: plugin}, processor: 'rules/pages'},
     ];
+    return options.checks ? config_filter_by_checks(config, options.checks) : config;
+}
+
+// The checks a project names, and no others. Unused directives are not
+// reported: one may turn off a check that did not run.
+function config_filter_by_checks(config, checks)
+{
+    // With no check to run, everything would pass.
+    if (checks.length === 0) {
+        throw new Error('The list of checks is empty');
+    }
+    const names = config.flatMap(v => Object.entries(v.rules || {})).filter(v => v[1] !== 'off').map(v => v[0]);
+    const unknown = checks.filter(v => !names.includes(v));
+    if (unknown.length > 0) {
+        throw new Error(`No such check: ${unknown.join(', ')}`);
+    }
+    return config.map(function (item) {
+        if (!item.rules) {
+            return item;
+        }
+        const rules = Object.fromEntries(Object.entries(item.rules).filter(v => checks.includes(v[0])));
+        return {...item, rules, linterOptions: {reportUnusedDisableDirectives: 'off'}};
+    });
 }
 
 module.exports = make_rules_config;

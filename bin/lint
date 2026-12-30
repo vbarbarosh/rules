@@ -9,8 +9,8 @@ const make_rules_config = require('../src/make_rules_config');
 const path = require('node:path');
 
 const USAGE = [
-    'usage: [PREFIXES=vb-,app-] npx --allow-git=all vbarbarosh/rules <path>...',
-    '       [PREFIXES=vb-,app-] lint <path>...',
+    'usage: [CHECKS=curly,...] [PREFIXES=vb-,app-] npx --allow-git=all vbarbarosh/rules <path>...',
+    '       [CHECKS=curly,...] [PREFIXES=vb-,app-] lint <path>...',
 ].join('\n');
 
 cli(main, report);
@@ -26,11 +26,14 @@ async function main()
     if (process.env.PREFIXES) {
         options.app_prefixes = process.env.PREFIXES.split(/[\s,]+/).filter(v => v);
     }
+    if (process.env.CHECKS) {
+        options.checks = process.env.CHECKS.split(/[\s,]+/).filter(v => v);
+    }
     // ESLint ignores every path outside its cwd and reports it only as a
     // warning, so the cwd widens until it contains all targets.
     const cwd = cwd_from_targets(targets);
     const ignore_patterns = git_ignores_from_targets(targets, cwd);
-    const eslint = new ESLint({cwd, overrideConfigFile: true, overrideConfig: make_rules_config(options), ignorePatterns: ignore_patterns});
+    const eslint = new ESLint({cwd, overrideConfigFile: true, overrideConfig: config_from_options(options), ignorePatterns: ignore_patterns});
     const results = await targets_lint(eslint, targets);
     const formatter = await eslint.loadFormatter('stylish');
     await stdout_write(await formatter.format(results));
@@ -48,6 +51,17 @@ function report(error)
     }
     if (error.message) {
         console.error(error.message);
+    }
+}
+
+// A name in CHECKS that is no check is a bad argument.
+function config_from_options(options)
+{
+    try {
+        return make_rules_config(options);
+    }
+    catch (error) {
+        throw new ExitCodeError(1, `lint: ${error.message}\n${USAGE}`);
     }
 }
 

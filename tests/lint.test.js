@@ -160,13 +160,44 @@ test('flags and a missing path print one line of usage, not a stack', function (
     }
 });
 
+// A project whose older code does not pass every check yet takes them one
+// at a time.
+test('with CHECKS, those checks alone', function () {
+    const result = lint_run(['project/bad.vue', 'project/page.html'], root, {env: {...process.env, CHECKS: 'curly, rules/vue-class-order'}});
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /bad\.vue\n\s+2:\d+\s+error\s+Class "db" is out of order.*\n\n✖ 1 problem \(1 error, 0 warnings\)/);
+});
+
+test('with CHECKS, a directive for another check is not reported as unused', function () {
+    fs.writeFileSync(path.join(root, 'project', 'older.js'), '// eslint-disable-next-line no-alert\nconst a = 1;\n');
+    const all = lint_run(['project/older.js'], root);
+    const one = lint_run(['project/older.js'], root, {env: {...process.env, CHECKS: 'curly'}});
+    fs.rmSync(path.join(root, 'project', 'older.js'));
+    assert.match(all.stdout, /warning\s+Unused eslint-disable directive/);
+    assert.equal(one.status, 0, one.stdout);
+});
+
+// A check the preset keeps off, too: it would pass whatever it was given.
+test('a name in CHECKS that is no check is named, and the usage follows it', function () {
+    const result = lint_run(['project/good.js'], root, {env: {...process.env, CHECKS: 'curly,operator-spacing,rules/comment-blank-line'}});
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /^lint: No such check: operator-spacing, rules\/comment-blank-line\nusage: /);
+});
+
+// It would run nothing and pass.
+test('a CHECKS with no name in it stops the lint, and the usage follows', function () {
+    const result = lint_run(['project/bad.vue'], root, {env: {...process.env, CHECKS: ' , '}});
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /^lint: The list of checks is empty\nusage: /);
+});
+
 // `npx --allow-git=all vbarbarosh/rules lint .` reads lint as a path: the
 // error names it, and the usage under it starts with the command as typed
 // with npx.
 test('a word that is no path is named, and the usage follows it', function () {
     const result = lint_run(['lint', 'project'], root);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /^lint: No files matching '[^']*\/lint' were found\.\nusage: \[PREFIXES=vb-,app-\] npx --allow-git=all vbarbarosh\/rules <path>\.\.\.\n/);
+    assert.match(result.stderr, /^lint: No files matching '[^']*\/lint' were found\.\nusage: \[CHECKS=curly,\.\.\.\] \[PREFIXES=vb-,app-\] npx --allow-git=all vbarbarosh\/rules <path>\.\.\.\n/);
 });
 
 // Over 64 KiB a report outgrows a pipe's buffer, and an exit right after

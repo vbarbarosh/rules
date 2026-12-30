@@ -93,6 +93,19 @@ PREFIXES=vb- npx --allow-git=all vbarbarosh/rules resources/
 `PREFIXES=vb-` expects `@include vb-transition(...)`. Paths may lie outside
 the working directory. `lint` takes no options; there is no `--fix`.
 
+`CHECKS`, a list written the same way, names the checks to run, as the
+report prints them; the others stay off. A project whose older code does
+not pass every check yet starts with those it does pass, and adds one more
+each time its older places are corrected:
+
+```sh
+CHECKS=rules/operator-spacing,curly npx --allow-git=all vbarbarosh/rules src/
+```
+
+A name that is no check stops the lint, and so does a list with no name in
+it. Styles that do not parse are reported by `rules/style-rule-format`:
+without it the other checks of styles pass a stylesheet they could not read.
+
 npx installs the package from GitHub, which takes `--allow-git=all`: without
 it npm 12 fetches nothing from git and stops with `EALLOWGIT`. The same
 command runs on npm 10 and 11, some of which warn that they do not know the
@@ -253,6 +266,8 @@ module.exports = make_rules_config({
 - **App prefixes** name the classes that sort after the utilities and the
   transition mixin family: `<prefix>transition`, `-fast`, `-debug`. The first
   prefix is the one the message suggests.
+- **Checks:** `checks: ['rules/operator-spacing', 'curly']` keeps those
+  alone, as `CHECKS` does for `lint`.
 - **Added lines:** `added_lines: true` turns on the checks that older code
   need not pass, `comment-blank-line` for now. It is for a caller that
   reports only the lines a change adds, as `bin/review` does; off by default.

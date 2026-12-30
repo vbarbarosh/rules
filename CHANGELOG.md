@@ -11,6 +11,7 @@
 - `return-out` no longer counts what a nested function returns
 - A long report is no longer cut in a pipe
 - A path that does not exist prints the usage
+- `CHECKS=rules/operator-spacing,curly` runs those checks alone, for a project whose older code does not pass them all yet
 - `bin/review`, in a checkout, prints what the linter finds in a diff and the rules of its files; `bin/rules-for`, the rules of a file
 - `docs/rules.jsonld`: the rules as a graph, for programs
 - VUE-02: a component's ids come from `render_dom_id()`, no longer from `uid()`
