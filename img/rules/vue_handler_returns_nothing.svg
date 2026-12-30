@@ -1,24 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="452" viewBox="0 0 1200 452" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect width="1200" height="452" fill="#fffefb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="512" fill="#fffefb"/>
 <defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker><marker id="back" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#b2341f" stroke-linejoin="round"/></marker></defs>
 <text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">An event handler returns nothing</text>
 <text x="48" y="108" fill="#686a61" font-size="22">a click takes no answer: an async function is awaited, not returned</text>
 <text x="60" y="162" fill="#b2341f" font-size="20" font-weight="700">✗ who takes the answer?</text>
-<rect x="60" y="180" width="510" height="222" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
-<rect x="84" y="226" width="116" height="52" rx="10" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
-<text x="142" y="258" fill="#191a17" font-size="18" text-anchor="middle">Refresh</text>
-<line x1="208" y1="252" x2="264" y2="252" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="272" y="204" width="274" height="96" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
-<text x="292" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">click_refresh</text>
-<text x="292" y="276" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#b2341f" font-weight="700">return</tspan> this.refresh()</text>
-<path d="M409 308 V352 Q409 364 397 364 H176" fill="none" stroke="#b2341f" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#back)"/>
-<text x="142" y="376" fill="#b2341f" font-size="34" font-weight="700" text-anchor="middle">?</text>
-<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓ nothing to take</text>
-<rect x="630" y="180" width="510" height="222" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
-<rect x="654" y="226" width="116" height="52" rx="10" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
-<text x="712" y="258" fill="#191a17" font-size="18" text-anchor="middle">Refresh</text>
-<line x1="778" y1="252" x2="834" y2="252" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="842" y="204" width="274" height="96" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
-<text x="862" y="240" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">click_refresh</text>
-<text x="862" y="276" fill="#191a17" font-size="18" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace"><tspan fill="#1a7443" font-weight="700">await</tspan> this.refresh()</text>
+<rect x="60" y="180" width="510" height="282" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<rect x="84" y="204" width="116" height="50" rx="10" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="142" y="235" fill="#191a17" font-size="18" text-anchor="middle">Refresh</text>
+<line x1="142" y1="262" x2="142" y2="306" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="158" y="290" fill="#686a61" font-size="17">click</text>
+<rect x="84" y="314" width="462" height="124" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="106" y="350" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">click_refresh: function () {</text>
+<text x="106" y="382" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">    <tspan fill="#b2341f" font-weight="700">return</tspan> this.refresh();</text>
+<text x="106" y="414" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
+<path d="M440 376 H500 Q512 376 512 364 V241 Q512 229 500 229 H330" fill="none" stroke="#b2341f" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#back)"/>
+<text x="300" y="241" fill="#b2341f" font-size="34" font-weight="700" text-anchor="middle">?</text>
+<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓ nothing goes back</text>
+<rect x="630" y="180" width="510" height="282" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<rect x="654" y="204" width="116" height="50" rx="10" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="712" y="235" fill="#191a17" font-size="18" text-anchor="middle">Refresh</text>
+<line x1="712" y1="262" x2="712" y2="306" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="728" y="290" fill="#686a61" font-size="17">click</text>
+<rect x="654" y="314" width="462" height="124" rx="8" fill="#e2e7fb" stroke="#2743b8" stroke-width="2"/>
+<text x="676" y="350" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">click_refresh: async function () {</text>
+<text x="676" y="382" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">    <tspan fill="#1a7443" font-weight="700">await</tspan> this.refresh();</text>
+<text x="676" y="414" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">},</text>
 </svg>
