@@ -30,6 +30,9 @@ updating, activating, then `errorCaptured` at the end.
 Component methods keep one order:
 
     methods: {
+        card_header__foo: function () {
+            // ...
+        },
         format_bytes,
         format_size,
         refresh: async function () {
@@ -40,15 +43,78 @@ Component methods keep one order:
         },
     },
 
-1. On the very top, the functions the template needs that are written in
-   other modules: listed by name, one after another.
-2. Then `refresh`, its parts `refresh_<part>` with it.
-3. Then the component's own methods.
+1. On the very top, the component's [public methods](#public-methods), the
+   ones called from outside it: the first lines say what it offers to
+   others.
+2. Then the functions the template needs that are written in other modules:
+   listed by name, one after another.
+3. Then `refresh`, its parts `refresh_<part>` with it.
+4. Then the component's own methods.
 
 A `format_title` written in the component stands below `refresh`, not up
-with the listed `format_bytes`. The names on top are no family's run
+with the listed `format_bytes`. The listed names are no family's run
 (FILE-26): they are written elsewhere and only named here. Among the
 component's own methods a family stays unbroken as everywhere.
+
+## Public methods
+
+A method called from outside its component is public: through `$refs`, an
+injection, or a field that holds the component. Its name starts with the
+component's name, then two underscores:
+
+    <component_name>__<method_name>
+
+    card-header.vue → card_header → card_header__foo
+    card-body.vue   → card_body   → card_body__foo
+
+In `card-header.vue`, and in the component that calls it:
+
+    methods: {
+        card_header__foo: function () {
+            // ...
+        },
+    },
+
+    this.$refs.header.foo();                ✗ no
+    this.$refs.header.card_header__foo();   ✓ yes
+
+`$refs.header` does not say which component stands there; the method's name
+does. One search for `card_header__foo` finds the method and every call of
+it, while `foo` may be a method of any component. And whoever changes
+`card-header.vue` sees which of its methods are called from outside: Vue
+marks none of them.
+
+1. **Public methods stand first in `methods`,** above the listed names too.
+   One below them is called in its component alone: it can be renamed, or
+   its arguments changed, by reading that one file. The first call from
+   outside renames it, in the component too, and moves it up: one method,
+   one name.
+2. **`refresh` has the same name in every component** (FN-10), so a parent
+   calls a second method, which calls it:
+
+       card_body__refresh: async function () {
+           await this.refresh();
+       },
+
+3. **A handler keeps its name too** (VUE-16), and nobody calls it from
+   outside: `click_approve` calls `card_header__approve`, and so does the
+   parent.
+4. **An element and a library's component keep the names they have:**
+   `this.$refs.email.focus()` is right for an `<input>` and for an
+   `<el-input>`. With the ref on a component of the project, it is
+   `this.$refs.email.app_input_email__focus()`.
+5. **A caller that cannot know which component it holds** calls one name
+   that all of them have, after their kind. It stands first in `methods`
+   too:
+
+       <component v-bind:is="`input-${kind}`" ref="input" />
+
+       this.$refs.input.input_focus();   // in every input-*.vue
+
+   A component provided under another's key takes that one's names, for the
+   same reason.
+
+⚠️ After the component is renamed, rename its public methods.
 
 ## Event handlers
 

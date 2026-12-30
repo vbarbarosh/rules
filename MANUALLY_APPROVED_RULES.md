@@ -1015,6 +1015,9 @@ methods. The names on top are no family's run, so FILE-26 does not pull a
 component's own methods after `refresh` is not ruled. Existing code is not
 rewritten for it (CORE-01).
 
+**Superseded in part:** 2026-12-30 by MP-114, public methods stand above
+the names of other modules.
+
 ## MP-91 — A URL ends its sentence bare
 
 **Scope:** DOC-15, [a URL ends its sentence bare](drafts/url_ends_bare.md).
@@ -1291,3 +1294,25 @@ A menu, a context menu too, is UI alone: a list that shows the current
 state and calls functions that already exist. No implementation is written
 in it: a click on an item calls a function. It stands in the UIM group,
 after UIM-15. Existing code is not rewritten for it (CORE-01).
+
+## MP-114 — A public method starts with its component's name and stands first
+
+**Scope:** VUE-25, VUE-26, [Vue components](vue2/vue-components.md),
+[naming markers](drafts/naming_markers.md); supersedes MP-90's "on the very
+top".
+**Approved:** 2026-12-30.
+
+A component has a name: the one in `card-header.vue` is `card_header`, the
+one in `card-body.vue` is `card_body`. A method of it that is called from
+outside, through `$refs`, an injection or a field that holds the component,
+is always named `<component_name>__<method_name>`:
+`this.$refs.header.card_header__foo()`. These methods are the first in
+`methods`, above the names listed from other modules too.
+
+It is about a project's own components: an element and a library's
+component keep the names they have. A caller that cannot know which
+component it holds calls one name that all of them have, and a component
+provided under another's key takes that one's names.
+
+It stands in the VUE group, after VUE-25. Existing code is not rewritten
+for it (CORE-01).

@@ -27,6 +27,7 @@ const users_by_role = users_group_by_role(users);
 | `render_`      | function | constructs asset content from state           | `$theme->render_css()`  |
 | `export_`      | function | produces downloadable artifact; may be async | `export_zip()`                |
 | `compute_`     | function | works a value out of its arguments           | `compute_overbloat(items)`    |
+| `__`           | function | a Vue component's public method, after its component's name (VUE-26) | `card_header__foo()` |
 
 Rulings:
 
