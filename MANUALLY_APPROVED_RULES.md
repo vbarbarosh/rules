@@ -1363,3 +1363,20 @@ name says neither.
 
 A wrapper is not made without need: a public method that only others call
 does the work itself.
+
+## MP-118 — A project has stories, its specification by example
+
+**Scope:** PROJ-34, [stories](drafts/stories.md),
+[project layout](drafts/layout.md),
+[Every point of view](agents/every_point_of_view.md).
+**Approved:** 2026-12-31.
+
+Stories belong to a project's structure: a project must have them. A story
+is a small description of what the project must do, how it behaves, how it
+handles a situation: a form of specification, by example, or a small test
+in plain language. It is a file in `tests/stories/`, named by its title in
+snake_case: a person's small use, "Expected" and "Why", its test beside it.
+Each use has a page and a test of its own.
+
+It stands in the PROJ group, after PROJ-33. An existing project is given its
+stories as work of its own (CORE-01).

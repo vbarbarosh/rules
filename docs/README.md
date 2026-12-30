@@ -24,7 +24,7 @@ It's just not written down.
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 310 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 311 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 
@@ -74,6 +74,7 @@ It's just not written down.
 - [drafts/clean.md](../drafts/clean.md) — `bin/clean` deletes everything not committed, `data/` and `data/env` too: what is left is a fresh clone
 - [drafts/script_output.md](../drafts/script_output.md) — every line a script prints shows the time since its start and its part of the work: `[00:04 npm]`
 - [drafts/data.md](../drafts/data.md) — `data/` is the project's permanent data; one mount keeps it in docker
+- [drafts/stories.md](../drafts/stories.md) — a project has stories in `tests/stories/`: small descriptions of what it must do, a specification by example, each with its test beside it
 - [drafts/commits.md](../drafts/commits.md) — a commit title is `scope: description`, lowercase, 72 characters at most
 - [packaging/packaging.md](../packaging/packaging.md) — releasing a prebuilt `dist/` with `bin/release`
 - [drafts/changelog.md](../drafts/changelog.md) — `CHANGELOG.md` in a project with releases: a line per change its users notice, written in the same commit; `bin/release` puts the version over them

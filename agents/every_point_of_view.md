@@ -78,6 +78,8 @@ Suggested by the agent, for the author to confirm:
 3. **Each story gets its test.** The user's story is an e2e test (end to
    end: a browser opens the real page and acts as the user does) of what
    the screen shows and when; the attacker's is a test of what is refused.
+   A story of new behavior stays with the project, its test beside it, in
+   `tests/stories/` (PROJ-34).
 4. **Report by story.** The reply says what each view found, and what was
    changed for it, so the author need not read the work through each pair
    of eyes again.

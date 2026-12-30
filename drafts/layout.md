@@ -145,6 +145,9 @@ A unit test sits next to the file it tests:
     src/helpers/array_group.test.js
 
 `tests/` holds suites that drive the whole program, such as playwright.
+`tests/stories/` among them holds the project's stories: small descriptions
+of what it must do, each with its test beside it (PROJ-34,
+[stories.md](stories.md)).
 
 ## Documentation
 

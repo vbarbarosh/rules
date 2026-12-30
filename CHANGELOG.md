@@ -35,6 +35,7 @@
 - New rule, PROJ-31: a favicon in the standard sizes
 - New rule, PROJ-32: `bin/clean` deletes everything not committed, as if the repository were cloned again
 - New rule, PROJ-33: every line a script prints shows its time and its part; `bin/templ` has the function
+- New rule, PROJ-34: a project has stories in `tests/stories/`, small descriptions of what it must do, each with its test beside it
 - New rule, UIM-16: a menu only shows the state and calls functions; no implementation in it
 - New rule, VUE-26: a component's public method starts with the component's name, `card_header__foo()`, and stands first in `methods` (VUE-25); only others call it, never the component itself
 - New rule, VUE-27: an event handler returns nothing, `await this.refresh()` and no `return this.refresh()`
