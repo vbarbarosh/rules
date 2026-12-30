@@ -55,8 +55,9 @@ function method_of_component(source, callee)
     }
 
     // Up from a method, a hook or a watcher to the component; an object made
-    // inside a method has a `this` of its own.
-    for (let node = fn?.parent; ['Property', 'ObjectExpression'].includes(node?.type); node = node.parent) {
+    // inside a method has a `this` of its own. A step higher at once: a call
+    // may make the method, `search: debounce(function () { ... })`.
+    for (let node = fn?.parent.parent; ['Property', 'ObjectExpression'].includes(node?.type); node = node.parent) {
         const methods = (node.type === 'ObjectExpression') ? property_find_by_name(node, 'methods') : null;
         if (methods?.value.type === 'ObjectExpression') {
             const method = property_find_by_name(methods.value, callee.property.name);

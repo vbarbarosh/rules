@@ -31,11 +31,15 @@ tester.run('async-awaited', plugin.rules['async-awaited'], {
         render_component('methods: {save: async function () {}, leave: function () { const {api} = this; api.save(); }}'),
         // The object made inside a method has a `this` and a `save` of its own
         render_component('methods: {save: async function () {}, leave: function () { return {save: function () {}, done: function () { this.save(); }}; }}'),
+        render_component('methods: {save: async function () {}, leave: function () { return {save: function () {}, done: once(function () { this.save(); })}; }}'),
+        '<script>\nconst leave = () => { this.save(); };\nexport default {methods: {save: async function () {}}};\n</script>',
     ],
     invalid: [
         {code: render_component('methods: {save: async function () {}, leave: function () { this.save(); this.$emit(\'close\'); }}'), errors: [{messageId: 'await', data: {name: 'this.save'}}]},
         {code: render_component('created: function () { this.load(); }, watch: {uid: {immediate: true, handler: function () { this.load(); }}}, methods: {\'load\': async function () {}}'), errors: 2},
         {code: render_component('methods: {async save() {}, leave() { if (this.is_changed) { this.save?.(); } }}'), errors: 1},
+        // A method made by a call is the component's too
+        {code: render_component('methods: {save: async function () {}, type: debounce(function () { this.save(); }, 300)}'), errors: [{messageId: 'await', data: {name: 'this.save'}}]},
         {code: render_component('methods: {save: async function () {}, leave: function () { const _this = this; setTimeout(function () { _this.save(); }); setTimeout(() => { this.save(); }); }}'), errors: [{data: {name: '_this.save'}}, {data: {name: 'this.save'}}].map(v => ({messageId: 'await', ...v}))},
     ],
 });
