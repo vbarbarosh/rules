@@ -43,7 +43,8 @@ function search_add_index(search, name, index)
         search.sections.push({id: group.tag, page_id: name, name: group.name, text: group.note});
         for (const rule of group.rules) {
             const form = (rule.form === '—') ? '' : build.text_from_markdown(build.text_from_html(rule.form.replace(/<br>/g, ' ')));
-            const text = build.text_from_markdown(build.text_from_html(rule.text.replace(/^\*\*.+?\*\*\s*/, '')));
+            const {rest} = build.lead_and_rest_from_rule(rule);
+            const text = build.text_from_markdown(build.text_from_html(rest));
             search.items.push({id: rule.code, section_id: group.tag, name: build.name_from_rule(rule), text: [text, form, rule.source_label].filter(v => v).join(' ')});
         }
     }

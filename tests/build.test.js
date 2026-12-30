@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const {lead_and_rest_from_rule} = require('../bin/build');
 
 const root_dir = path.join(__dirname, '..');
 let fixture_dir;
@@ -300,6 +301,12 @@ for (const item of [
         }
     });
 }
+
+test('a ** written as code does not close the bold lead of a rule', function () {
+    assert.deepEqual(lead_and_rest_from_rule({text: '**Tight `*` and `**`.** `**` has no spaces.'}), {lead: 'Tight `*` and `**`.', rest: '`**` has no spaces.'});
+    assert.deepEqual(lead_and_rest_from_rule({text: '**One lead.** Then **bold** words.'}), {lead: 'One lead.', rest: 'Then **bold** words.'});
+    assert.deepEqual(lead_and_rest_from_rule({text: '**A lead alone.**'}), {lead: 'A lead alone.', rest: ''});
+});
 
 test('docs/README.md counts the rules the indexes count', function () {
     const rules_markdown = fs.readFileSync(path.join(root_dir, 'docs/rules.md'), 'utf8');

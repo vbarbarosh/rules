@@ -27,7 +27,7 @@ const STATIC_PAGES = ['formatting.html', 'drafts/logs-cheatsheet.html', 'drafts/
 const version = `v${package_json.version}`;
 
 // bin/build-search reads the pages' sources with the same parsers
-module.exports = {index_read, glossaries_read, guides_read, name_from_rule, text_from_html, text_from_markdown};
+module.exports = {index_read, glossaries_read, guides_read, lead_and_rest_from_rule, name_from_rule, text_from_html, text_from_markdown};
 
 if (require.main === module) {
     cli(main);
@@ -90,9 +90,8 @@ function build_rules_jsonld()
 // its pictures with what they show.
 function node_from_rule(rule, name, group)
 {
-    const lead = rule.text.match(/^\*\*(.+?)\*\*\s*/);
     const pictures = [...rule.form.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].map(v => ({url: v[2], alt: v[1]}));
-    const out = {'@id': `${name}.html#${rule.code}`, '@type': 'Rule', 'code': rule.code, 'group': `${name}.html#${group.tag}`, 'name': name_from_rule(rule), 'text': text_from_cell(lead ? rule.text.slice(lead[0].length) : '')};
+    const out = {'@id': `${name}.html#${rule.code}`, '@type': 'Rule', 'code': rule.code, 'group': `${name}.html#${group.tag}`, 'name': name_from_rule(rule), 'text': text_from_cell(lead_and_rest_from_rule(rule).rest)};
     const example = example_from_form(rule.form);
     if (example) {
         out.example = example;
@@ -906,16 +905,25 @@ function image_from_rule(rule)
 // A rule's name: its bold lead, without the closing full stop.
 function name_from_rule(rule)
 {
-    const lead = rule.text.match(/^\*\*(.+?)\*\*/);
-    return text_from_html((lead ? lead[1] : rule.text).replace(/`/g, '').replace(/\.$/, ''));
+    const {lead} = lead_and_rest_from_rule(rule);
+    return text_from_html(lead.replace(/`/g, '').replace(/\.$/, ''));
 }
 
 // What a rule says after its bold lead, as one plain line; a rule that is
 // its lead alone is told by its picture's description.
 function note_from_rule(rule)
 {
-    const note = note_from_text(text_from_html(rule.text.replace(/^\*\*.+?\*\*\s*/, '')));
+    const {rest} = lead_and_rest_from_rule(rule);
+    const note = note_from_text(text_from_html(rest));
     return note || note_from_text(text_from_html(image_from_rule(rule)?.alt ?? ''));
+}
+
+// A rule's text in two, as Markdown: its bold lead and what follows. A **
+// written as code in the lead does not close it.
+function lead_and_rest_from_rule(rule)
+{
+    const match = rule.text.match(/^\*\*((?:`[^`]*`|[^`])+?)\*\*\s*/);
+    return match ? {lead: match[1], rest: rule.text.slice(match[0].length)} : {lead: rule.text, rest: ''};
 }
 
 // rules.md writes its text as HTML: a name taken from it is escaped again where it is shown.
