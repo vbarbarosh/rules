@@ -21,10 +21,26 @@ The naming of files, functions, CSS classes, formatting, and even the order of
 attributes are all important and should follow the same systematic approach.
 It's just not written down.
 
+## A rule is read by its sense
+
+A rule's words say what is usual; they cannot name every case. Taken to the
+letter, they make good code worse: a short line becomes three, a helper's clear
+name a longer one, and a comment that explained something is gone (CORE-05).
+
+- **A line like the wrong one in a rule's sample is always wrong,** however
+  small: an `if` with no braces, a `+` between strings. Uniform code needs no
+  other reason.
+- **Any other line that the words seem to catch** is changed only when it
+  becomes clearer or safer. When it only gets longer, or just different, it
+  stays: a name, a comment or a short call that says what it does.
+- **"Never" and "does not exist"** are said of lines like the sample.
+- **What the code does on purpose is not changed for a rule.** A mail that may
+  fail, with its `catch`, may still fail.
+
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 311 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 312 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 

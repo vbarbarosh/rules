@@ -1,9 +1,10 @@
 # The Rule Index
 
 Every rule in this repository, stated once, in one table. Each row cites the
-document it came from; that document stays the source of truth.
+document it came from; that document stays the source of truth. A rule is
+read by its sense, not to the letter (CORE-05).
 
-311 rules · 18 groups · 73 sources · filterable version: [rules.html](rules.html)
+312 rules · 18 groups · 73 sources · filterable version: [rules.html](rules.html)
 
 How a screen moves has a page of its own: [animations.md](animations.md).
 How a system is built too, its rules still settling: [system.md](system.md).
@@ -23,7 +24,7 @@ In the canonical forms, `✓` and `✗` are verdicts, not code.
 
 | Tag | Group | Rules | | For |
 |-----|-------|------:|---|-----|
-| CORE | Uniformity | 4 | The rule behind the rules. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `*.css` `*.scss` `*.sass` `*.sql` `bin/*` |
+| CORE | Uniformity | 5 | The rule behind the rules. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `*.css` `*.scss` `*.sass` `*.sql` `bin/*` |
 | NAME | Naming grammar | 19 | Verb morphology decides function or data. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
 | VAR | Variables | 21 | A name states the shape of its data. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
 | FN | Function contracts | 17 | What a prefix promises the caller. | `*.js` `*.cjs` `*.mjs` `*.ts` `*.vue` `*.php` `*.html` `bin/*` |
@@ -49,6 +50,7 @@ In the canonical forms, `✓` and `✗` are verdicts, not code.
 | CORE-02 | **Unwritten conventions bind too.** An unwritten convention is still a convention. File names, CSS classes, formatting and even attribute order follow the same systematic approach, even where it is not written down. | ![No rule names it, yet every file in components/ is kebab-case: user-menu.vue follows them, UserMenu.vue does not; the same for classes, formatting and attribute order](../img/rules/unwritten_conventions.svg) | [docs/README.md](README.md) |
 | CORE-03 | **An option is "value" and "label".** A selectable option is always `{value, label}` — value is internal, label is displayed. Select, dropdown, radio, tabs alike. | `{value: <internal>, label: <display>}` ![One list of {value, label} options shown as a select, radio buttons and tabs; the user reads Netherlands, the code sends country=nl](../img/rules/value_label.svg) | [value_label.md](../drafts/value_label.md) |
 | CORE-04 | **Opposites come from the established pairs.** `req/res` is Express-only; `res/rej` is valid for Promise executors, as are the full names `resolve/reject`. `since/until` is `begin/end` said of time. | <pre>construct/destruct  create/destroy<br>open/close          begin/end<br>start/finish        first/last<br>next/previous       get/put<br>src/dest            source/destination<br>res/rej (Promise)   resolve/reject<br>req/res (Express)   request/response<br>setup/teardown      push/pull<br>enabled/disabled    import/export<br>since/until (time)</pre> ![Made-up pairs and the established ones they should be: begin/finish to begin/end, create/remove to create/destroy, open/shut to open/close; and the narrow pairs with where each holds](../img/rules/established_pairs.svg) | [docs/README.md](README.md) |
+| CORE-05 | **Read a rule by its sense, not to the letter.** A line like the wrong one in a rule's sample is always wrong, however small. Any other line that a rule's words seem to catch is changed only when it becomes clearer or safer. When it only gets longer, or just different, it stays: a name, a comment or a short call that says what it does. "Never" and "does not exist" are said of lines like the sample. What the code does on purpose is not changed for a rule. | ![The rule Never hand-roll a display conversion with its wrong sample, bytes divided by 1024 and a kB glued on; milliseconds divided by 1000 with an s are like it and become format_duration(ms); a row's number before a player's name only fits the words, is clear, and stays](../img/rules/rule_by_its_sense.svg) | [docs/README.md](README.md) |
 | **NAME** | **Naming grammar** — Verb morphology decides function or data. | | |
 | NAME-01 | **Functions are verbs; data are nouns.** Functions are verb phrases, data are noun phrases. Each assignment reads as a sentence — the verb performs, the noun holds. | `const users_by_role = users_group_by_role(users);` ![users flows into users_group_by_role(), a verb, which makes users_by_role, a noun; the line read as a sentence](../img/rules/verbs_and_nouns.svg) | [docs/README.md](README.md) |
 | NAME-02 | **The verb form marks function or data.** English verb morphology is the marker. An imperative verb makes a function; a past participle makes data. Where there is no verb, a function marker — `_from_`, `_to_`, `_of_`, `check_` — makes a function. One exception: a linter rule's function is named after its rule id, as ESLint does, `block_layout(context)` for `block-layout`. | <pre>items_sort_by_time(items)   // function<br>items_sorted_by_time        // data</pre> ![items_sort_by_time(items), an imperative, is a function; items_sorted_by_time, a past participle, is data; with no verb, _from_, _to_, _of_ or check_ makes a function](../img/rules/verb_form.svg) | [naming_markers.md](../drafts/naming_markers.md) |

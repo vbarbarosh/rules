@@ -31,7 +31,10 @@ one who wrote it.
 2. **Fix what the linter found** on the added lines.
 3. **Read the diff against each rule no check checks,** the ones marked
    "No check". Only the lines the diff adds or changes: code it leaves as
-   it was is not rewritten for a rule (CORE-01).
+   it was is not rewritten for a rule (CORE-01). Each rule is read by its
+   sense, not to the letter (CORE-05): a line like the wrong one in its
+   sample is a finding, however small; any other only when the fix makes it
+   clearer or safer.
 4. **Name each finding by its rule:** its code, the file and line, what is
    wrong and the fix, `CSS-11 src/table.vue:12 the header aligns left, its
    column right`. A rule that does not apply is passed over, not listed.

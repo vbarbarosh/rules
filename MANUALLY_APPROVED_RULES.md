@@ -1419,3 +1419,12 @@ containers and images. `data/` is deleted only when it is asked for by name,
 The general rule stays `for...of`. One edge case is allowed, and is good: a
 short expression in `forEach`, as an arrow, `array.forEach(v => v.counter++)`,
 or as a function's name, `array.forEach(some_fn)`.
+
+## MP-122 — A rule is not taken to the letter
+
+**Scope:** CORE-05, for every rule; [how a rule is read](docs/README.md),
+`bin/review`, [the review before a commit](agents/review_before_commit.md).
+**Approved:** 2026-12-31.
+
+A rule is read by its sense. Taken to the letter it gives bad results. This
+holds for every rule, not for single ones.

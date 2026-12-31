@@ -2182,7 +2182,7 @@ claim; without it, it would have become someone's afternoon.
 <h3>Why</h3>
 <p>An agent reads the rules once, as a page of three hundred, and by the commit it holds the few it used. ESLint passes, and the diff still names a function <code>process()</code>, aligns a header left over a column aligned right, writes a commit title in capitals: each a rule no program checks, each a message from the author to point it out. A change's rules are fewer, the ones its files take, and read against its own diff they are found by the one who wrote it.</p>
 <h3>The rule</h3>
-<ol><li><strong>Get the diff's rules.</strong> In the project's folder, <code>bin/review</code> of the rulebook's checkout prints them: what the linter finds on the lines the diff adds, the rules of the changed files and of the commit message, then the diff. Without a checkout, the rules are the groups of <code>docs/rules.jsonld</code> whose <code>files</code> take the changed paths.</li><li><strong>Fix what the linter found</strong> on the added lines.</li><li><strong>Read the diff against each rule no check checks,</strong> the ones marked &quot;No check&quot;. Only the lines the diff adds or changes: code it leaves as it was is not rewritten for a rule (CORE-01).</li><li><strong>Name each finding by its rule:</strong> its code, the file and line, what is wrong and the fix, <code>CSS-11 src/table.vue:12 the header aligns left, its column right</code>. A rule that does not apply is passed over, not listed.</li><li><strong>Fix every finding, then commit.</strong> A finding left as it is goes in the reply, with its code and the reason.</li></ol>
+<ol><li><strong>Get the diff's rules.</strong> In the project's folder, <code>bin/review</code> of the rulebook's checkout prints them: what the linter finds on the lines the diff adds, the rules of the changed files and of the commit message, then the diff. Without a checkout, the rules are the groups of <code>docs/rules.jsonld</code> whose <code>files</code> take the changed paths.</li><li><strong>Fix what the linter found</strong> on the added lines.</li><li><strong>Read the diff against each rule no check checks,</strong> the ones marked &quot;No check&quot;. Only the lines the diff adds or changes: code it leaves as it was is not rewritten for a rule (CORE-01). Each rule is read by its sense, not to the letter (CORE-05): a line like the wrong one in its sample is a finding, however small; any other only when the fix makes it clearer or safer.</li><li><strong>Name each finding by its rule:</strong> its code, the file and line, what is wrong and the fix, <code>CSS-11 src/table.vue:12 the header aligns left, its column right</code>. A rule that does not apply is passed over, not listed.</li><li><strong>Fix every finding, then commit.</strong> A finding left as it is goes in the reply, with its code and the reason.</li></ol>
 </article>
 <div class="guide-foot">
 <details class="words"><summary>In the author's words</summary>
@@ -2222,7 +2222,10 @@ one who wrote it.
 2. **Fix what the linter found** on the added lines.
 3. **Read the diff against each rule no check checks,** the ones marked
    &quot;No check&quot;. Only the lines the diff adds or changes: code it leaves as
-   it was is not rewritten for a rule (CORE-01).
+   it was is not rewritten for a rule (CORE-01). Each rule is read by its
+   sense, not to the letter (CORE-05): a line like the wrong one in its
+   sample is a finding, however small; any other only when the fix makes it
+   clearer or safer.
 4. **Name each finding by its rule:** its code, the file and line, what is
    wrong and the fix, `CSS-11 src/table.vue:12 the header aligns left, its
    column right`. A rule that does not apply is passed over, not listed.

@@ -6,7 +6,8 @@ the pages and the commits.
 ## How to work
 
 Work the way the guides in [agents/](agents/README.md) say. Before a
-change, read the rules that touch it in [the index](docs/rules.md).
+change, read the rules that touch it in [the index](docs/rules.md), by
+their sense and not to the letter (CORE-05).
 
 ## Commits
 
