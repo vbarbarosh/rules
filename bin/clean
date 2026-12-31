@@ -44,7 +44,7 @@ if [ "$*" = --remove-data ]; then
 elif [ $# -gt 0 ]; then
     echo "usage: clean                  deletes all that is not committed, but data/" >&2
     echo "       clean --remove-data    deletes data/ too" >&2
-    echo "see first what would go: git status --short --ignored" >&2
+    echo "see first what would go, data/ aside: git status --short --ignored" >&2
     exit 1
 fi
 

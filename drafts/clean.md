@@ -88,7 +88,7 @@ if [ "$*" = --remove-data ]; then
 elif [ $# -gt 0 ]; then
     echo "usage: clean                  deletes all that is not committed, but data/" >&2
     echo "       clean --remove-data    deletes data/ too" >&2
-    echo "see first what would go: git status --short --ignored" >&2
+    echo "see first what would go, data/ aside: git status --short --ignored" >&2
     exit 1
 fi
 
@@ -201,7 +201,8 @@ git clean -ndffx -e /data           # an ignored file, an empty folder
 
 One is not enough: `git status` names no empty folder, not even with
 `--ignored`, and `git clean` names no edit. With `stays='data*'` in the script
-it is `data*` in both.
+it is `data*` in both. Either may warn that it could not open a folder in
+`data/`, one that a container closed to you: that is no finding.
 
 ## Its pair, bin/configure
 
