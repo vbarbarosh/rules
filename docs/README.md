@@ -48,7 +48,7 @@ name a longer one, and a comment that explained something is gone (CORE-05).
 - [drafts/generic_names.md](../drafts/generic_names.md) — `i`, `v`, `e`, `out` and the other generic names, each with the meaning it is listed with
 - [drafts/names_written_whole.md](../drafts/names_written_whole.md) — a name is never glued from strings at run time; a known set is a `match` or a `switch`
 - [drafts/naming_markers.md](../drafts/naming_markers.md) — memo: all name markers, collected
-- [drafts/for_of.md](../drafts/for_of.md) — prefer `for...of`, `forEach` only with a tiny callback; loop variable is the singular
+- [drafts/for_of.md](../drafts/for_of.md) — prefer `for...of`; `forEach` is used like `map`, with a tiny callback; loop variable is the singular
 - [drafts/for_i_end_ii_jj_kk.md](../drafts/for_i_end_ii_jj_kk.md) — cached loop bounds: `end`, `ii`, `jj`, `kk`
 - [drafts/return_out.md](../drafts/return_out.md) — the constructed return value is named `out`
 - [drafts/refresh.md](../drafts/refresh.md) — `refresh` and `refresh_*` sync local vars with remote data

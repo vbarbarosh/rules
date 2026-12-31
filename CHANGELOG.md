@@ -27,7 +27,7 @@
 - PROJ-16: `bin/configure` closes its input before its first part, whether it asked or not, so no program waits for an answer where nobody sees it ask
 - UIM-01: a control the reader presses stays in its place too
 - LOG-12: a request, a job or a cron run is always a group, however short; only a group below the caller's has to pay
-- LINT-04: `forEach` is fine with a tiny callback, `array.forEach(v => v.counter++)` or `array.forEach(some_fn)`, and the linter lets it through; one with a body or an async one is a `for...of`
+- LINT-04: `forEach` is used like `map`, with a tiny callback, `array.forEach(v => v.counter++)` or `array.forEach(some_fn)`, and the linter lets it through; one with a body or an async one is a `for...of`
 - New rule, CORE-05: a rule is read by its sense, not to the letter; a line like the wrong one in its sample is always wrong, any other is changed only when it becomes clearer or safer
 - New rule, FN-17: an `assert_*` function states what is expected, or throws
 - New rules, VAR-20 and VAR-21: a PHP reference ends in `_ref` and is unset right after its last use

@@ -1420,6 +1420,8 @@ The general rule stays `for...of`. One edge case is allowed, and is good: a
 short expression in `forEach`, as an arrow, `array.forEach(v => v.counter++)`,
 or as a function's name, `array.forEach(some_fn)`.
 
+**Superseded in part:** 2026-12-31 by MP-124, it is no exception.
+
 ## MP-122 — A rule is not taken to the letter
 
 **Scope:** CORE-05, for every rule; [how a rule is read](docs/README.md),
@@ -1436,3 +1438,12 @@ holds for every rule, not for single ones.
 
 `v-model` and `v-on:input` must not be used together. Where changes have to be
 followed, `v-model` is replaced by the pair `v-bind:value` and `v-on:input`.
+
+## MP-124 — forEach is used like map
+
+**Scope:** LINT-04, [for...of](drafts/for_of.md); supersedes MP-121's "one
+edge case".
+**Approved:** 2026-12-31.
+
+`forEach` with a short arrow or a function's name is no exception to the
+rules. It is the way `map` is used: `.map(v => v.name)`, `.map(flip)`.

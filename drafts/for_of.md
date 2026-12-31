@@ -13,14 +13,18 @@ for (const child of node.children) {
 
 When the index is needed, use an indexed loop (see [for_i_end_ii_jj_kk.md](for_i_end_ii_jj_kk.md)).
 
-`forEach` is fine with a tiny callback, a short arrow or a function's name:
+`forEach` is used like `map`, with a short arrow or a function's name:
 
 ```js
+const names = array.map(v => v.name);
+const pairs = array.map(flip);
+
 array.forEach(v => v.counter++);
 array.forEach(some_fn);
 ```
 
-One line says it all, so it is not rewritten as a loop of three. A callback
-with a body is a `for...of`: it can `break`, `continue`, `return` and
-`await`, and `forEach` can do none of these. Async work is a `for...of` too,
-however short: `forEach` awaits nothing.
+This is no exception to the rule: one line says it all, so it is not
+rewritten as a loop of three. A `forEach` whose callback has a body becomes a
+`for...of`, which can `break`, `continue`, `return` and `await`; `forEach`
+can do none of these. So does one whose callback is async, however short:
+`forEach` awaits nothing.
