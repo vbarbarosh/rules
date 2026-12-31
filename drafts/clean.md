@@ -32,7 +32,8 @@ Everything but `data/`, with no question:
 
 The second kind does not come back, so commit first. With `.env` goes the
 password of a database that stays in `data/`: move the file to `data/env`
-first, and leave `.env` a link to it (PROJ-06, [layout.md](layout.md)).
+first, and leave `.env` a link to it (PROJ-06, [layout.md](layout.md)). The
+link goes each time, and `bin/configure` makes it again.
 
 ## What stays
 
@@ -54,6 +55,9 @@ What git must not have and nobody can make again, a signing key for one, has
 a copy outside the checkout. `bin/configure` makes the copy, and puts the key
 back after `bin/clean`.
 
+- **The key is not kept in `data/` instead.** `.dockerignore` leaves that folder
+  out, so an image's build would find no key, and `bin/clean --remove-data`
+  deletes it.
 - **The copy lies in the home directory,** in a folder of the project's own
   that only you can open (mode 700): `~/receipt-camera-signing/`.
 - **There is none until `bin/configure` has run where the key is.** It runs
@@ -130,9 +134,10 @@ fi
 ## Its containers and images
 
 An image carries the code and never the data (PROJ-19), so `bin/build` and
-`bin/run` make both again. A project that has them puts one of these two parts,
-or both, into the script, right before "As if data/ were put aside", and names
-them in its usage.
+`bin/run` make both again. A project that has them puts one of these two parts
+into the script, right before "As if data/ were put aside", and names them in
+its usage. With both, the one for Compose stands first: podman does not remove
+a container that another one needs.
 
 Started with Compose: the containers of this folder, and the images that the
 file names.
@@ -163,10 +168,14 @@ Started with `docker run`: every tag of the project's own image,
 # Its containers and images are made again, as node_modules/ is.
 if command -v docker >/dev/null; then
     {
+        # The name is compared whole: asked for receipt-camera, podman gives
+        # other/receipt-camera too.
+        images=`docker images --format '{{.Repository}} {{.ID}}'`
+        ids=`echo "$images" | sed -n -E 's#^(localhost/)?receipt-camera ##p' | sort -u`
+
         # Each tag may be an image of its own, with containers of its own. No
         # docker stop first: one started with --rm then goes by itself, and
         # removing it fails.
-        ids=`docker images -q receipt-camera | sort -u`
         for id in $ids; do
             docker ps -aq --filter ancestor=$id | xargs -r docker rm -f
             docker rmi -f $id
@@ -180,6 +189,9 @@ fi
   It also reads the whole file, and stops at a variable that was in `.env`.
 - **Containers that somebody works in are not ended,** the boxes of agents in
   ai-box for one. There the script names them and stops before anything goes.
+- **A container started through a link to the checkout runs on.** Docker's
+  Compose notes the folder as it was typed, and the script asks for the real
+  one: `docker compose down` ends it.
 - **A named volume stays,** with `--remove-data` too: it may hold data.
   `docker volume rm` deletes it.
 - **An image that lost its name to a newer build stays.** Nothing tells it from

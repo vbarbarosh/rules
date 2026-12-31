@@ -155,19 +155,19 @@ test('the part for docker run removes every tag of the image, and what runs on e
     docker_part_insert(1);
     const result = clean([], docker_make(`
         case "$*" in
-            images*) printf 'i2\\ni1\\ni2\\n' ;;
+            images*) printf '%s\\n' 'receipt-camera i2' 'localhost/receipt-camera i1' 'receipt-camera i2' 'other/receipt-camera i3' 'receipt-camera-dev i4' ;;
             *ancestor=i1) printf 'c1\\nc2\\n' ;;
         esac
     `));
     assert.equal(result.status, 0, result.stdout);
-    assert.deepEqual(docker_calls(), ['images -q receipt-camera', 'ps -aq --filter ancestor=i1', 'rm -f c1 c2', 'rmi -f i1', 'ps -aq --filter ancestor=i2', 'rmi -f i2']);
+    assert.deepEqual(docker_calls(), ['images --format {{.Repository}} {{.ID}}', 'ps -aq --filter ancestor=i1', 'rm -f c1 c2', 'rmi -f i1', 'ps -aq --filter ancestor=i2', 'rmi -f i2']);
     assert.ok(!fs.existsSync(path.join(project_dir, 'new.txt')));
 });
 
 test('with docker switched off, or a container it cannot remove, nothing is deleted', function () {
     const cases = [
         ['echo "is docker running?" >&2; exit 1', / docker\] is docker running\?/],
-        ['case $1 in ps) echo c1 ;; images) echo i1 ;; rm) echo "c1 stays" >&2; exit 1 ;; esac', / docker\] c1 stays/],
+        ['case $1 in ps) echo c1 ;; images) echo receipt-camera i1 ;; rm) echo "c1 stays" >&2; exit 1 ;; esac', / docker\] c1 stays/],
     ];
     for (const index of [0, 1]) {
         docker_part_insert(index);
