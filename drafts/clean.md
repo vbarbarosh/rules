@@ -169,9 +169,10 @@ Started with `docker run`: every tag of the project's own image,
 if command -v docker >/dev/null; then
     {
         # The name is compared whole: asked for receipt-camera, podman gives
-        # other/receipt-camera too.
+        # other/receipt-camera too. It lists an image built here under
+        # localhost/, one from Docker Hub under docker.io/.
         images=`docker images --format '{{.Repository}} {{.ID}}'`
-        ids=`echo "$images" | sed -n -E 's#^(localhost/)?receipt-camera ##p' | sort -u`
+        ids=`echo "$images" | sed -n -E 's#^((localhost|docker\.io)/)?receipt-camera ##p' | sort -u`
 
         # Each tag may be an image of its own, with containers of its own. No
         # docker stop first: one started with --rm then goes by itself, and

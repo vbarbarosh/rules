@@ -155,12 +155,12 @@ test('the part for docker run removes every tag of the image, and what runs on e
     docker_part_insert(1);
     const result = clean([], docker_make(`
         case "$*" in
-            images*) printf '%s\\n' 'receipt-camera i2' 'localhost/receipt-camera i1' 'receipt-camera i2' 'other/receipt-camera i3' 'receipt-camera-dev i4' ;;
+            images*) printf '%s\\n' 'receipt-camera i2' 'localhost/receipt-camera i1' 'receipt-camera i2' 'other/receipt-camera i3' 'receipt-camera-dev i4' 'docker.io/receipt-camera i5' ;;
             *ancestor=i1) printf 'c1\\nc2\\n' ;;
         esac
     `));
     assert.equal(result.status, 0, result.stdout);
-    assert.deepEqual(docker_calls(), ['images --format {{.Repository}} {{.ID}}', 'ps -aq --filter ancestor=i1', 'rm -f c1 c2', 'rmi -f i1', 'ps -aq --filter ancestor=i2', 'rmi -f i2']);
+    assert.deepEqual(docker_calls(), ['images --format {{.Repository}} {{.ID}}', 'ps -aq --filter ancestor=i1', 'rm -f c1 c2', 'rmi -f i1', 'ps -aq --filter ancestor=i2', 'rmi -f i2', 'ps -aq --filter ancestor=i5', 'rmi -f i5']);
     assert.ok(!fs.existsSync(path.join(project_dir, 'new.txt')));
 });
 
