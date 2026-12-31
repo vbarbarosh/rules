@@ -222,6 +222,11 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
     invalid: [],
 });
 
+tester.run('vue-model-input', plugin.rules['vue-model-input'], {
+    valid: ['const search = {template: `<input v-model="query" v-on:input="input_query" />`};'],
+    invalid: [],
+});
+
 // Read in a .vue file alone, the script together with its template.
 tester.run('vue-public-method', plugin.rules['vue-public-method'], {
     valid: ['const card_body = {created: function () { this.card_body__refresh(); }, methods: {card_body__refresh: function () {}}};'],

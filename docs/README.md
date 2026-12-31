@@ -40,7 +40,7 @@ name a longer one, and a comment that explained something is gone (CORE-05).
 ## Rules
 
 - **[Linter setup and coverage](../LINTING.md)** — reusable ESLint rules for JavaScript, Vue classes, and CSS/Sass; run `bin/configure` to prepare the checkout, then `npm run check` to verify the implementation.
-- **[docs/rules.html](rules.html) — every rule below but the animations, all 312 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
+- **[docs/rules.html](rules.html) — every rule below but the animations, all 313 of them, in one filterable table; the 16 animation rules are on [animations.html](animations.html)**
 
 ### Naming and variables (NAME, VAR, FN)
 
@@ -159,7 +159,7 @@ How a program handles its errors, on a page of its own:
 
 - [vue2/vue-formatting.md](../vue2/vue-formatting.md) — `v-on`/`v-bind` spelled out; attribute order
 - [vue2/vue-globals.md](../vue2/vue-globals.md) — `px`, `render_dom_id`, `emit_input` mixin
-- [vue2/vue-input.md](../vue2/vue-input.md) — what every input component must do
+- [vue2/vue-input.md](../vue2/vue-input.md) — what every input component must do; `v-model`, or `v-bind:value` with `v-on:input`, never both
 - [vue2/vue-form.md](../vue2/vue-form.md) — composing forms
 - [vue2/vue-button.md](../vue2/vue-button.md) — one button, one class
 - [vue2/vue-slider.md](../vue2/vue-slider.md) — thumb position is `0 .. 100%`

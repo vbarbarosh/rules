@@ -71,6 +71,23 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
     ],
 });
 
+tester.run('vue-model-input', plugin.rules['vue-model-input'], {
+    valid: [
+        '<template><input v-model="title" /></template>',
+        '<template><input v-on:input="input_query" v-bind:value="query" /></template>',
+        '<template><input v-model="title" v-on:keydown="keydown" v-on:change="change_title" /></template>',
+        // Each on an element of its own
+        '<template><form v-on:input="mark_changed"><input v-model="title" /></form></template>',
+        '<template><input v-model="title" v-on="listeners" v-on:[input]="input_title" /></template>',
+    ],
+    invalid: [
+        {code: '<template><input v-model="query" v-on:input="input_query" /></template>', errors: [{messageId: 'both', column: 34}]},
+        {code: '<template><textarea v-on:input.once="input_query" v-model.trim="query" /></template>', errors: 1},
+        {code: '<template><app-input-string v-model="query" @input="input_query" /></template>', errors: 1},
+        {code: '<template><p><input v-for="item in items" v-bind:key="item.uid" v-model="item.title" v-on:input="input_title(item)" /></p></template>', errors: 1},
+    ],
+});
+
 tester.run('vue-public-method', plugin.rules['vue-public-method'], {
     valid: [
         render_component('created: async function () { await this.refresh(); }, methods: {card_body__refresh: async function () { await this.refresh(); }, refresh: async function () {}}', 'v-on:click="refresh"'),

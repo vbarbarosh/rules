@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="1200" height="540" fill="#fffefb"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="8" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 2.5 L11 6 L2 9.5 L4 6 z" fill="#2743b8" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="70" fill="#191a17" font-size="40" font-weight="700">v-model or v-on:input, never both</text>
+<text x="48" y="108" fill="#686a61" font-size="22">a field keeps its value, or a handler follows its changes</text>
+<text x="60" y="162" fill="#b2341f" font-size="20" font-weight="700">✗</text>
+<text x="86" y="162" fill="#b2341f" font-size="20" font-weight="700">both on one element</text>
+<rect x="60" y="180" width="510" height="152" rx="12" fill="#fbe3df" stroke="#b2341f" stroke-width="2"/>
+<text x="84" y="231" fill="#686a61" font-size="19">query</text>
+<rect x="150" y="200" width="180" height="48" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="166" y="231" fill="#191a17" font-size="19">Rome</text>
+<line x1="338" y1="224" x2="392" y2="224" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="400" y="200" width="120" height="48" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="414" y="211" width="92" height="5" rx="2.5" fill="#a19f93"/>
+<rect x="414" y="221" width="64" height="5" rx="2.5" fill="#a19f93"/>
+<rect x="414" y="231" width="78" height="5" rx="2.5" fill="#a19f93"/>
+<text x="84" y="282" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">&lt;input <tspan fill="#b2341f" font-weight="700">v-model</tspan>="query"</text>
+<text x="84" y="314" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">       <tspan fill="#b2341f" font-weight="700">v-on:input</tspan>="input_query" /&gt;</text>
+<text x="630" y="162" fill="#1a7443" font-size="20" font-weight="700">✓</text>
+<text x="656" y="162" fill="#1a7443" font-size="20" font-weight="700">its changes are followed</text>
+<rect x="630" y="180" width="510" height="152" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="654" y="231" fill="#686a61" font-size="19">query</text>
+<rect x="720" y="200" width="180" height="48" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="736" y="231" fill="#191a17" font-size="19">Rome</text>
+<line x1="908" y1="224" x2="962" y2="224" stroke="#2743b8" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="970" y="200" width="120" height="48" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<rect x="984" y="211" width="92" height="5" rx="2.5" fill="#a19f93"/>
+<rect x="984" y="221" width="64" height="5" rx="2.5" fill="#a19f93"/>
+<rect x="984" y="231" width="78" height="5" rx="2.5" fill="#a19f93"/>
+<text x="654" y="282" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">&lt;input <tspan fill="#1a7443" font-weight="700">v-on:input</tspan>="input_query"</text>
+<text x="654" y="314" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">       <tspan fill="#1a7443" font-weight="700">v-bind:value</tspan>="query" /&gt;</text>
+<text x="630" y="370" fill="#1a7443" font-size="20" font-weight="700">✓</text>
+<text x="656" y="370" fill="#1a7443" font-size="20" font-weight="700">the value is only kept</text>
+<rect x="630" y="388" width="510" height="124" rx="12" fill="#dcefe3" stroke="#1a7443" stroke-width="2"/>
+<text x="654" y="439" fill="#686a61" font-size="19">title</text>
+<rect x="720" y="408" width="180" height="48" rx="8" fill="#fffefb" stroke="#a19f93" stroke-width="2"/>
+<text x="736" y="439" fill="#191a17" font-size="19">Rome</text>
+<text x="654" y="490" fill="#191a17" font-size="20" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" xml:space="preserve">&lt;input <tspan fill="#1a7443" font-weight="700">v-model</tspan>="title" /&gt;</text>
+</svg>

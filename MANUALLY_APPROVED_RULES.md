@@ -1428,3 +1428,11 @@ or as a function's name, `array.forEach(some_fn)`.
 
 A rule is read by its sense. Taken to the letter it gives bad results. This
 holds for every rule, not for single ones.
+
+## MP-123 — v-model and v-on:input are not used together
+
+**Scope:** VUE-28, [inputs](vue2/vue-input.md).
+**Approved:** 2026-12-31.
+
+`v-model` and `v-on:input` must not be used together. Where changes have to be
+followed, `v-model` is replaced by the pair `v-bind:value` and `v-on:input`.

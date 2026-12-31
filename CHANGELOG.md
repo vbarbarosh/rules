@@ -8,6 +8,7 @@
 - New check, `catch-ignore`: an empty function given to `.catch()`; write `.catch(ignore)`
 - New check, `async-awaited`: an async function of the same file called with no `await`
 - New check, `vue-handler-return`: a value returned by a method that `v-on` names
+- New check, `vue-model-input`: `v-model` and `v-on:input` on one element
 - New check, `vue-public-method`: a component that calls its own public method, `this.card_body__refresh()`
 - `operator-spacing` reads the expressions of a Vue template too
 - A stylesheet that does not parse is an error; it used to pass
@@ -42,6 +43,7 @@
 - New rule, UIM-16: a menu only shows the state and calls functions; no implementation in it
 - New rule, VUE-26: a component's public method starts with the component's name, `card_header__foo()`, and stands first in `methods` (VUE-25); only others call it, never the component itself
 - New rule, VUE-27: an event handler returns nothing, `await this.refresh()` and no `return this.refresh()`
+- New rule, VUE-28: `v-model` and `v-on:input` never stand together on one element; where changes are followed, `v-bind:value` and `v-on:input` take the place of `v-model`
 - New rule, FLOW-17: an async call is awaited, `await file_save(file)`; on a line of its own it throws its promise away
 - New rules, ERR-01 to ERR-04, on a page of their own: [how a program handles its errors](docs/errors.md)
 - New rules, REL-07 and GIT-06: a project with releases keeps a changelog, its line written with the change

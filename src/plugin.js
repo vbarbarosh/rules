@@ -16,6 +16,7 @@ const vue_handler_return = require('./rules/vue_handler_return');
 const vue_hashtag_syntax = require('./rules/vue_hashtag_syntax');
 const vue_layout_classes = require('./rules/vue_layout_classes');
 const vue_local_class_style = require('./rules/vue_local_class_style');
+const vue_model_input = require('./rules/vue_model_input');
 const vue_public_method = require('./rules/vue_public_method');
 const vue_style_conventions = require('./rules/vue_style_conventions');
 
@@ -39,6 +40,7 @@ const plugin = {
         'vue-hashtag-syntax': vue_hashtag_syntax,
         'vue-layout-classes': vue_layout_classes,
         'vue-local-class-style': vue_local_class_style,
+        'vue-model-input': vue_model_input,
         'vue-public-method': vue_public_method,
         'vue-style-conventions': vue_style_conventions,
     },
