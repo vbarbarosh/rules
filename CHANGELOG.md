@@ -25,6 +25,7 @@
 - PROJ-06: a new project keeps its environment in `data/env`; `.env` is obsolete, an old project leaves a link in its place
 - PROJ-16: `bin/configure` closes its input before its first part, whether it asked or not, so no program waits for an answer where nobody sees it ask
 - UIM-01: a control the reader presses stays in its place too
+- LOG-12: a request, a job or a cron run is always a group, however short; only a group below the caller's has to pay
 - New rule, FN-17: an `assert_*` function states what is expected, or throws
 - New rules, VAR-20 and VAR-21: a PHP reference ends in `_ref` and is unset right after its last use
 - New rule, FLOW-14: one null operator to an expression; more is an `if`
