@@ -60,12 +60,33 @@ test('bin/clean leaves what a fresh clone has', function () {
 // script still has its name on the list.
 test('bin/clean of the page ends the containers of its checkout and tells only a real failure', function () {
     page_clean_commit();
-    engine_write({shop_db_1: project_dir, shop_web_1: project_dir, other_db_1: os.tmpdir(), unreadable_1: 'unreadable'});
+    engine_write({
+        shop_db_1: `compose ${project_dir}`,
+        shop_web_1: `compose ${project_dir}`,
+        other_db_1: `compose ${os.tmpdir()}\nmount ${os.tmpdir()}/data`,
+        unreadable_1: 'unreadable',
+    });
     const result = clean([]);
     assert.equal(result.status, 0, result.stdout);
     assert.deepEqual(fs.readdirSync(path.join(engine_dir, 'containers')), ['other_db_1', 'unreadable_1']);
     assert.doesNotMatch(result.stdout, /no such container/i);
     assert.match(result.stdout, /layer not known/);
+});
+
+// Its name begins with the checkout's own, and it is no part of it.
+test('bin/clean of the page ends a container started by hand, and leaves an agent its box', function () {
+    page_clean_commit();
+    engine_write({
+        by_hand: `compose \nmount ${project_dir}/data/app`,
+        compose_below: `compose ${project_dir}/docs/examples`,
+        compose_with_all_of_it: `compose ${project_dir}\nmount ${project_dir}`,
+        agents_box: `compose \nmount ${project_dir}/.git\nmount ${project_dir}`,
+        beside_it: `compose \nmount ${project_dir}-2/data`,
+        no_mounts: 'compose ',
+    });
+    const result = clean([]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.deepEqual(fs.readdirSync(path.join(engine_dir, 'containers')), ['agents_box', 'beside_it', 'no_mounts']);
 });
 
 // A folder that lets nobody write stands in for one of a container's user:
@@ -129,12 +150,13 @@ function page_clean_commit()
 
 // Puts stand-ins for podman, under docker's name too, and for the chown it
 // runs, first in the PATH of bin/clean. A container is a file: its name, and in
-// it the folder compose was started in. A folder given back can be written in.
+// it what `docker container inspect` prints of its folders. To find, a folder
+// that lets nobody write is not yours; one given back can be written in.
 function engine_write(containers)
 {
     fs.mkdirSync(path.join(engine_dir, 'containers'));
-    for (const [name, dir] of Object.entries(containers)) {
-        fs.writeFileSync(path.join(engine_dir, 'containers', name), dir);
+    for (const [name, dirs] of Object.entries(containers)) {
+        fs.writeFileSync(path.join(engine_dir, 'containers', name), dirs);
     }
     fs.writeFileSync(path.join(engine_dir, 'docker'), [
         '#!/bin/bash',
@@ -155,15 +177,24 @@ function engine_write(containers)
         'shift',
         '"$@"',
     ].join('\n'), {mode: 0o755});
+    fs.writeFileSync(path.join(engine_dir, 'find'), [
+        '#!/bin/bash',
+        'args=()',
+        'while [ $# -gt 0 ]; do',
+        '    if [ "$1" = -user ]; then args+=(-perm -200); shift; else args+=("$1"); fi',
+        '    shift',
+        'done',
+        'exec `PATH=${PATH#*:} command -v find` "${args[@]}"',
+    ].join('\n'), {mode: 0o755});
     fs.writeFileSync(path.join(engine_dir, 'chown'), [
         '#!/bin/bash',
         'code=0',
-        'for dir in "${@:2}"; do',
+        'for dir in "${@:3}"; do',
         '    if [ $dir = ./data/of-root ]; then',
         '        echo "chown: changing ownership of \'$dir\': Operation not permitted" >&2',
         '        code=1',
         '    else',
-        '        chmod u+w $dir',
+        '        chmod -R u+w $dir',
         '    fi',
         'done',
         'exit $code',

@@ -114,7 +114,8 @@ more lines come before the script's own, always; the next section has them:
   belong to root.
 - With `sudo`, a `sudo -v` before the part asks for the password, and only
   where something in the checkout is not yours (PROJ-17).
-- A folder of your own that lets nobody write needs only `chmod -R u+w`.
+- A folder of your own that lets nobody write needs only `chmod -R u+w`, a
+  committed one too.
 
 ## A committed folder given to a container
 
@@ -135,7 +136,7 @@ project tells. With docker it is `sudo -n` in place of `podman unshare`:
 
 ```bash
 git read-tree HEAD
-podman unshare find . -type d -exec chown --reference=. {} +
+find . -type d ! -user $(id -u) -prune -exec podman unshare chown -R --reference=. {} +
 git reset --hard HEAD
 podman unshare git clean -ffdx
 ```
@@ -144,9 +145,12 @@ podman unshare git clean -ffdx
   nothing: git then takes every file for changed, and `git reset --hard`
   writes each one again, as yours. What was added is new again, and goes with
   the rest. Before the first commit it fails, and nothing is deleted.
-- `chown` takes the folders alone. Without root, podman would stop at a file
-  of the real root, which it can delete and not give away: Electron's sandbox
-  is one (PROJ-17), and `sudo git pull` leaves others.
+- `find` looks as you, and stops at a folder that is not yours. The one above
+  it is yours, so no container can put a link in its place, and `chown -R`
+  follows none below it.
+- A file of the real root in a folder of yours needs no `chown`: git writes it
+  again, or deletes it. Without root podman could not give it back: Electron's
+  sandbox is one (PROJ-17), and `sudo git pull` leaves others.
 - A folder of the real root podman can neither give back nor empty. `chown`
   names it, the edits are taken back all the same, and git fails at it on
   every run, until `sudo chown -R $(id -u):$(id -g) .` gives it back. One in
@@ -162,14 +166,34 @@ podman unshare git clean -ffdx
 
 One that still runs goes on without its files, and holds its name: compose,
 told to start it again, finds it running, and what it writes from then on is
-in no folder.
+in no folder. It can also lead `bin/clean` out of the checkout: a link that it
+puts in a folder's place while `git clean` is there is followed, by somebody
+who can delete it all.
 
 `bin/clean` ends the containers of its own checkout and no others. It knows
-them by their folder, never by a name: `docker compose down` goes by the name
+them by their folders, never by a name: `docker compose down` goes by the name
 of the folder, and ends the containers of another checkout that has the same.
 
 ```bash
-# With no docker here there are no containers to end, and every file is yours.
+# Reads the folders of a container, and tells whether it is of this checkout:
+# Compose was started in it or below it, or a part of it is mounted. An agent's
+# box is not: it has the whole of it mounted.
+function is_of_checkout
+{
+    local kind dir is_part=
+    while read -r kind dir; do
+        if [ "$dir" -ef . ]; then
+            [ $kind = compose ]
+            return $?
+        fi
+        if [[ `realpath -m "${dir:-/}"` == "$PWD"/* ]]; then
+            is_part=1
+        fi
+    done
+    [ "$is_part" ]
+}
+
+# With no docker here there are no containers to end, and all is done as you.
 as_owner=
 if command -v docker >/dev/null; then
 
@@ -190,15 +214,17 @@ if command -v docker >/dev/null; then
     {
         echo "ending those of $PWD"
 
-        # Compose writes the folder it was started in on each of its containers.
-        format='{{index .Config.Labels "com.docker.compose.project.working_dir"}}'
+        # Compose writes the folder it was started in on each of its
+        # containers. One started by hand has only its mounts.
+        format='compose {{index .Config.Labels "com.docker.compose.project.working_dir"}}{{range .Mounts}}
+mount {{.Source}}{{end}}'
         names=`docker ps -a --format '{{.Names}}'`
         for name in $names; do
             # One that is gone by now is no error: podman ends with a
             # container those that need it. Any other failure shows.
-            dir=`docker container inspect --format "$format" $name \
+            dirs=`docker container inspect --format "$format" $name \
                 2> >(grep -iv 'no such container' >&2)` || continue
-            if [ "$dir" -ef . ]; then
+            if is_of_checkout <<< "$dirs"; then
                 docker rm -f $rm_options $name
             fi
         done
@@ -212,35 +238,25 @@ fi
 
     # A folder given to a container's user is yours again, and git can write
     # in it. One of the real root podman can only name, and git fails at it.
-    if [ "$as_owner" ]; then
-        $as_owner find . -type d -exec chown --reference=. {} + \
-            || echo "these are the real root's; once: sudo chown -R $(id -u):$(id -g) ."
-    fi
+    find . -type d ! -user $(id -u) -prune \
+        -exec $as_owner chown -R --reference=. {} + \
+        || echo "not to be given back from here; once: sudo chown -R $(id -u):$(id -g) ."
     git reset --hard HEAD
     $as_owner git clean -ffdx
 } 2>&1 | part_print git
 ```
 
-- `-ef` compares the folders and not their paths: Docker Compose writes the
-  path as it was typed, through a link too.
+- `-ef` and `realpath` compare the folders and not their paths: Docker Compose
+  writes the path as it was typed, through a link too.
+- One that has the whole checkout mounted goes on, unless Compose started it:
+  an agent's box has, and the agent would lose its session.
 - Without `--depend` podman keeps a container that another one `depends_on`.
   Docker has no such option and needs none.
 - `2>/dev/null` in place of `grep` would hide a real failure too. `2>&1` would
-  put into `dir` the line that podman's `docker` prints on every call, "Emulate
-  Docker CLI using podman", and no container would be found.
+  put into `dirs` the line that podman's `docker` prints on every call,
+  "Emulate Docker CLI using podman", and Compose's would not be found.
 - Where ending a container loses work, `bin/clean` names it and stops, before
   it deletes anything.
-
-A container started with `docker run` has no such label. It is the project's
-when it has `data/` mounted, here at `/app/data`, so two lines differ:
-
-```bash
-        format='{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Source}}{{end}}{{end}}'
-            if [ "$dir" -ef data ]; then
-```
-
-Look for `data/`, not for the checkout itself: an agent's box has the whole
-checkout mounted, and the agent would lose its session.
 
 ## What proves a fresh clone
 
