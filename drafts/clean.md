@@ -115,6 +115,43 @@ In a project whose containers write as root, or as a user of their own, the
   where something in the checkout is not yours (PROJ-17).
 - A folder of your own that lets nobody write needs only `chmod -R u+w`.
 
+## A committed folder given to a container
+
+A folder is often in git, by a `data/app/.gitkeep`, only for a container to
+write in. It belongs to the container's user then: somebody ran
+`chown 1000:1000 data/app`, or the image takes its folder at every start, as
+redis's does.
+
+git keeps no owner and says nothing of one. `git clean` empties such a folder
+and leaves it to that user. Where its files are that user's too, or it is
+closed to others, `git reset --hard` cannot write in it: it fails, `git clean`
+never runs, and so on every later run.
+
+So where containers write as somebody else, four lines stand in place of the
+two of the script above: the folder is given back first, and `git reset --hard`
+comes last. Where no folder was given away, they do the same as the two. With
+docker it is `sudo -n` in place of `podman unshare`:
+
+```bash
+git reset -q HEAD
+podman unshare git clean -ffdx
+podman unshare chown -R --reference=. .
+git reset --hard HEAD
+```
+
+- `git reset -q HEAD` writes no file, only git's index: what was added is new
+  again, and goes with the rest. Before the first commit it fails, and nothing
+  is deleted.
+- `chown` comes after `git clean`, when only what is committed is left. Before
+  it, podman would stop at a file of the real root, which it can delete and
+  not give away: Electron's sandbox is one (PROJ-17).
+- `--reference=.` gives everything to whoever has the checkout's own folder,
+  to you, under `podman unshare` and under `sudo` alike.
+- git keeps no mode of a folder either: one opened with `chmod 777` stays
+  open. What a container needs of a folder, `bin/configure` gives it, or the
+  container's own start: done by hand, it is missing in the next clone too
+  (PROJ-02).
+
 ## Its containers end first
 
 One that still runs goes on without its files, and holds its name: compose,
@@ -151,8 +188,10 @@ if command -v docker >/dev/null; then
         format='{{index .Config.Labels "com.docker.compose.project.working_dir"}}'
         names=`docker ps -a --format '{{.Names}}'`
         for name in $names; do
-            # One that ended meanwhile is no longer there to ask.
-            dir=`docker container inspect --format "$format" $name` || continue
+            # One that is gone by now is no error: podman ends with a
+            # container those that need it. Any other failure shows.
+            dir=`docker container inspect --format "$format" $name \
+                2> >(grep -iv 'no such container' >&2)` || continue
             if [ "$dir" -ef . ]; then
                 docker rm -f $rm_options $name
             fi
@@ -161,8 +200,16 @@ if command -v docker >/dev/null; then
 fi
 
 {
-    git reset --hard HEAD
+    # With no commit yet it fails here, and nothing is deleted.
+    git reset -q HEAD
     $as_owner git clean -ffdx
+
+    # What is left is committed. A folder of it given to a container's user
+    # is yours again, and git can write in it.
+    if [ "$as_owner" ]; then
+        $as_owner chown -R --reference=. .
+    fi
+    git reset --hard HEAD
 } 2>&1 | part_print git
 ```
 
@@ -170,6 +217,9 @@ fi
   path as it was typed, through a link too.
 - Without `--depend` podman keeps a container that another one `depends_on`.
   Docker has no such option and needs none.
+- `2>/dev/null` in place of `grep` would hide a real failure too. `2>&1` would
+  put into `dir` the line that podman's `docker` prints on every call, "Emulate
+  Docker CLI using podman", and no container would be found.
 - Where ending a container loses work, `bin/clean` names it and stops, before
   it deletes anything.
 
@@ -186,15 +236,16 @@ checkout mounted, and the agent would lose its session.
 
 ## What proves a fresh clone
 
-Two commands, and both print nothing:
+Three commands, and all print nothing:
 
 ```bash
-git status --short     # an edit, a file deleted, a new one
-git clean -ndffx       # an ignored file, an empty folder
+git status --short          # an edit, a file deleted, a new one
+git clean -ndffx            # an ignored file, an empty folder
+find . ! -user $(id -u)     # a file or a folder of somebody else's
 ```
 
 One is not enough. `git status` names no empty folder, not even with
-`--ignored`, and `git clean` names no edit.
+`--ignored`, `git clean` names no edit, and neither names an owner.
 
 ## Its pair, bin/configure
 

@@ -7,6 +7,7 @@ const test = require('node:test');
 
 const root_dir = path.join(__dirname, '..');
 let project_dir;
+let engine_dir;
 
 // bin/clean cleans the project it lies in, so it runs as a copy, in a
 // project made for the test.
@@ -26,10 +27,14 @@ test.beforeEach(function () {
     fs.mkdirSync(path.join(project_dir, 'build'));
     fs.writeFileSync(path.join(project_dir, 'build/out.txt'), 'built\n');
     fs.mkdirSync(path.join(project_dir, 'data/images'), {recursive: true});
+    engine_dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-clean-engine-'));
 });
 
+// A failed test may leave a folder that lets nobody write.
 test.afterEach(function () {
+    child_process.execFileSync('chmod', ['-R', 'u+w', project_dir]);
     fs.rmSync(project_dir, {recursive: true, force: true});
+    fs.rmSync(engine_dir, {recursive: true, force: true});
 });
 
 test('bin/clean given an argument prints its usage and deletes nothing', function () {
@@ -51,9 +56,81 @@ test('bin/clean leaves what a fresh clone has', function () {
     assert.equal(git(['clean', '-ndffx']), '');
 });
 
+// podman ends shop_web_1 along with shop_db_1, which it depends on, and the
+// script still has its name on the list.
+test('bin/clean of the page ends the containers of its checkout and tells only a real failure', function () {
+    page_clean_commit();
+    engine_write({shop_db_1: project_dir, shop_web_1: project_dir, other_db_1: os.tmpdir(), unreadable_1: 'unreadable'});
+    const result = clean([]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.deepEqual(fs.readdirSync(path.join(engine_dir, 'containers')), ['other_db_1', 'unreadable_1']);
+    assert.doesNotMatch(result.stdout, /no such container/i);
+    assert.match(result.stdout, /layer not known/);
+});
+
+// A folder that lets nobody write stands in for one of a container's user:
+// git can take back nothing in it before podman's chown.
+test('bin/clean of the page takes back a committed folder given to a container', function () {
+    page_clean_commit();
+    engine_write({});
+    fs.writeFileSync(path.join(project_dir, 'data/app/.gitkeep'), 'edited\n');
+    fs.chmodSync(path.join(project_dir, 'data/app'), 0o555);
+    const result = clean([]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.equal(git(['status', '--short', '--ignored']), '');
+    assert.equal(git(['clean', '-ndffx']), '');
+});
+
 function clean(args)
 {
-    return child_process.spawnSync(path.join(project_dir, 'bin/clean'), args, {encoding: 'utf8'});
+    const env = {...process.env, PATH: `${engine_dir}:${process.env.PATH}`};
+    return child_process.spawnSync(path.join(project_dir, 'bin/clean'), args, {env, encoding: 'utf8'});
+}
+
+// Commits the bin/clean of drafts/clean.md for a project with containers, its
+// block in place of the git part, and a folder for a container to write in.
+function page_clean_commit()
+{
+    const page = fs.readFileSync(path.join(root_dir, 'drafts/clean.md'), 'utf8');
+    const [, block] = page.match(/\n## Its containers end first\n[\s\S]*?\n```bash\n([\s\S]*?)```\n/);
+    const script = fs.readFileSync(path.join(root_dir, 'bin/clean'), 'utf8');
+    const git_part_regex = /^\{\n {4}git reset [\s\S]*?\| part_print git\n/m;
+    assert.match(script, git_part_regex);
+    fs.writeFileSync(path.join(project_dir, 'bin/clean'), script.replace(git_part_regex, () => block));
+    fs.mkdirSync(path.join(project_dir, 'data/app'));
+    fs.writeFileSync(path.join(project_dir, 'data/app/.gitkeep'), '');
+    git(['add', 'bin/clean', 'data/app/.gitkeep']);
+    git(['-c', 'user.name=user', '-c', 'user.email=user@example.com', 'commit', '-qm', 'containers']);
+}
+
+// Puts stand-ins for podman, under docker's name too, first in the PATH of
+// bin/clean. A container is a file: its name, and in it the folder compose
+// was started in.
+function engine_write(containers)
+{
+    fs.mkdirSync(path.join(engine_dir, 'containers'));
+    for (const [name, dir] of Object.entries(containers)) {
+        fs.writeFileSync(path.join(engine_dir, 'containers', name), dir);
+    }
+    fs.writeFileSync(path.join(engine_dir, 'docker'), [
+        '#!/bin/bash',
+        'cd `dirname $0`/containers',
+        'name=${@: -1}',
+        'case $1 in',
+        '    --version) echo podman version 5.7.0;;',
+        '    ps) ls;;',
+        '    rm) rm $name; if [ $name = shop_db_1 ]; then rm shop_web_1; fi;;',
+        '    container)',
+        '        if [ ! -e $name ]; then echo "Error: no such container \\"$name\\"" >&2; exit 125; fi',
+        '        if [ $name = unreadable_1 ]; then echo "Error: layer not known" >&2; exit 125; fi',
+        '        cat $name;;',
+        'esac',
+    ].join('\n'), {mode: 0o755});
+    fs.writeFileSync(path.join(engine_dir, 'podman'), [
+        '#!/bin/bash',
+        'shift',
+        'if [ $1 = chown ]; then chmod -R u+w data; else "$@"; fi',
+    ].join('\n'), {mode: 0o755});
 }
 
 function git(args)
