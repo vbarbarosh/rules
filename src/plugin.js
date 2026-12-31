@@ -1,7 +1,6 @@
 const async_awaited = require('./rules/async_awaited');
 const block_layout = require('./rules/block_layout');
 const catch_ignore = require('./rules/catch_ignore');
-const comment_blank_line = require('./rules/comment_blank_line');
 const error_name = require('./rules/error_name');
 const imports_sorted = require('./rules/imports_sorted');
 const name_grammar = require('./rules/name_grammar');
@@ -27,7 +26,6 @@ const plugin = {
         'async-awaited': async_awaited,
         'block-layout': block_layout,
         'catch-ignore': catch_ignore,
-        'comment-blank-line': comment_blank_line,
         'error-name': error_name,
         'imports-sorted': imports_sorted,
         'name-grammar': name_grammar,

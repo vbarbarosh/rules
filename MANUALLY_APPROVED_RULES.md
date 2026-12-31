@@ -1234,6 +1234,8 @@ none. That blank line is allowed besides a phase change (FMT-16), as the
 one of FMT-33 is. The linter checks it on new lines alone. Existing code is
 not rewritten for it (CORE-01).
 
+**Superseded:** 2026-12-31 by MP-119, the blank line goes by the meaning.
+
 ## MP-109 — A project with releases keeps a changelog, and the agent maintains it
 
 **Scope:** REL-07, GIT-06, REL-02, PROJ-14, [changelog](drafts/changelog.md),
@@ -1380,3 +1382,16 @@ Each use has a page and a test of its own.
 
 It stands in the PROJ group, after PROJ-33. An existing project is given its
 stories as work of its own (CORE-01).
+
+## MP-119 — A blank line above a comment goes by the meaning
+
+**Scope:** FMT-38, FMT-16, FMT-17, [formatting](FORMATTING.md); supersedes
+MP-108.
+**Approved:** 2026-12-31.
+
+A blank line starts a new paragraph: it stands where a somewhat different
+thought begins. Statements that are connected stand together, and a comment
+between them is no reason to part them. In some places a comment does begin
+something new, and there the blank line stands above it. The meaning decides,
+never the comment alone, so no check looks for it: `comment-blank-line` is
+withdrawn. Existing code is not rewritten for it (CORE-01).

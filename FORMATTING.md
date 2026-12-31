@@ -131,8 +131,9 @@ project, so all JavaScript code follows the same conventions.
 
     * Keep setup adjacent to the loop, condition, or call that immediately uses it
     * Do not separate tightly coupled setup and use merely because the statement type changes
-    * Add a blank line only when the following statement begins an independent conceptual step
-    * Two more places take one, each by its own entry below: between a `let` and a `const` run, and above a comment under a statement
+    * A blank line starts a new paragraph, as in a text: statements that belong to one thought stand together
+    * Add one only when the following statement begins an independent conceptual step
+    * One more place takes one, by its own entry below: between a `let` and a `const` run
 
 * **Top-level functions stand one blank line apart**
 
@@ -277,32 +278,36 @@ project, so all JavaScript code follows the same conventions.
       const cache = new Map();
       ```
 
-* **A comment under a statement gets a blank line above it**
+* **A blank line above a comment goes by the meaning**
 
-    * Inside a block the comment goes with the code below, and one blank line parts it from the statement above
-    * None above a comment that opens its block, after the `{` or the colon of a `case`, nor above one that goes on from another comment
-    * That blank line is allowed besides a phase change, and stands between a setup and its use too
-    * `bin/review` checks the lines a change adds; older code stays as it is
+    * It starts a new paragraph there as anywhere; a comment alone is no reason for one
+    * One stands above a comment that begins something new: the next step, the work after its checks
+    * None above a comment that goes on with the statement above: the next field of the same object, the next change of the same value, a loop right under its setup
+    * No check reads the meaning: read the lines as a text, and ask whether a new paragraph begins
     * Example:
 
       ```
       // BAD
-      if (is_sent) {
-          // Kept until it is used.
+      if (is_asked) {
           session.code_id = id;
+
           // It opens one action alone,
           // the one its mail names.
           session.code_action = action;
+
+          // Last: a code not kept opens nothing.
+          await mail_send(email, id);
       }
 
       // GOOD
-      if (is_sent) {
-          // Kept until it is used.
+      if (is_asked) {
           session.code_id = id;
-
           // It opens one action alone,
           // the one its mail names.
           session.code_action = action;
+
+          // Last: a code not kept opens nothing.
+          await mail_send(email, id);
       }
       ```
 

@@ -177,11 +177,10 @@ test('with CHECKS, a directive for another check is not reported as unused', fun
     assert.equal(one.status, 0, one.stdout);
 });
 
-// A check the preset keeps off, too: it would pass whatever it was given.
 test('a name in CHECKS that is no check is named, and the usage follows it', function () {
-    const result = lint_run(['project/good.js'], root, {env: {...process.env, CHECKS: 'curly,operator-spacing,rules/comment-blank-line'}});
+    const result = lint_run(['project/good.js'], root, {env: {...process.env, CHECKS: 'curly,operator-spacing,rules/no-such-check'}});
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /^lint: No such check: operator-spacing, rules\/comment-blank-line\nusage: /);
+    assert.match(result.stderr, /^lint: No such check: operator-spacing, rules\/no-such-check\nusage: /);
 });
 
 // It would run nothing and pass.

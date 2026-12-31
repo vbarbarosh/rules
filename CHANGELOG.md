@@ -30,7 +30,7 @@
 - New rule, FLOW-14: one null operator to an expression; more is an `if`
 - New rule, FLOW-15: cleanup goes in `finally`
 - New rule, FLOW-16: a Set or a Map becomes an array with `Array.from()`
-- New rule, FMT-38: a comment under a statement gets a blank line above it
+- New rule, FMT-38: a blank line above a comment goes by the meaning: one where something new begins, none for the comment alone
 - New rule, NAME-19: a verb-first name takes no `_from_`, `compute_overbloat(items)`
 - New rule, PROJ-31: a favicon in the standard sizes
 - New rule, PROJ-32: `bin/clean` deletes everything not committed, as if the repository were cloned again
