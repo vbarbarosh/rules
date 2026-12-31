@@ -52,7 +52,9 @@ The handler checks the class of the exception:
 - a `UserFriendlyError` of
   [@vbarbarosh/node-helpers](https://github.com/vbarbarosh/node-helpers/blob/main/src/errors/UserFriendlyError.js),
   or a subclass of it (`UserFriendlyException` in PHP): its `message` may be
-  returned as it is;
+  returned as it is. It is imported, never written anew: the library's own
+  functions throw it, and a handler with a class of its own would not know
+  them;
 - any other exception: at most "error" or "failed" is returned, never its
   `message`. It comes from somewhere the code did not write it for the
   person, a library, a driver, a service, and nobody knows what it holds.
