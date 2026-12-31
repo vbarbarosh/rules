@@ -162,9 +162,13 @@ Values are encoded as follows:
 ## When to spawn a group
 
 A group costs at least three lines: the `group_spawn`, and the `_begin` and
-`_end` pair around the work. Spawn a group only when the work earns them. Work
-earns a group when it runs for seconds, or when it reaches many call sites that
-log.
+`_end` pair around the work. Spawn a group below the caller's only when the
+work earns them. Work earns a group when it runs for seconds, or when it
+reaches many call sites that log.
+
+A request, a job or a cron run is a group of its own however short it is. Its
+`group_spawn` goes right before its first event, so one that logs nothing
+writes nothing.
 
 One short call earns nothing. These three lines are noise:
 
