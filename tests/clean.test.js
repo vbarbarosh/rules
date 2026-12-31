@@ -81,6 +81,27 @@ test('bin/clean of the page takes back a committed folder given to a container',
     assert.equal(git(['clean', '-ndffx']), '');
 });
 
+// It becomes yours only when git writes it, and git writes no file that it
+// takes for unchanged. An old time tells whether it did.
+test('bin/clean of the page writes every committed file again, one of the real root too', function () {
+    page_clean_commit();
+    engine_write({});
+    fs.utimesSync(path.join(project_dir, '.gitignore'), 1, 1);
+    const result = clean([]);
+    assert.equal(result.status, 0, result.stdout);
+    assert.ok(fs.statSync(path.join(project_dir, '.gitignore')).mtimeMs > 1000);
+});
+
+test('bin/clean of the page names a folder of the real root, takes back the edits and fails', function () {
+    page_clean_commit();
+    engine_write({});
+    fs.chmodSync(path.join(project_dir, 'data/of-root'), 0o555);
+    const result = clean([]);
+    assert.notEqual(result.status, 0, result.stdout);
+    assert.match(result.stdout, /'\.\/data\/of-root': Operation not permitted\n.*sudo chown -R \d+:\d+ \.\n/);
+    assert.equal(fs.readFileSync(path.join(project_dir, 'a.txt'), 'utf8'), 'committed\n');
+});
+
 function clean(args)
 {
     const env = {...process.env, PATH: `${engine_dir}:${process.env.PATH}`};
@@ -88,7 +109,8 @@ function clean(args)
 }
 
 // Commits the bin/clean of drafts/clean.md for a project with containers, its
-// block in place of the git part, and a folder for a container to write in.
+// block in place of the git part, a folder for a container to write in, and
+// one that the real root will have.
 function page_clean_commit()
 {
     const page = fs.readFileSync(path.join(root_dir, 'drafts/clean.md'), 'utf8');
@@ -97,15 +119,17 @@ function page_clean_commit()
     const git_part_regex = /^\{\n {4}git reset [\s\S]*?\| part_print git\n/m;
     assert.match(script, git_part_regex);
     fs.writeFileSync(path.join(project_dir, 'bin/clean'), script.replace(git_part_regex, () => block));
-    fs.mkdirSync(path.join(project_dir, 'data/app'));
-    fs.writeFileSync(path.join(project_dir, 'data/app/.gitkeep'), '');
-    git(['add', 'bin/clean', 'data/app/.gitkeep']);
+    for (const dir of ['data/app', 'data/of-root']) {
+        fs.mkdirSync(path.join(project_dir, dir));
+        fs.writeFileSync(path.join(project_dir, dir, '.gitkeep'), '');
+    }
+    git(['add', 'bin/clean', 'data/app/.gitkeep', 'data/of-root/.gitkeep']);
     git(['-c', 'user.name=user', '-c', 'user.email=user@example.com', 'commit', '-qm', 'containers']);
 }
 
-// Puts stand-ins for podman, under docker's name too, first in the PATH of
-// bin/clean. A container is a file: its name, and in it the folder compose
-// was started in.
+// Puts stand-ins for podman, under docker's name too, and for the chown it
+// runs, first in the PATH of bin/clean. A container is a file: its name, and in
+// it the folder compose was started in. A folder given back can be written in.
 function engine_write(containers)
 {
     fs.mkdirSync(path.join(engine_dir, 'containers'));
@@ -129,7 +153,20 @@ function engine_write(containers)
     fs.writeFileSync(path.join(engine_dir, 'podman'), [
         '#!/bin/bash',
         'shift',
-        'if [ $1 = chown ]; then chmod -R u+w data; else "$@"; fi',
+        '"$@"',
+    ].join('\n'), {mode: 0o755});
+    fs.writeFileSync(path.join(engine_dir, 'chown'), [
+        '#!/bin/bash',
+        'code=0',
+        'for dir in "${@:2}"; do',
+        '    if [ $dir = ./data/of-root ]; then',
+        '        echo "chown: changing ownership of \'$dir\': Operation not permitted" >&2',
+        '        code=1',
+        '    else',
+        '        chmod u+w $dir',
+        '    fi',
+        'done',
+        'exit $code',
     ].join('\n'), {mode: 0o755});
 }
 

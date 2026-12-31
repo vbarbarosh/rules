@@ -97,7 +97,8 @@ image store. git says "Permission denied", deletes the rest and fails, and
 fails again on every later run.
 
 In a project whose containers write as root, or as a user of their own, the
-`git clean` line of `bin/clean` runs as somebody who can delete it all:
+`git clean` line of `bin/clean` runs as somebody who can delete it all. Two
+more lines come before the script's own, always; the next section has them:
 
 | The containers run in | The line                         |
 |-----------------------|----------------------------------|
@@ -127,26 +128,31 @@ and leaves it to that user. Where its files are that user's too, or it is
 closed to others, `git reset --hard` cannot write in it: it fails, `git clean`
 never runs, and so on every later run.
 
-So where containers write as somebody else, four lines stand in place of the
-two of the script above: the folder is given back first, and `git reset --hard`
-comes last. Where no folder was given away, they do the same as the two. With
-docker it is `sudo -n` in place of `podman unshare`:
+So wherever containers write as somebody else, two lines come before the two
+of the script above, and give such a folder back first. They stand there even
+where there is none: a folder is given away by hand, and nothing in the
+project tells. With docker it is `sudo -n` in place of `podman unshare`:
 
 ```bash
-git reset -q HEAD
-podman unshare git clean -ffdx
-podman unshare chown -R --reference=. .
+git read-tree HEAD
+podman unshare find . -type d -exec chown --reference=. {} +
 git reset --hard HEAD
+podman unshare git clean -ffdx
 ```
 
-- `git reset -q HEAD` writes no file, only git's index: what was added is new
-  again, and goes with the rest. Before the first commit it fails, and nothing
-  is deleted.
-- `chown` comes after `git clean`, when only what is committed is left. Before
-  it, podman would stop at a file of the real root, which it can delete and
-  not give away: Electron's sandbox is one (PROJ-17).
-- `--reference=.` gives everything to whoever has the checkout's own folder,
-  to you, under `podman unshare` and under `sudo` alike.
+- `git read-tree HEAD` writes no file, only git's index, and that from
+  nothing: git then takes every file for changed, and `git reset --hard`
+  writes each one again, as yours. What was added is new again, and goes with
+  the rest. Before the first commit it fails, and nothing is deleted.
+- `chown` takes the folders alone. Without root, podman would stop at a file
+  of the real root, which it can delete and not give away: Electron's sandbox
+  is one (PROJ-17), and `sudo git pull` leaves others.
+- A folder of the real root podman can neither give back nor empty. `chown`
+  names it, the edits are taken back all the same, and git fails at it on
+  every run, until `sudo chown -R $(id -u):$(id -g) .` gives it back. One in
+  `.git` is only named.
+- `--reference=.` gives a folder to whoever has the checkout's own, to you,
+  under `podman unshare` and under `sudo` alike.
 - git keeps no mode of a folder either: one opened with `chmod 777` stays
   open. What a container needs of a folder, `bin/configure` gives it, or the
   container's own start: done by hand, it is missing in the next clone too
@@ -200,16 +206,18 @@ if command -v docker >/dev/null; then
 fi
 
 {
-    # With no commit yet it fails here, and nothing is deleted.
-    git reset -q HEAD
-    $as_owner git clean -ffdx
+    # With no commit yet it fails here, and nothing is deleted. git then takes
+    # every file for changed, and writes each one again, as yours.
+    git read-tree HEAD
 
-    # What is left is committed. A folder of it given to a container's user
-    # is yours again, and git can write in it.
+    # A folder given to a container's user is yours again, and git can write
+    # in it. One of the real root podman can only name, and git fails at it.
     if [ "$as_owner" ]; then
-        $as_owner chown -R --reference=. .
+        $as_owner find . -type d -exec chown --reference=. {} + \
+            || echo "these are the real root's; once: sudo chown -R $(id -u):$(id -g) ."
     fi
     git reset --hard HEAD
+    $as_owner git clean -ffdx
 } 2>&1 | part_print git
 ```
 
