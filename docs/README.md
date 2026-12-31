@@ -71,7 +71,7 @@ It's just not written down.
 - [drafts/README.md](../drafts/README.md) — a README in one order: badges, cover, name, description, website, quick start, docs, license
 - [drafts/favicon.md](../drafts/favicon.md) — a favicon in the standard sizes: one drawing, `icon.svg`, and the `.ico`, touch and manifest icons made from it
 - [drafts/configure.md](../drafts/configure.md) — `bin/configure` sets up everything, and asks every question up front, `sudo` included
-- [drafts/clean.md](../drafts/clean.md) — `bin/clean` deletes everything not committed, `data/` and `data/env` too: what is left is a fresh clone
+- [drafts/clean.md](../drafts/clean.md) — `bin/clean` leaves a fresh clone, and `data/` as it was; the project's containers and images go, and with `bin/clean --remove-data` also `data/`
 - [drafts/script_output.md](../drafts/script_output.md) — every line a script prints shows the time since its start and its part of the work: `[00:04 npm]`
 - [drafts/data.md](../drafts/data.md) — `data/` is the project's permanent data; one mount keeps it in docker
 - [drafts/stories.md](../drafts/stories.md) — a project has stories in `tests/stories/`: small descriptions of what it must do, a specification by example, each with its test beside it

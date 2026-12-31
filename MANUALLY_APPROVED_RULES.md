@@ -1262,6 +1262,8 @@ committed, `node_modules/`, builds, caches, even `.env`, without exception:
 the same as deleting the directory and cloning the repository again. It
 stands in the PROJ group, after PROJ-31.
 
+**Superseded in part:** 2026-12-31 by MP-120, `data/` stays.
+
 ## MP-111 — A script's lines show the time and the part
 
 **Scope:** PROJ-33, PROJ-15, [the output of a script](drafts/script_output.md),
@@ -1395,3 +1397,16 @@ between them is no reason to part them. In some places a comment does begin
 something new, and there the blank line stands above it. The meaning decides,
 never the comment alone, so no check looks for it: `comment-blank-line` is
 withdrawn. Existing code is not rewritten for it (CORE-01).
+
+## MP-120 — bin/clean keeps data/, and removes Docker containers and images
+
+**Scope:** PROJ-32, PROJ-18, PROJ-19, [clean](drafts/clean.md),
+[data](drafts/data.md), [project layout](drafts/layout.md),
+[bin scripts](drafts/bin.md); supersedes MP-110's "without exception".
+**Approved:** 2026-12-31.
+
+`bin/clean` does the same as putting `data/` aside, deleting the directory,
+cloning the repository again and putting `data/` back: in essence `rm -rf` of
+`node_modules/`, `build/` and the like. It also removes the project's Docker
+containers and images. `data/` is deleted only when it is asked for by name,
+`bin/clean --remove-data`.

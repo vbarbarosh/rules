@@ -36,9 +36,14 @@ function part_print
     printf '[%02d:%02d]\n' $((now / 60)) $((now % 60))
 }
 
-# It takes no argument: --help, -n or a folder's name must not pass for a yes.
-if [ $# -gt 0 ]; then
-    echo "usage: clean    deletes all that is not committed, data/ and edits too" >&2
+# data/ stays, unless it is asked to go too. Anything else, --help or a
+# folder's name, must not pass for a yes.
+stays=data
+if [ "$*" = --remove-data ]; then
+    stays=.git
+elif [ $# -gt 0 ]; then
+    echo "usage: clean                  deletes all that is not committed, but data/" >&2
+    echo "       clean --remove-data    deletes data/ too" >&2
     echo "see first what would go: git status --short --ignored" >&2
     exit 1
 fi
@@ -49,12 +54,18 @@ if [ ! -e .git ]; then
     exit 1
 fi
 
-# Everything that is not committed goes for good, data/env and edits included:
-# what is left is a fresh clone of this commit. Before the first commit there
-# is no HEAD, and nothing goes.
+# As if data/ were put aside, the repository cloned again and data/ put back.
 {
-    git reset --hard HEAD
-    git clean -ffdx
+    # With no commit yet it fails here, and nothing is deleted. The index is
+    # read anew, so that a file hidden from git is written back too.
+    git reset -q HEAD
+    git read-tree HEAD
+
+    # What is not yours to delete is named, and this fails at the end.
+    find . -mindepth 1 -maxdepth 1 ! -name .git ! -name "$stays" \
+        -exec rm -rf --one-file-system {} + || code=$?
+    git checkout -- . ":!$stays"
+    exit ${code:-0}
 } 2>&1 | part_print git
 
 EXIT_MESSAGE="${GREEN}bin/clean succeeded${RESET}"

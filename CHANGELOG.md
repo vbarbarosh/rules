@@ -34,7 +34,7 @@
 - New rule, FMT-38: a blank line above a comment goes by the meaning: one where something new begins, none for the comment alone
 - New rule, NAME-19: a verb-first name takes no `_from_`, `compute_overbloat(items)`
 - New rule, PROJ-31: a favicon in the standard sizes
-- New rule, PROJ-32: `bin/clean` deletes everything not committed, as if the repository were cloned again
+- New rule, PROJ-32: `bin/clean` leaves a fresh clone, and `data/` as it was; the project's Docker containers and images go, and with `bin/clean --remove-data` also `data/`
 - New rule, PROJ-33: every line a script prints shows its time and its part; `bin/templ` has the function
 - New rule, PROJ-34: a project has stories in `tests/stories/`, small descriptions of what it must do, each with its test beside it
 - New rule, UIM-16: a menu only shows the state and calls functions; no implementation in it

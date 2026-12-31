@@ -7,8 +7,8 @@
 # data/
 
 `data/` is where the project keeps its data. The data is permanent: a restart,
-a redeploy or a migration to another host does not delete it. Only
-`bin/clean` does, with everything else that is not committed (PROJ-32,
+a redeploy or a migration to another host does not delete it, nor does
+`bin/clean`. Only `bin/clean --remove-data` does (PROJ-32,
 [clean.md](clean.md)).
 
 Everything the program writes and has to keep lives under `data/`, and

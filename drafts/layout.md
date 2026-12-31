@@ -60,7 +60,7 @@ Executable scripts, one per verb. They are the project's interface and work the
 same in every language.
 
     bin/build      bb   produce build/
-    bin/clean           delete everything that is not committed; what is left is a fresh clone
+    bin/clean           delete all that is not committed, but data/; what is left is a fresh clone
     bin/configure       make a fresh checkout ready for development; the only command to run after git pull
     bin/release         release a new version: bin/release major|minor|patch; builds, copies build/ to dist/, commits dist/
     bin/run        rr   start the program
@@ -96,8 +96,8 @@ wrappers are still worth having:
   ships nothing: an image is never made, `build/` is never released.
 - `data/` holds runtime state, for example `data/logs/2026-08-24.txt`. Never
   committed.
-- `bin/clean` deletes all that is not committed, `data/` and `data/env` in
-  it too (PROJ-32, [clean.md](clean.md)).
+- `bin/clean` deletes all that is not committed, but `data/`;
+  `bin/clean --remove-data` deletes it too (PROJ-32, [clean.md](clean.md)).
 
 ## data/env
 

@@ -19,7 +19,7 @@ set up, run, tested and built the same way, whatever its language
 | `bin/build`      | `bb`  | builds the project into `build/`                |
 | `bin/run`        | `rr`  | starts the program                              |
 | `bin/configure`  |       | makes a fresh checkout ready to work in         |
-| `bin/clean`      |       | deletes everything that is not committed        |
+| `bin/clean`      |       | deletes all that is not committed, but `data/`  |
 | `bin/test`       | `tt`  | runs the tests                                  |
 | `bin/watch`      | `ww`  | rebuilds on every change                        |
 | `bin/release`    |       | releases a new version: builds, commits `dist/` |
@@ -57,10 +57,11 @@ password included, comes at the very start, before any work
 
 ## bin/clean
 
-Deletes everything that is not committed, with no exception:
-`node_modules/`, `build/`, caches, `data/` and `data/env` in it too. What is
-left is a fresh clone, and `bin/configure` alone makes it work again
-(PROJ-32, [clean.md](clean.md)).
+Deletes everything that is not committed, but `data/`: `node_modules/`,
+`build/`, caches, new files, edits, and the project's Docker containers and
+images. What is left is a fresh clone, and `bin/configure` alone makes it work
+again. `bin/clean --remove-data` deletes `data/` too (PROJ-32,
+[clean.md](clean.md)).
 
 ## bin/test · tt
 
