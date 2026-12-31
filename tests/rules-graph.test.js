@@ -27,6 +27,12 @@ test('the graph holds every rule of the four indexes, each linked to its group',
     assert.equal(css_12.source, '../drafts/css_classes.md');
     assert.match(css_12.example, /^\.docs th,$/m);
     assert.equal(rules.find(v => v.code === 'CORE-03').example, '{value: <internal>, label: <display>}');
+
+    // the sample of a rule about a blank line has the blank line, and none before or after it
+    const fmt_38 = rules.find(v => v.code === 'FMT-38');
+    assert.match(fmt_38.example, /✓ one thought, together\n\/\/ It opens one action alone,/);
+    assert.match(fmt_38.example, /^session\.code_action = action;\n\n\/\/ Last: /m);
+    assert.ok(rules.every(v => !/^\n|\n$|\n{3}/.test(v.example ?? '')));
 });
 
 test('every group of the rules and of the animations names the files it takes', function () {

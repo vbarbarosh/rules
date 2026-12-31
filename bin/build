@@ -104,17 +104,19 @@ function node_from_rule(rule, name, group)
 }
 
 // A rule's canonical form as the code it shows: its <pre> lines one a
-// line, a lone code span bare, its pictures and links left to the node's
-// other fields.
+// line, the blank ones between them too, for some rules are about those;
+// a lone code span bare, its pictures and links left to the node's other
+// fields.
 function example_from_form(form)
 {
     if (form === '—') {
         return '';
     }
     const text = text_from_cell(form.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[[^\]]*\]\([^)]*\)/g, ''));
-    const lines = text.split('\n').map(v => v.trimEnd()).filter(v => v.trim());
-    const code = (lines.length === 1) && lines[0].trim().match(/^`([^`]+)`$/);
-    return code ? code[1] : lines.join('\n');
+    const lines = text.split('\n').map(v => v.trimEnd());
+    const example = lines.join('\n').replace(/^\n+|\n+$/g, '').replace(/\n{3,}/g, '\n\n');
+    const code = example.trim().match(/^`([^`]+)`$/);
+    return code ? code[1] : example;
 }
 
 // A cell of rules.md as the text it stands for: <pre> and <br> are its

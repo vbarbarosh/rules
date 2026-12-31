@@ -19,7 +19,7 @@ function format_rules(groups_with_files, files)
                 lines.push('', rule.text);
             }
             if (rule.example) {
-                lines.push('', ...rule.example.split('\n').map(v => `    ${v}`));
+                lines.push('', ...rule.example.split('\n').map(v => v ? `    ${v}` : ''));
             }
             const checks = rule.checks.map(v => `\`${v}\``).join(', ');
             const source = path.posix.join('docs', rule.source);
