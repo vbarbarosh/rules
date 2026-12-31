@@ -55,6 +55,9 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
         render_component('methods: {can_open: function () { return this.uid; }}', 'v-on:click="can_open() && open()" v-on:keydown="can_open() ? open() : null"'),
         render_component('data: function () { return {}; }', 'v-on:click="data" v-on:input="" v-on:change'),
         render_component('methods: {[click_save]: function () { return 1; }}', 'v-on:click="click_save"'),
+        // Called while the template is drawn: what it returns are the listeners
+        render_component('methods: {row_listeners: function (row) { return {click: () => this.$emit(\'pick\', row)}; }}', 'v-on="row_listeners(row)"'),
+        render_component('methods: {listener_of: function (row) { return () => this.$emit(\'pick\', row); }}', 'v-on="{click: listener_of(row), keydown: is_open ? listener_of(row) : null}"'),
         '<script>\nexport default {methods: {click_save: function () { return 1; }}};\n</script>',
     ],
     invalid: [
@@ -67,6 +70,7 @@ tester.run('vue-handler-return', plugin.rules['vue-handler-return'], {
         {code: render_component('methods: {open: function () { return 1; }, close: function () { return 2; }}', 'v-on:click="is_open ? close() : open()"'), errors: 2},
         {code: render_component('methods: {pick: function () { return 1; }, drop: function () { return 2; }}', 'v-on:click="() => { pick(); }" v-on:drop="function (event) { drop(event); }"'), errors: 2},
         {code: render_component('methods: {\'start\': function () { return 1; }, stop: function () { return 2; }}', 'v-on="{mousedown: start, mouseup: stop}"'), errors: 2},
+        {code: render_component('methods: {pick: function () { return 1; }, drop: function () { return 2; }}', 'v-on="is_open ? {click: v => pick(v)} : {drop: function (event) { drop(event); }}"'), errors: 2},
         {code: '<template><b v-on:click="click_save" /></template>\n<script>\nconst app_save = {methods: {click_save: function () { return 1; }}};\nexport default app_save;\n</script>', errors: 1},
     ],
 });
@@ -96,6 +100,9 @@ tester.run('vue-public-method', plugin.rules['vue-public-method'], {
         render_component('methods: {tree_node__close: function () { this.$refs.child.tree_node__close(); this.parent.tree_node__close(); }}', 'v-on:click="$refs.child.tree_node__close()"'),
         render_component('created: function () { this.__init(); }, methods: {__init: function () {}}', 'v-on:click="__init"'),
         render_component('methods: {\'card_body__refresh\': function () { this.$emit(\'card_body__refresh\'); }}'),
+        // Handed to the components inside, by itself: they call it
+        render_component('provide: function () { return {card_map__marker_add: this.card_map__marker_add}; }, methods: {card_map__marker_add: function () {}}'),
+        render_component('provide: function () { const _this = this; return {card_map: {marker_add: _this.card_map__marker_add}}; }, methods: {card_map__marker_add: function () {}}'),
         render_component('data: function () { return {card_body__uid: null}; }, watch: {card_body__uid: \'refresh\'}, methods: {refresh: function () { this.card_body__uid = 1; }}', 'v-bind:title="card_body__uid"'),
     ],
     invalid: [
@@ -109,6 +116,9 @@ tester.run('vue-public-method', plugin.rules['vue-public-method'], {
         {code: render_component('methods: {card_body__refresh: function () {}}', 'v-on:click="is_open = false; card_body__refresh()" v-on:focus="this.card_body__refresh()"'), errors: 2},
         {code: render_component('methods: {\'card_body__title\': function () { return this.title; }}', 'v-bind:title="card_body__title()"'), errors: 1},
         {code: render_component('methods: {card_body__refresh}', 'v-on:click="card_body__refresh"'), errors: 1},
+        // Called there, not handed over
+        {code: render_component('provide: function () { return {count: this.card_map__count(), later: once(this.card_map__count)}; }, methods: {card_map__count: function () { return 1; }}'), errors: 2},
+        {code: render_component('data: function () { return {add: this.card_map__marker_add}; }, methods: {card_map__marker_add: function () {}}'), errors: 1},
     ],
 });
 

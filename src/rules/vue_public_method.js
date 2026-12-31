@@ -16,6 +16,7 @@ function vue_public_method(context)
     // the script, and the template is read after it.
     const names = new Set();
     const uses = [];
+    const provided = new Set();
     const template_visitor = {
         VExpressionContainer: function (node) {
             for (const reference of node.references) {
@@ -42,8 +43,13 @@ function vue_public_method(context)
         'Property[key.name="watch"] Literal': function (node) {
             uses.push({node, name: node.value});
         },
+        // Handed by itself to the components inside, which call it:
+        // `provide: function () { return {card_body__refresh: this.card_body__refresh}; }`
+        'Property[key.name="provide"] Property > MemberExpression.value': function (node) {
+            provided.add(node);
+        },
         'Program:exit': function () {
-            for (const use of uses) {
+            for (const use of uses.filter(v => !provided.has(v.node))) {
                 use_check(context, names, use);
             }
         },

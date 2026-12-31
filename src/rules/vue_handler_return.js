@@ -12,7 +12,7 @@ function vue_handler_return(context)
     const returns_by_method = new Map();
     const template_visitor = {
         'VAttribute[directive=true][key.name.name="on"]': function (node) {
-            for (const name of names_from_v_on(node.value?.expression)) {
+            for (const name of names_from_v_on(node.value?.expression, !node.key.argument)) {
                 for (const statement of returns_by_method.get(name) || []) {
                     context.report({node: statement, messageId: 'value', data: {name}});
                 }
@@ -37,20 +37,22 @@ function vue_handler_return(context)
 
 // The methods an expression of v-on hands the event to: `click_save`,
 // `click_row(row)`, `v => pick(v)`, `{click: click_save}`,
-// `is_open ? close() : open()`.
-function names_from_v_on(node)
+// `is_open ? close() : open()`. With no event after v-on the expression is
+// read while the template is drawn (is_drawn): a function called there,
+// `row_listeners(row)`, makes the listeners and is none of them.
+function names_from_v_on(node, is_drawn)
 {
     switch (node?.type) {
     case 'Identifier':
         return [node.name];
     case 'CallExpression':
-        return names_from_v_on(node.callee);
+        return is_drawn ? [] : names_from_v_on(node.callee);
     case 'LogicalExpression':
-        return names_from_v_on(node.right);
+        return names_from_v_on(node.right, is_drawn);
     case 'ConditionalExpression':
-        return [...names_from_v_on(node.consequent), ...names_from_v_on(node.alternate)];
+        return [...names_from_v_on(node.consequent, is_drawn), ...names_from_v_on(node.alternate, is_drawn)];
     case 'ObjectExpression':
-        return node.properties.flatMap(v => names_from_v_on(v.value));
+        return node.properties.flatMap(v => names_from_v_on(v.value, is_drawn));
     case 'ArrowFunctionExpression':
     case 'FunctionExpression':
         return names_from_v_on(node.body);
