@@ -1410,3 +1410,12 @@ cloning the repository again and putting `data/` back: in essence `rm -rf` of
 `node_modules/`, `build/` and the like. It also removes the project's Docker
 containers and images. `data/` is deleted only when it is asked for by name,
 `bin/clean --remove-data`.
+
+## MP-121 — forEach is fine with a tiny callback
+
+**Scope:** LINT-04, [for...of](drafts/for_of.md), [linter](LINTING.md).
+**Approved:** 2026-12-31.
+
+The general rule stays `for...of`. One edge case is allowed, and is good: a
+short expression in `forEach`, as an arrow, `array.forEach(v => v.counter++)`,
+or as a function's name, `array.forEach(some_fn)`.

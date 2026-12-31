@@ -12,7 +12,7 @@ fs.mkdirSync(path.join(root, 'project', 'node_modules'), {recursive: true});
 fs.mkdirSync(path.join(root, 'other'));
 fs.writeFileSync(path.join(root, 'project', 'bad.vue'), '<template>\n    <div class="p30 db" />\n</template>\n');
 fs.writeFileSync(path.join(root, 'project', 'good.js'), 'const a = 1;\n');
-fs.writeFileSync(path.join(root, 'project', 'page.html'), '<script>\n[1].forEach(v => v);\n</script>\n');
+fs.writeFileSync(path.join(root, 'project', 'page.html'), '<script>\n[1].forEach(function () {});\n</script>\n');
 fs.writeFileSync(path.join(root, 'project', 'node_modules', 'vendor.js'), 'const a = 1;\n');
 
 // A repository keeping a download, a generated file and a local folder out
@@ -28,8 +28,8 @@ fs.writeFileSync(path.join(repo, '.gitignore'), 'tracked.css\n');
 fs.writeFileSync(path.join(repo, 'src', '.gitignore'), 'toolchain/\n*.gen.js\n');
 fs.writeFileSync(path.join(repo, 'src', 'toolchain', 'sdk', 'page.html'), `<style>\n${STYLES_BAD}</style>\n`);
 fs.writeFileSync(path.join(repo, 'src', 'out [1]', 'page.css'), STYLES_BAD);
-fs.writeFileSync(path.join(repo, 'src', 'made.gen.js'), '[1].forEach(v => v);\n');
-fs.writeFileSync(path.join(repo, 'src', 'bad.js'), '[1].forEach(v => v);\n');
+fs.writeFileSync(path.join(repo, 'src', 'made.gen.js'), '[1].forEach(function () {});\n');
+fs.writeFileSync(path.join(repo, 'src', 'bad.js'), '[1].forEach(function () {});\n');
 fs.writeFileSync(path.join(repo, 'tracked.css'), STYLES_BAD);
 child_process.execFileSync('git', ['add', '-f', 'tracked.css'], {cwd: repo});
 
@@ -53,11 +53,11 @@ const scripts_bin = path.join(root, 'scripts', 'bin');
 fs.mkdirSync(scripts_bin, {recursive: true});
 child_process.execFileSync('git', ['init', '-q'], {cwd: path.dirname(scripts_bin)});
 for (const [name, first_line] of Object.entries({...FIRST_LINES_OF_NODE, ...FIRST_LINES_OF_OTHERS})) {
-    fs.writeFileSync(path.join(scripts_bin, name), `${first_line}\n[1].forEach(v => v);\n`);
+    fs.writeFileSync(path.join(scripts_bin, name), `${first_line}\n[1].forEach(function () {});\n`);
 }
 fs.writeFileSync(path.join(scripts_bin, 'empty'), '');
 fs.mkdirSync(path.join(root, 'scripts', '.git', 'hooks'), {recursive: true});
-fs.writeFileSync(path.join(root, 'scripts', '.git', 'hooks', 'pre-commit'), '#!/usr/bin/env node\n[1].forEach(v => v);\n');
+fs.writeFileSync(path.join(root, 'scripts', '.git', 'hooks', 'pre-commit'), '#!/usr/bin/env node\n[1].forEach(function () {});\n');
 
 test.after(function () {
     fs.rmSync(root, {recursive: true, force: true});
@@ -202,7 +202,7 @@ test('a word that is no path is named, and the usage follows it', function () {
 // Over 64 KiB a report outgrows a pipe's buffer, and an exit right after
 // the write cut it there.
 test('a long report reaches a pipe whole', function () {
-    fs.writeFileSync(path.join(root, 'project', 'many.js'), '[1].forEach(v => v);\n'.repeat(3000));
+    fs.writeFileSync(path.join(root, 'project', 'many.js'), '[1].forEach(function () {});\n'.repeat(3000));
     const result = lint_run([path.join(root, 'project', 'many.js')], root);
     fs.rmSync(path.join(root, 'project', 'many.js'));
     assert.equal(result.status, 1);

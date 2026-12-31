@@ -259,14 +259,38 @@ test('standalone styles keep one selector a line and one blank line between rule
 
 test('a page\'s inline scripts and styles are linted at the page\'s own lines', async function () {
     const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
-    const source = '<!doctype html>\n<html>\n<head>\n    <style>\n        .a, .b {\n            color: red;\n        }\n    </style>\n</head>\n<body>\n    <script>\n        [1].forEach(v => v);\n    </script>\n</body>\n</html>\n';
+    const source = '<!doctype html>\n<html>\n<head>\n    <style>\n        .a, .b {\n            color: red;\n        }\n    </style>\n</head>\n<body>\n    <script>\n        [1].forEach(function () {});\n    </script>\n</body>\n</html>\n';
     const [result] = await linter.lintText(source, {filePath: 'index.html'});
     assert.deepEqual(result.messages.map(v => [v.ruleId, v.line, v.column]), [['rules/style-rule-format', 5, 9], ['no-restricted-syntax', 12, 9]]);
 });
 
+test('forEach passes with a tiny callback; one with a body or an async one is a for...of', async function () {
+    const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
+    const tiny = [
+        'array.forEach(v => v.counter++);',
+        'array.forEach(some_fn);',
+        'array.forEach((item, i) => item_draw(item, i));',
+        'array?.forEach(this.item_draw, this);',
+    ];
+    const not_tiny = [
+        'array.forEach(function (item) {\n    item.counter++;\n});',
+        'array?.forEach(function () {});',
+        'array.forEach(async v => await item_save(v));',
+        'array.forEach(async function (item) {\n    await item_save(item);\n});',
+    ];
+    for (const source of tiny) {
+        const [result] = await linter.lintText(`${source}\n`, {filePath: 'example.js'});
+        assert.deepEqual(result.messages, [], source);
+    }
+    for (const source of not_tiny) {
+        const [result] = await linter.lintText(`${source}\n`, {filePath: 'example.js'});
+        assert.deepEqual(result.messages.map(v => [v.ruleId, v.line, v.column]), [['no-restricted-syntax', 1, 1]], source);
+    }
+});
+
 test('a page\'s external, data and commented-out scripts are left alone; a module script is linted', async function () {
     const linter = new ESLint({overrideConfigFile: true, overrideConfig: make_rules_config()});
-    const source = '<script src="x.js"></script>\n<script type="application/json">{"a": [1,2]}</script>\n<!-- <script>[1].forEach(v => v);</script> -->\n<script type="module">\n[1].forEach(v => v);\n</script>\n';
+    const source = '<script src="x.js"></script>\n<script type="application/json">{"a": [1,2]}</script>\n<!-- <script>[1].forEach(function () {});</script> -->\n<script type="module">\n[1].forEach(function () {});\n</script>\n';
     const [result] = await linter.lintText(source, {filePath: 'index.html'});
     assert.deepEqual(result.messages.map(v => [v.ruleId, v.line, v.column]), [['no-restricted-syntax', 5, 1]]);
 });

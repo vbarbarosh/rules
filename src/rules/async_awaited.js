@@ -2,7 +2,7 @@ const function_around = require('../helpers/function_around');
 const property_find_by_name = require('../helpers/property_find_by_name');
 
 // Inside one file: a call on a line of its own, of a function or a
-// component's method written there as `async`.
+// component's method written there as `async`, or forEach given one.
 function async_awaited(context)
 {
     const source = context.sourceCode;
@@ -14,12 +14,22 @@ function async_awaited(context)
             if ((call.type !== 'CallExpression') || !function_around(node)) {
                 return;
             }
-            const called = (call.callee.type === 'Identifier') ? value_of_identifier(source, call.callee) : method_of_component(source, call.callee);
+            const given = callee_given_to_for_each(call);
+            const callee = given || call.callee;
+            const called = (callee.type === 'Identifier') ? value_of_identifier(source, callee) : method_of_component(source, callee);
             if (called && called.async && !called.generator) {
-                context.report({node, messageId: 'await', data: {name: source.getText(call.callee)}});
+                context.report({node, messageId: given ? 'for_each' : 'await', data: {name: source.getText(callee)}});
             }
         },
     };
+}
+
+// What forEach calls for each item, `save` in items.forEach(save) and in
+// items.forEach(v => save(v)); undefined in any other call.
+function callee_given_to_for_each(call)
+{
+    const callback = (call.callee.property?.name === 'forEach') ? call.arguments[0] : undefined;
+    return (callback?.type === 'ArrowFunctionExpression') ? callback.body.callee : callback;
 }
 
 // The function declared with this name, or the value of the const.
@@ -72,7 +82,10 @@ module.exports = {
         type: 'problem',
         docs: {codes: ['FLOW-17']},
         schema: [],
-        messages: {await: 'An async call is awaited, await {{name}}(...), and the function around it is async.'},
+        messages: {
+            await: 'An async call is awaited, await {{name}}(...), and the function around it is async.',
+            for_each: 'forEach awaits nothing: use for...of with await {{name}}(...), and make the function around it async.',
+        },
     },
     create: async_awaited,
 };

@@ -194,6 +194,11 @@ tester.run('async-awaited', plugin.rules['async-awaited'], {
         'const api = {save: async function () {}, main: function () { api.save(); this.save(); }};',
         'function main() { save(); }',
         {code: 'function main() { fetch(\'/\'); }', languageOptions: {globals: {fetch: 'readonly'}}},
+        // forEach given a function that is not async, one whose promise is taken, or nothing
+        'function draw() {}\nfunction main(items) { items.forEach(draw); items.forEach(v => draw(v)); items.forEach(v => v.counter++); }',
+        'async function save() {}\nfunction main(items) { items.forEach(v => save(v).catch(ignore)); items.forEach(); }',
+        // Any other method may take an async function as it is, as a listener does.
+        'async function save() {}\nfunction main(app) { app.use(save); app.use(v => save(v)); }',
     ],
     invalid: [
         {code: 'async function save() {}\nfunction main() { save(); }', errors: [{messageId: 'await', data: {name: 'save'}, line: 2}]},
@@ -204,6 +209,10 @@ tester.run('async-awaited', plugin.rules['async-awaited'], {
         // Written twice, the last one is called
         {code: 'function save() {}\nasync function save() {}\nfunction main() { save(); }', languageOptions: {sourceType: 'script'}, errors: 1},
         {code: 'const app_save = {methods: {save: async function () {}, leave: function () { this.save(); }}};', errors: [{data: {name: 'this.save'}, messageId: 'await'}]},
+        // forEach awaits nothing
+        {code: 'async function save() {}\nfunction main(items) { items.forEach(save); }', errors: [{messageId: 'for_each', data: {name: 'save'}, line: 2}]},
+        {code: 'async function save() {}\nfunction main(items) { items?.forEach(v => save(v)); }', errors: [{messageId: 'for_each', data: {name: 'save'}}]},
+        {code: 'const app_save = {methods: {save: async function () {}, leave: function () { this.items.forEach(this.save); }}};', errors: [{messageId: 'for_each', data: {name: 'this.save'}}]},
     ],
 });
 

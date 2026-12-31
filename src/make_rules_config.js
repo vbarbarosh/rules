@@ -42,7 +42,10 @@ function make_rules_config(options = {})
                 'no-restricted-syntax': [
                     'error',
                     {selector: 'DoWhileStatement', message: 'Use while or for instead of do...while.'},
-                    {selector: 'CallExpression[callee.type="MemberExpression"][callee.property.name="forEach"]', message: 'Use for...of instead of forEach.'},
+                    {
+                        selector: 'CallExpression[callee.property.name="forEach"]:matches([arguments.0.body.type="BlockStatement"], [arguments.0.async=true])',
+                        message: 'Use for...of instead of forEach: its callback has a body or is async.',
+                    },
                 ],
                 'func-style': ['error', 'declaration', {allowArrowFunctions: true}],
                 '@stylistic/indent': ['error', 4, {SwitchCase: 0}],
